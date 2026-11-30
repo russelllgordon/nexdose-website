@@ -7,6 +7,9 @@ PAGES = [
     ("shot-schedule/", "Shot schedule calendar"),
     ("cycle-scheduler/", "On and off cycles"),
     ("printable-shot-log/", "Free printable shot log"),
+    ("ozempic-wegovy-shot-tracker/", "Ozempic® and Wegovy® tracker"),
+    ("mounjaro-zepbound-shot-tracker/", "Mounjaro® and Zepbound® tracker"),
+    ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
 ]
 BLURB = {
     "glp-1-shot-tracker/": "Never miss your weekly shot.",
@@ -14,6 +17,9 @@ BLURB = {
     "shot-schedule/": "Schedule it once. Nexdose remembers.",
     "cycle-scheduler/": "Cycles that run themselves.",
     "printable-shot-log/": "A free PDF log and site chart to print.",
+    "ozempic-wegovy-shot-tracker/": "Your weekly pen, on a calendar.",
+    "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
+    "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
 }
 PLUS = '<a class="tag" href="../plus/" title="Part of Nexdose Plus">Plus</a>'
 
@@ -31,7 +37,7 @@ def ol(items):
     return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
 
-def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None):
+def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm=""):
     btn = f'<a class="btn" href="{store_link(campaign)}">Get Nexdose free</a>'
     secs = "".join(f"<h2>{h}</h2>{b}" for h, b in sections)
     faq_html = ld = ""
@@ -45,6 +51,8 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
     more = "".join(f'<a class="card" href="../{s}" style="text-decoration:none;color:inherit"><h3>{n}</h3><p>{BLURB[s]}</p></a>'
                    for s, n in PAGES if s != slug)
     note_html = f'<p class="note">{note}</p>' if note else ""
+    if tm:
+        note_html += f'<p class="note">{tm}</p>'
     body = f'''
 <section><div class="wrap landing">
 <div class="l-head">
@@ -89,7 +97,7 @@ page("glp-1-shot-tracker/",
           f"<strong>Reports for your provider.</strong> Export your history as a CSV, or as a clean PDF. {PLUS}",
       ])),
       ("Private by design", "<p>No account, no ads, and no tracking. Your data stays on your iPhone, with optional backup to your own iCloud.</p>"),
-      ("Works with", "<p>Semaglutide, tirzepatide and other weekly or daily injections. Nexdose is a tracking tool and doesn't give medical advice. It helps you follow your provider's instructions.</p>"),
+      ("Works with", '''<p>Semaglutide, tirzepatide and other weekly or daily injections, including brand-name pens like <a href="../ozempic-wegovy-shot-tracker/">Ozempic® and Wegovy®</a> or <a href="../mounjaro-zepbound-shot-tracker/">Mounjaro® and Zepbound®</a>. Nexdose is a tracking tool and doesn't give medical advice. It helps you follow your provider's instructions.</p>'''),
       ],
      "web-glp1",
      faq=[("Is it free?", "Yes. The core tracker is free. Plus is a one-time purchase, not a subscription."),
@@ -156,3 +164,105 @@ page("cycle-scheduler/",
       ],
      "web-cycles",
      note="Nexdose follows the cycle you enter. It doesn't recommend cycle lengths or give medical advice.")
+
+
+# Brand-name search pages. Rules: tracking help only, no health or results claims, ® on first use,
+# and a clear "not affiliated" note on every page. Screenshots use generic sample data.
+PRIVATE = ("Private by design", "<p>No account, no ads, and no tracking. Your data stays on your iPhone, with optional backup to your own iCloud. Nothing is shared with a drug maker, pharmacy or provider unless you export it yourself.</p>")
+LOG_ANYWHERE = ("<strong>Log it your way:</strong> one tap in the app, a Lock Screen widget, your Apple Watch, or Siri.")
+FREE_FAQ = ("Is it free?", "Yes. The core tracker is free, with no ads and no account. Plus is a one-time purchase, not a subscription.")
+ADVICE = "Nexdose is a tracking tool. It doesn't give medical advice, recommend doses, or replace your prescriber's instructions."
+
+page("ozempic-wegovy-shot-tracker/",
+     "Ozempic® and Wegovy® Shot Tracker for iPhone | Nexdose",
+     "Track your weekly Ozempic® or Wegovy® shot with Nexdose: a shot-day calendar, reminders, site rotation and one-tap logging. Free, private, no account. Not affiliated with Novo Nordisk.",
+     "A shot tracker for Ozempic® and Wegovy®",
+     "On a weekly semaglutide pen like Ozempic® or Wegovy®? Nexdose puts shot day on your calendar, reminds you when it's time, and logs it in one tap. Schedule it once and forget it.",
+     "upcoming", "Nexdose Upcoming Shots list showing the next dose and site for each item, with sample names",
+     [("Set up your pen in a minute", ol([
+         "Add your medicine by name, for example <strong>Ozempic</strong> or <strong>Wegovy</strong>, and the dose your prescriber gave you.",
+         "Choose <strong>Weekly</strong>, then pick your shot day and time.",
+         "Start from your last shot, and Nexdose fills in every week ahead on the calendar.",
+     ])),
+      ("Shot day, handled", ul([
+          "<strong>A reminder</strong> at the time you choose, every week.",
+          "<strong>Traveling or running late?</strong> Move or skip one dose, and the rest of your schedule stays put.",
+          LOG_ANYWHERE,
+          f'<strong>Site rotation.</strong> Each shot comes with a suggested site, and a body map shows where you went last. <a href="../injection-site-rotation/">How site rotation works</a>',
+      ])),
+      ("When your dose changes", ul([
+          f"<strong>Step-ups, planned once.</strong> If your prescriber has you stepping up over time, enter the plan and Nexdose moves to the next dose on the date you set. {PLUS}",
+          f"<strong>Pen supply.</strong> Enter what's in each pen, and Nexdose counts down as you log and puts a reorder reminder on your calendar. {PLUS}",
+      ])),
+      ("Your own record", ul([
+          "Log your weight and body stats and see charts against your own goal.",
+          "Add notes to any dose, so you remember how the week went.",
+          f"Export your history as a CSV or a clean PDF to bring to your next appointment. {PLUS}",
+      ])),
+      PRIVATE,
+      ],
+     "web-ozempic",
+     note=ADVICE,
+     faq=[("Does Nexdose work with Ozempic® and Wegovy®?", "Yes. Add either one by name with a weekly schedule. Nexdose works with any injection your provider prescribes, so it doesn't depend on a brand list."),
+          ("Is Nexdose made by Novo Nordisk?", "No. Nexdose is an independent app. It is not affiliated with or endorsed by Novo Nordisk."),
+          ("I take more than one medicine. Can I track them all?", "Yes. Each one gets its own schedule, color and site history on the same calendar."),
+          FREE_FAQ],
+     tm="Ozempic® and Wegovy® are registered trademarks of Novo Nordisk A/S. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Novo Nordisk. Brand names are used only to describe what you can track.")
+
+page("mounjaro-zepbound-shot-tracker/",
+     "Mounjaro® and Zepbound® Shot Tracker for iPhone | Nexdose",
+     "Track your weekly Mounjaro® or Zepbound® shot, from a pen or a vial. Nexdose schedules shot day, reminds you, rotates sites and logs in one tap. Free, private. Not affiliated with Eli Lilly.",
+     "A shot tracker for Mounjaro® and Zepbound®",
+     "Whether your tirzepatide comes in a pen or a vial, the hard part is remembering which day it is. Nexdose keeps your weekly Mounjaro® or Zepbound® shot on a calendar, reminds you on shot day, and logs it in one tap.",
+     "today", "Nexdose Today's Shots list with the next injection site for each item, with sample names",
+     [("Schedule it once, then forget it", ul([
+         "<strong>Weekly on your day.</strong> Add your medicine by name, choose Weekly, and pick a day and time.",
+         "<strong>Every week, already there.</strong> Your shots appear on the calendar months ahead.",
+         "<strong>Plans change.</strong> Move or skip one dose and only that dose changes.",
+         LOG_ANYWHERE,
+     ])),
+      ("Pens and vials", ul([
+          "Log the dose your prescriber gave you.",
+          f"<strong>Supply tracking:</strong> enter what's in each pen or vial, see what's left on a progress bar, and get reorder reminders on your calendar. {PLUS}",
+      ])),
+      ("Stepping up over time?", f"<p>Enter your prescriber's step-up plan once, and Nexdose moves to the next dose on the date you set. A preview chart shows the whole plan. {PLUS}</p>"),
+      ("Rotate sites without thinking", f'<p>A body map shows where each shot went, and the next one comes with a suggested site. Don\'t need it? Turn it off. <a href="../injection-site-rotation/">How site rotation works</a></p>'),
+      ("Stay motivated", "<p>Earn badges for streaks, doses logged and on-time shots, and log your weight against your own goal. It's a logbook that cheers you on.</p>"),
+      PRIVATE,
+      ],
+     "web-mounjaro",
+     note=ADVICE,
+     faq=[("Does Nexdose work with Mounjaro® and Zepbound®?", "Yes. Add either one by name with a weekly schedule. Nexdose works with any injection your provider prescribes, from a pen or a vial."),
+          ("Is Nexdose made by Eli Lilly?", "No. Nexdose is an independent app. It is not affiliated with or endorsed by Eli Lilly and Company."),
+          ("Can I see my past shots?", "Yes. Shot History groups every dose logged by medicine, or by date, and you can export it."),
+          FREE_FAQ],
+     tm="Mounjaro® and Zepbound® are registered trademarks of Eli Lilly and Company. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Eli Lilly and Company. Brand names are used only to describe what you can track.")
+
+page("telehealth-glp-1-tracker/",
+     "GLP-1 Shot Tracker for Online and Telehealth Programs | Nexdose",
+     "Get your GLP-1 through an online program like Ro or Hims &amp; Hers? Nexdose keeps your shots on a calendar, reminds you, tracks supply and keeps a log for check-ins. Free, private. Not affiliated.",
+     "Prescribed online? Keep your shots on track.",
+     "When your GLP-1 comes through an online program such as Ro or Hims &amp; Hers, your medicine arrives in the mail and staying on schedule happens at home. Nexdose keeps every shot on a calendar, reminds you on shot day, and keeps a clean log for your next check-in.",
+     "weight", "Nexdose weight log with goal progress and chart",
+     [("Pen or vial, it works the same", ol([
+         "Add your medicine by the name on your label, with the dose your prescriber gave you.",
+         "Choose your schedule: weekly, daily, or custom, with a reminder at the time you pick.",
+         "Log each shot in one tap, from the app, a widget, your Apple Watch, or Siri.",
+     ])),
+      ("Know when to reorder", f"<p>Shipments take time. Enter what's in each pen or vial, and Nexdose counts down as you log, shows what's left, and puts a reorder reminder on your calendar before you run out. {PLUS}</p>"),
+      ("Ready for your next check-in", ul([
+          "Your shot history, grouped by medicine or by date.",
+          "Weight and body stats charted against your own goal.",
+          "Notes and symptoms you logged along the way.",
+          f"A CSV or clean PDF report you can share with your provider. {PLUS}",
+      ])),
+      ("Dose changes between visits", f"<p>If your prescriber plans step-ups, enter the plan once and Nexdose moves you to the next dose on the date you set. {PLUS}</p>"),
+      ("Yours, not your program's", "<p>Nexdose doesn't connect to any telehealth service, pharmacy or drug maker. No account, no ads, and your data stays on your iPhone, with optional backup to your own iCloud. You decide what to share.</p>"),
+      ],
+     "web-telehealth",
+     note=ADVICE,
+     faq=[("Does Nexdose connect to my telehealth account?", "No. Nexdose doesn't link to any telehealth service or pharmacy. You enter your schedule yourself, and your data stays on your iPhone."),
+          ("Is Nexdose part of Ro or Hims &amp; Hers?", "No. Nexdose is an independent app, and it isn't affiliated with or endorsed by any telehealth company."),
+          ("My medicine comes in a vial. Does that work?", "Yes. Add it by name, log each dose, and with Plus, track what's left in each vial."),
+          FREE_FAQ],
+     tm="Ro and Hims &amp; Hers are trademarks of their respective owners. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Ro, Hims &amp; Hers, or any telehealth provider, pharmacy or drug maker. Names are used only to describe where some people get their prescriptions.")
