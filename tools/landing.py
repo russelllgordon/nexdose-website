@@ -161,7 +161,17 @@ page("shot-schedule/",
       ])),
       ("See it anywhere", "<p>Widgets on your Home Screen and Lock Screen, an Apple Watch app and complication, and Siri.</p>"),
       ],
-     "web-schedule")
+     "web-schedule",
+     faq=[
+         ("How do I remember my weekly injection schedule?",
+          "Set the schedule once in Nexdose, for example every Monday at 8:00 AM. Each dose appears on the calendar, Today's Shots shows your next dose, and a reminder arrives at dose time. If you move or skip a dose, only that one changes."),
+         ("Is Nexdose a dosing calendar?",
+          "Yes. Every dose you schedule shows on a month calendar, months ahead, with a color and symbol for each peptide or medicine, and a mark once it's logged."),
+         ("Where do I see my next dose?",
+          "On the Today screen, which also shows the site to use, and on the Home Screen and Lock Screen widgets and your Apple Watch."),
+         ("Does it cost anything?",
+          "Scheduling, reminders and logging are free, with no account and no ads. Plus is a one-time upgrade for cycles, dose increases and supply tracking."),
+     ])
 
 page("cycle-scheduler/",
      "Peptide Cycle Tracker: Schedule On and Off Cycles | Nexdose",
