@@ -21,6 +21,18 @@ BLURB = {
     "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
     "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
 }
+MAKER_SHARED = ("I've been taking tirzepatide for almost a year, alongside regular exercise and resistance training. "
+                "As my routine grew, keeping track of which site I used last, and when each cycle switched on or off, got harder, "
+                "so I built Nexdose to handle it for me. I use it every week.")
+MAKER_LINE = {
+    "ozempic-wegovy-shot-tracker/": "If you're on a weekly pen, it works the same way: log the shot, rotate the site, and get reminded next week.",
+    "mounjaro-zepbound-shot-tracker/": "It's the app I use for my own weekly shot.",
+    "telehealth-glp-1-tracker/": "Whoever writes your prescription, keeping track is up to you, and that's what Nexdose is for.",
+    "glp-1-shot-tracker/": "Every one of my weekly shots is logged in it.",
+    "injection-site-rotation/": "The body map is the part I use most: I tap where I injected, and it shows me where to go next.",
+    "shot-schedule/": "I set my schedule once and Nexdose reminds me, so I don't have to think about it.",
+    "cycle-scheduler/": "Cycling on and off was the part I struggled to keep straight, which is why the cycle scheduler exists.",
+}
 PLUS = '<a class="tag" href="../plus/" title="Part of Nexdose Plus">Plus</a>'
 
 
@@ -50,6 +62,10 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
         }) + "</script>\n"
     more = "".join(f'<a class="card" href="../{s}" style="text-decoration:none;color:inherit"><h3>{n}</h3><p>{BLURB[s]}</p></a>'
                    for s, n in PAGES if s != slug)
+    maker = ""
+    if slug in MAKER_LINE:
+        maker = (f'<h2>Why I built Nexdose</h2><div class="maker"><p>{MAKER_SHARED} {MAKER_LINE[slug]}</p>'
+                 f'<p class="note">Russ, maker of Nexdose &middot; <a href="../about/">About</a></p></div>')
     note_html = f'<p class="note">{note}</p>' if note else ""
     if tm:
         note_html += f'<p class="note">{tm}</p>'
@@ -64,6 +80,7 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
 <div class="l-shot">{shot(img, alt)}</div>
 <div class="l-body prose">
 {secs}
+{maker}
 {faq_html}
 {note_html}
 <p style="margin-top:32px">{btn}</p>
