@@ -111,33 +111,30 @@ def rotation_chart():
     c = canvas.Canvas(os.path.join(OUT, "nexdose-site-rotation-chart.pdf"), pagesize=letter)
     c.setTitle("Nexdose Site Rotation Chart"); c.setAuthor("Nexdose")
     header(c, "Site Rotation Chart", "The 12 sites from the Nexdose body map. Write the date each time you use a site, and spread your shots around.")
-    # Body outline (front view), centred in the left half
-    cx, base = 170, 300
-    body, edge = HexColor("#f2eff8"), HexColor("#b9addb")
-    c.setStrokeColor(edge); c.setLineWidth(1.2); c.setFillColor(body)
-    c.circle(cx, base + 330, 28, fill=1, stroke=1)                    # head
-    c.roundRect(cx - 10, base + 290, 20, 16, 4, fill=1, stroke=0)      # neck
-    shapes = [(cx - 58, base - 70, 52, 210, 24), (cx + 6, base - 70, 52, 210, 24),   # legs
-              (cx - 62, base + 90, 124, 70, 20), (cx - 62, base + 120, 124, 180, 26),  # hips, torso
-              (cx - 98, base + 120, 26, 176, 13), (cx + 72, base + 120, 26, 176, 13)]  # arms
-    for x, y, w, h, r in shapes:
-        c.roundRect(x, y, w, h, r, fill=1, stroke=1)
-    for x, y, w, h, r in shapes[:4]:
-        c.roundRect(x + 1.2, y + 1.2, w - 2.4, h - 2.4, r - 1, fill=1, stroke=0)
-    # Zones: (number, x, y, w, h) — numbering matches SITES
-    zw = HexColor("#d9cdfb")
-    zones = [(1, cx - 96, base + 180, 22, 100), (2, cx + 74, base + 180, 22, 100),
-             (3, cx - 58, base + 186, 14, 34), (4, cx + 44, base + 186, 14, 34),
-             (5, cx - 40, base + 206, 36, 30), (6, cx + 4, base + 206, 36, 30),
-             (7, cx - 40, base + 170, 36, 30), (8, cx + 4, base + 170, 36, 30),
-             (9, cx - 30, base - 10, 24, 110), (10, cx - 54, base - 10, 22, 110),
-             (11, cx + 6, base - 10, 24, 110), (12, cx + 32, base - 10, 22, 110)]
-    for n, x, y, w, h in zones:
-        rounded(c, x, y, w, h, 6, zw, PURPLE)
-        c.setFillColor(PURPLE); c.circle(x + w / 2, y + h / 2, 8, fill=1, stroke=0)
-        c.setFillColor(white); c.setFont("Helvetica-Bold", 8.5); c.drawCentredString(x + w / 2, y + h / 2 - 3, str(n))
+    # Body: front-view mannequin line drawing (896x1200 px), left half of the page
+    BODY = os.path.join(OUT, "body-front.png")
+    s, x0, y0 = 290 / 896, 28, 246
+    cx = x0 + 448 * s
+    def P(px, py):
+        return x0 + px * s, y0 + (1200 - py) * s
+    # Zones: (number, centre px, centre py, w px, h px), numbering matches SITES
+    zones = [(1, 168, 560, 70, 230), (2, 728, 560, 70, 230),
+             (3, 292, 640, 50, 110), (4, 604, 640, 50, 110),
+             (5, 398, 575, 90, 85), (6, 498, 575, 90, 85),
+             (7, 398, 690, 90, 85), (8, 498, 690, 90, 85),
+             (9, 365, 1000, 80, 260), (10, 262, 1000, 70, 260),
+             (11, 531, 1000, 80, 260), (12, 634, 1000, 70, 260)]
+    zw = HexColor("#e6dcfd")
+    for n, px, py, w, h in zones:
+        zx, zy = P(px - w / 2, py + h / 2)
+        rounded(c, zx, zy, w * s, h * s, 6, zw, HexColor("#b9a3f0"))
+    c.drawImage(BODY, x0, y0, 896 * s, 1200 * s, mask="auto")
+    for n, px, py, w, h in zones:
+        x, y = P(px, py)
+        c.setFillColor(PURPLE); c.circle(x, y, 8, fill=1, stroke=0)
+        c.setFillColor(white); c.setFont("Helvetica-Bold", 8.5); c.drawCentredString(x, y - 3, str(n))
     c.setFillColor(MUTED); c.setFont("Helvetica-Oblique", 8.5)
-    c.drawCentredString(cx, base - 92, "Front view. Your right is on the left of the picture.")
+    c.drawCentredString(cx, y0 - 14, "Front view. Your right is on the left of the picture.")
     # Site list with date boxes
     lx, ty = 330, H - M - 92
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 11); c.drawString(lx, ty, "Site")
