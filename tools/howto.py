@@ -72,9 +72,9 @@ body = '''
 <h2 id="photos">Progress photos</h2>
 <p>Add a progress photo now and then from the <strong>Weight</strong> page or the <strong>Photos</strong> link in your Trophy case. Choose one from your library or take one with the camera. After you log a weigh-in, a card on Today offers to add a photo too.</p>
 <ul>
-<li><strong>Slideshow:</strong> Nexdose turns your photos into a short slideshow video.</li>
-<li><strong>Before-and-after:</strong> pick two photos for a side-by-side.</li>
-<li><strong>Share or save:</strong> share either one, or save all your photos to your library. Nothing leaves the app unless you choose.</li>
+<li><strong>Slideshow:</strong> watch all your photos play as a slideshow.</li>
+<li><strong>Side by side:</strong> compare two photos next to each other.</li>
+<li><strong>Share a before-and-after:</strong> share it if you want to, or save all your photos to your library. Nothing leaves the app unless you choose.</li>
 </ul>
 <p><strong>Private by design.</strong> Your photos stay behind your app lock. They never appear in notifications or widgets, and they're never sent to us. With iCloud backup on, they back up to your own private iCloud, so they're safe if you change phones.</p>
 

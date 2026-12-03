@@ -29,7 +29,7 @@ features = [
  ("Reminders","Optional notifications at each dose time. Need to change a day? Swipe a future dose on the calendar to move or skip it, and your schedule carries on."),
  ("Dose increases","Plan your titration once, preview it on a chart, and Nexdose moves you up to the next dose on schedule. <span class=tag>Plus</span>"),
  ("Weight and body stats","Log weigh-ins and watch a chart build, with a goal and optional body fat and muscle. With Plus, weight can also come in from Apple Health."),
- ("Progress photos","Add a photo now and then, and Nexdose turns them into a slideshow and a before-and-after you can share if you choose. Photos stay behind your app lock and never appear in notifications or widgets."),
+ ("Progress photos","Add a photo now and then to see a slideshow of them all, compare two side by side, and share a before-and-after if you choose. Photos stay behind your app lock and never appear in notifications or widgets."),
  ("Levels","See a half-life graph of your estimated levels between shots, with an example graph to show how it works. <span class=tag>Plus</span>"),
  ("Supply tracking","See what's left in each pen or vial at a glance, with support for 60 and 80 click pens and reorder reminders on your calendar. <span class=tag>Plus</span>"),
  ("Reports for your provider","Export your history as a clean PDF report <span class=tag>Plus</span> or a CSV file."),
@@ -47,7 +47,7 @@ body = f'''
 
 <section><div class="wrap">
 <h2>New: Today, weigh-ins and progress photos</h2>
-<p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey so far, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose turns your photos into a slideshow and a before-and-after you can share, only if you choose to.</p>
+<p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey so far, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
 <p class="section-intro"><strong>Your photos stay yours.</strong> They're stored on your iPhone behind your app lock, never shown in notifications or widgets, and never sent to us. Back them up to your own private iCloud if you like. No account, ever.</p>
 <p class="section-intro">And it's still a logbook that cheers you on, with badges for streaks, doses logged, on-time shots and site rotation in your Trophy case.</p>
 </div></section>
