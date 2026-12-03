@@ -1,9 +1,11 @@
 from page import render, write, APPSTORE, store_link
 rows = [
- ("One-tap logging, calendar and list views",1,1),
+ ("Today view, calendar and Shot List",1,1),
+ ("One-tap logging",1,1),
  ("Scheduling and reminders",1,1),
  ("Simple body map (12 sites)",1,1),
  ("Weight, body fat and muscle tracking",1,1),
+ ("Progress photos, slideshow and before-and-after",1,1),
  ("CSV export",1,1),
  ("Siri, widgets and Apple Watch",1,1),
  ("Badges, Trophy case and profile",1,1),
