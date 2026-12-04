@@ -27,26 +27,32 @@ write("support/", render("support/", "Nexdose Support and FAQ",
 privacy = '''
 <section><div class="wrap prose">
 <h1>Nexdose Privacy Policy</h1>
-<p>Effective date: October 20, 2026</p>
+<p>Effective date: December 4, 2026</p>
 <p>Nexdose ("the app") is developed by Russell Gordon in St. George, Utah. This policy explains what happens to your information when you use Nexdose.</p>
 <h2>The short version</h2>
 <p>We do not collect your data. Nexdose has no accounts, no ads, no analytics, no third-party tracking, and no servers of ours that receive your information.</p>
 <h2>Information you enter</h2>
-<p>You may enter peptide names, doses, injection sites, dates and times, schedules, notes, and optionally body weight and a goal weight. This information is stored on your device so the app can work. We do not receive it, and we cannot see it.</p>
+<p>You may enter peptide names, doses, injection sites, dates and times, schedules, notes, and optionally body weight, body fat and muscle, a goal weight, and progress photos. This information is stored on your device so the app can work. We do not receive it, and we cannot see it.</p>
 <h2>iCloud sync (optional)</h2>
 <p>If you are signed in to iCloud and iCloud is enabled for Nexdose, your app data is stored in your own private iCloud account using Apple's CloudKit so it can sync between your devices. This data is protected by your Apple ID and is handled under Apple's terms and privacy policy. It is not accessible to us. You can turn this off in iPhone Settings and remove the data from iCloud storage at any time.</p>
 <h2>Apple Health (optional)</h2>
-<p>If you choose to import weight from Apple Health, Nexdose asks for permission to read your weight data. You choose what to allow in iPhone Settings &gt; Health &gt; Data Access &amp; Devices &gt; Nexdose, and you can turn it off at any time. Nexdose reads this data only to show it in the app, and only when you ask it to import. Nexdose does not write any data to Apple Health. We never receive your Apple Health data, and it is never used for advertising or marketing, shared with third parties, or sold.</p>
+<p>If you allow it, Nexdose reads weight, body fat and lean body mass. It never writes to Health. Health data is never used for advertising, shared or sold. You choose what to allow in iPhone Settings &gt; Health &gt; Data Access &amp; Devices &gt; Nexdose, and you can turn it off at any time.</p>
+<h2>Progress photos (optional)</h2>
+<p>You can add photos with your camera or from your photo library. They are stored on your device, sit behind the optional app lock, and never appear in notifications or widgets. If you turn on iCloud sync, they sync to your own private iCloud like your other entries. We cannot see them.</p>
+<h2>Face ID</h2>
+<p>The optional app lock uses Apple's Face ID or your passcode. Nexdose never sees or stores your face data.</p>
+<h2>Purchases</h2>
+<p>Apple handles Nexdose Plus and tips. We never receive your payment details.</p>
 <h2>Notifications</h2>
 <p>If you turn on reminders, Nexdose schedules local notifications on your device. These are created and delivered by your iPhone. No notification data is sent to us.</p>
-<h2>Exports and sharing</h2>
-<p>When you export a PDF or CSV, the file is created on your device. It goes only where you choose to send it, such as Mail, Messages or Files. We do not receive exports.</p>
+<h2>Sharing and exports</h2>
+<p>Slideshows, before-and-after images, and PDF or CSV exports are made on your device. They go only where you choose to send them.</p>
 <h2>Feedback</h2>
 <p>If you choose to email us from within the app or at contact@nexdose.app, we receive only what you write and the email address you send from. We use it only to reply to you.</p>
 <h2>Information we do not collect</h2>
 <p>We do not collect your name, email address (unless you write to us), location, contacts, device identifiers, advertising identifiers, usage analytics or crash data. We do not sell or share personal information, and we do not track you across other apps or websites.</p>
 <h2>Health information</h2>
-<p>Nexdose lets you record personal health-related entries such as doses and weight. This information stays on your device (and your private iCloud if enabled). It is not shared with us or anyone else. Nexdose does not provide medical advice.</p>
+<p>Nexdose lets you record personal health-related entries such as doses, weight and progress photos. This information stays on your device (and your private iCloud if enabled). It is not shared with us or anyone else. Nexdose does not provide medical advice.</p>
 <h2>Data retention and deletion</h2>
 <p>Your data remains on your device until you delete it. You can delete shots and peptides in the app, or delete the app to remove local data. To remove iCloud copies, go to iPhone Settings &gt; your name &gt; iCloud &gt; Manage Account Storage &gt; Nexdose.</p>
 <h2>This website</h2>
