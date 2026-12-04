@@ -20,7 +20,7 @@ rows = [
 ]
 shot_html = "".join(f'<div class="shot-row"><h3>{t}</h3><p class="row-intro">{d}</p><div class="shots">{s}</div></div>' for t,d,s in rows)
 features = [
- ("Start on Today","Nexdose opens on Today: your next shot and site, your journey so far, recent badges and a helpful tip. Your calendar and Shot List are one tap away."),
+ ("Start on Today","Nexdose opens on Today: your next shot and site, your journey with your latest photo, recent badges and a helpful tip. Your calendar and Shot List are one tap away."),
  ("Log in one tap","Tap a due shot to log it. Or log from a Lock Screen widget, your Apple Watch, or Siri."),
  ("Flexible schedules","Weekly, daily, monthly, every weekday or custom. Several doses a day, on and off cycles, and mid-cycle starts."),
  ("Step-by-step setup","Adding a peptide walks you through it: goal, schedule, cycle, injection sites, then optional extras. Editing uses the same simple pages."),
@@ -32,7 +32,8 @@ features = [
  ("Progress photos","Add a photo now and then to see a slideshow of them all, compare two side by side, and share a before-and-after if you choose. Photos stay behind your app lock and never appear in notifications or widgets."),
  ("Levels","See a half-life graph of your estimated levels between shots, with an example graph to show how it works. <span class=tag>Plus</span>"),
  ("Supply tracking","See what's left in each pen or vial at a glance, with support for 60 and 80 click pens and reorder reminders on your calendar. <span class=tag>Plus</span>"),
- ("Reports for your provider","Export your history as a clean PDF report <span class=tag>Plus</span> or a CSV file."),
+ ("Reports for your provider","Choose what goes in a clean PDF report: weight and body composition, levels, supply, photos and badges, with your full shot history at the end. <span class=tag>Plus</span> Or export a CSV file for free."),
+ ("Easy to read","Larger text fits throughout the app, long names show in full, and light mode is easier on the eyes."),
 ]
 feat_html = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t,d in features)
 body = f'''
@@ -47,7 +48,7 @@ body = f'''
 
 <section><div class="wrap">
 <h2>New: Today, weigh-ins and progress photos</h2>
-<p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey so far, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
+<p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey with your latest photo, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
 <p class="section-intro"><strong>Your photos stay yours.</strong> They're stored on your iPhone behind your app lock, never shown in notifications or widgets, and never sent to us. Back them up to your own private iCloud if you like. No account, ever.</p>
 <p class="section-intro">And it's still a logbook that cheers you on, with badges for streaks, doses logged, on-time shots and site rotation in your Trophy case.</p>
 </div></section>

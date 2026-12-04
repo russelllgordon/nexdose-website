@@ -11,7 +11,7 @@ rows = [
  ("Badges, Trophy case and profile",1,1),
  ("Step-by-step peptide setup",1,1),
  ("Detailed body map (72 sites)",0,1),
- ("PDF report for your provider",0,1),
+ ("PDF report for your provider, with the sections you choose",0,1),
  ("Cycle scheduling (on and off cycles)",0,1),
  ("Weight import from CSV and Apple Health",0,1),
  ("Notes and symptoms after a shot",0,1),

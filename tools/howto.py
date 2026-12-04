@@ -20,7 +20,7 @@ body = '''
 </ul></nav>
 
 <h2 id="today">Start on Today</h2>
-<p>Nexdose opens on <strong>Today</strong>. It shows your next shot and where to inject it, your journey so far, any new badges, and a tip that points out the little things, like press and hold to edit.</p>
+<p>Nexdose opens on <strong>Today</strong>. It shows your next shot and where to inject it, your journey with your latest photo, any new badges, and a tip that points out the little things, like press and hold to edit.</p>
 <p>Your calendar and the <strong>Shot List</strong> are one tap away. Use the switch next to the <strong>+</strong> button to move between Today, the calendar and the Shot List. The Shot List shows today's shots and upcoming shots together.</p>
 
 <h2 id="add">Add your first shot</h2>
@@ -36,7 +36,7 @@ body = '''
 <p>On the calendar, the <strong>+</strong> button opens the same steps. On a past day, it also lets you log a shot you took earlier.</p>
 
 <h2 id="schedule">Set a schedule</h2>
-<p>Choose <strong>Daily</strong>, <strong>Weekly</strong>, <strong>Monthly</strong>, <strong>Every weekday</strong> or <strong>Custom</strong>. The day of the week comes from the start date you pick, so for a weekly GLP-1 shot, set the start date to the day you inject.</p>
+<p>Choose <strong>Daily</strong>, <strong>Weekly</strong>, <strong>Monthly</strong>, <strong>Every weekday</strong> or <strong>Custom</strong>. The day of the week comes from the <strong>First Dose</strong> date you pick, so for a weekly GLP-1 shot, set it to the day you inject. A <strong>Repeats on</strong> summary updates as you go, so you can check the schedule before you save.</p>
 <ul>
 <li><strong>Already mid-cycle?</strong> Pick the day you took the first dose of this cycle as the start date, and Nexdose works out where you are.</li>
 <li><strong>More than one dose a day?</strong> Set Doses per day to 2 or 3 and choose a time for each.</li>
@@ -50,7 +50,7 @@ body = '''
 <li><strong>Apple Watch:</strong> open Nexdose on your watch and tap the check. The watch-face complication shows your next shot.</li>
 <li><strong>Siri:</strong> ask Siri to log your shot in Nexdose.</li>
 </ul>
-<p>Logged by mistake? Tap <strong>Undo</strong> in the message that appears.</p>
+<p>Doses that aren't due yet are greyed out, so you can't log one early by accident. Logged by mistake? Tap <strong>Undo</strong> in the message that appears.</p>
 
 <h2 id="move">Move or skip a dose</h2>
 <p>On the calendar, open a future day and swipe a dose to move it to another day or skip it. In the Shot List, swipe right on a due shot and choose <strong>Move</strong> to pick a new date and time for just that dose, or skip it if you missed it. You can also press and hold a due shot for <strong>Edit</strong>, <strong>Move or skip</strong>, and <strong>Remove</strong>. Your regular schedule carries on unchanged.</p>
@@ -79,7 +79,12 @@ body = '''
 <p><strong>Private by design.</strong> Your photos stay behind your app lock. They never appear in notifications or widgets, and they're never sent to us. With iCloud backup on, they back up to your own private iCloud, so they're safe if you change phones.</p>
 
 <h2 id="export">Export a report</h2>
-<p>Open the menu and choose <strong>Export</strong>. Create a CSV file (free) or a PDF report <a class="tag" href="../plus/" title="Part of Nexdose Plus">Plus</a> that shows each peptide's current dose and schedule. If you turn on notes and symptoms in Settings, they're included too. Share it with your provider or save it to Files.</p>
+<p>Open the menu and choose <strong>Export</strong>.</p>
+<ul>
+<li><strong>PDF report</strong> <a class="tag" href="../plus/" title="Part of Nexdose Plus">Plus</a>: tick the sections you want, such as weight and body composition, levels, supply, progress photos and badges. Each peptide's current dose and schedule come first, and your full shot history is at the end. If you turn on notes and symptoms in Settings, they're included too.</li>
+<li><strong>CSV file</strong> (free): a spreadsheet of your shots, in its own section.</li>
+</ul>
+<p>Share it with your provider or save it to Files. Photos are only included if you tick them.</p>
 
 <h2 id="sync">Sync and lock</h2>
 <ul>
