@@ -109,6 +109,7 @@ page("glp-1-shot-tracker/",
      ])),
       ("Track what changes", ul([
           "<strong>View weight loss, body fat loss and muscle gain</strong> against a goal, with charts from one month to all time.",
+          "<strong>Progress photos.</strong> Add one now and then and see a slideshow or a before-and-after. Private behind your app lock, and shared only if you choose.",
           f"<strong>Dose increases.</strong> Plan your steps up once, and Nexdose moves you to the next dose on schedule. {PLUS}",
           f"<strong>Pens and vials.</strong> Know how much is left before you run out. {PLUS}",
           f"<strong>Reports for your provider.</strong> Export your history as a CSV, or as a clean PDF. {PLUS}",
