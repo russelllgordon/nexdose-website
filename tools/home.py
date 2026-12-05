@@ -4,7 +4,7 @@ ld = '''<script type="application/ld+json">
 </script>
 '''
 # New screens for the Today + progress photos update use placeholders (file None) until final captures arrive.
-shots = [(None,"Today view with the next shot and site, a journey card, recent badges and a tip","Start on Today"),("calendar","Nexdose calendar showing logged and upcoming shots for the month","See your month at a glance"),("calendar-logged","Calendar with a Logged message and Undo button after tapping a shot","Log a shot in one tap"),(None,"Shot List with today's and upcoming shots together, each with its next injection site","Today and upcoming, in one list"),("all-peptides","All Peptides list showing each schedule, cycle, sites and dose-up step","Every schedule in one place"),("trophies","Trophy case with streak and doses-logged badges","Earn badges as you go"),("history","Shot History grouped by peptide with totals at the top","Every dose, organized"),("body-map","Body map showing recent injection sites by zone","Rotate sites without thinking"),("levels","Levels graph showing estimated levels between shots","See your levels"),("weight","Weight log with goal progress and chart","Log your weigh-ins"),(None,"Progress photos gallery with a slideshow button","Progress photos, kept private"),(None,"Side-by-side before-and-after made from two progress photos","A before-and-after to share, if you want")]
+shots = [("tour-today","Meet Today screen from the Nexdose tour: your shots for the day, your journey, new badges and a heads-up","Start on Today"),("calendar","Nexdose calendar showing logged and upcoming shots for the month","See your month at a glance"),("calendar-logged","Calendar with a Logged message and Undo button after tapping a shot","Log a shot in one tap"),("all-peptides","All Peptides list showing each schedule, cycle, sites and dose-up step","Every schedule in one place"),("trophies","Trophy case with streak and doses-logged badges","Earn badges as you go"),("history","Shot History grouped by peptide with totals at the top","Every dose, organized"),("body-map","Body map showing recent injection sites by zone","Rotate sites without thinking"),("levels","Levels graph showing estimated levels between shots","See your levels"),("weight","Weight log with goal progress and chart","Log your weigh-ins"),("tour-photos","See your progress screen from the Nexdose tour: progress photos become a slideshow and a before-and-after, kept behind your app lock","Progress photos, kept private")]
 def fig(f,a,c,kind="",w=660,ht=1434):
     return f'<figure class="shot {kind}"><picture><source srcset="assets/shots/{f}.webp" type="image/webp"><img src="assets/shots/{f}.jpg" alt="{a}" width="{w}" height="{ht}" loading="lazy"></picture><figcaption>{c}</figcaption></figure>'
 def shot(f,a,c):
@@ -35,7 +35,28 @@ features = [
  ("Reports for your provider","Choose what goes in a clean PDF report: weight and body composition, levels, supply, photos and badges, with your full shot history at the end. <span class=tag>Plus</span> Or export a CSV file for free."),
  ("Easy to read","Larger text fits throughout the app, long names show in full, and light mode is easier on the eyes."),
 ]
-feat_html = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t,d in features)
+# Line icons (Lucide-style, drawn at 24x24) and a color for each feature card, keyed by card title.
+ICON = {
+ "Start on Today":('#f08c1c','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+ "Log in one tap":('#2fa45a','<circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
+ "Flexible schedules":('#6a3fd6','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>'),
+ "Step-by-step setup":('#2f7fe0','<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>'),
+ "Badges and a Trophy case":('#e0a312','<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'),
+ "Smart site rotation":('#e0457b','<circle cx="12" cy="4.5" r="1.8"/><path d="m9 21 3-7 3 7M5.5 8.5 12 10l6.5-1.5M12 10v4"/>'),
+ "Reminders":('#ef6a3a','<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
+ "Dose increases":('#8a4fe0','<path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M15 4h4v4"/>'),
+ "Weight and body stats":('#14a3a8','<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>'),
+ "Progress photos":('#d14bc4','<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
+ "Levels":('#3b6fe0','<path d="M3 3v18h18"/><path d="M7 7c1 0 1.5 9 5 9s4-4 8-4"/>'),
+ "Supply tracking":('#1e9e8a','<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
+ "Reports for your provider":('#5b5fd6','<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>'),
+ "Easy to read":('#6a3fd6','<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'),
+}
+def feat_card(t,d):
+    c,paths = ICON.get(t,('#6a3fd6','<circle cx="12" cy="12" r="9"/>'))
+    icon = f'<span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>'
+    return f'<div class="card feature" style="--c:{c}">{icon}<h3>{t}</h3><p>{d}</p></div>'
+feat_html = "".join(feat_card(t,d) for t,d in features)
 body = f'''
 <section class="hero dark"><div class="wrap">
 <h1>Track every dose.<br>Rotate every site.</h1>
