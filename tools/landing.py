@@ -323,6 +323,8 @@ STORY = ul([
     "<strong>Protein first, every meal.</strong> I'm not doing keto or any special diet. I just make sure I get my protein, and I don't track carbs or fat. They end up on my plate anyway.",
     "<strong>Lean protein sits better with me.</strong> When I eat a lot of carbs, sugar, bread, pasta or pizza, I get bloated and crampy, and end up with diarrhea or constipation. Meals built around good protein don't do that to me.",
     "<strong>It's harder than it sounds.</strong> How much protein? Some days it feels like more than I can eat. I get full fast on a GLP-1, and that's exactly why the protein goes first.",
+    # PLACEHOLDER: Russ's go-to protein foods, in his words. Fill in before merging.
+    "<strong>My go-to protein foods:</strong> [Russ to add 4 to 6 favorites, for example what's usually on the plate at breakfast, lunch and dinner].",
     "<strong>Water and weights round it out.</strong> I drink lots of water, and I keep up my resistance training.",
 ])
 
