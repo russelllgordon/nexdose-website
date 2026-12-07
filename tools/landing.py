@@ -1,5 +1,5 @@
 """Search landing pages: one page per thing people search for. Text comes from Russ's approved drafts doc."""
-from page import render, write, store_link
+from page import render, write, store_link, CHECKINS_LIVE
 
 PAGES = [
     ("glp-1-shot-tracker/", "GLP-1 shot tracker"),
@@ -10,6 +10,7 @@ PAGES = [
     ("ozempic-wegovy-shot-tracker/", "Ozempic® and Wegovy® tracker"),
     ("mounjaro-zepbound-shot-tracker/", "Mounjaro® and Zepbound® tracker"),
     ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
+    ("keep-muscle-on-glp-1/", "Keeping muscle on a GLP-1"),
 ]
 BLURB = {
     "glp-1-shot-tracker/": "Never miss your weekly shot.",
@@ -20,6 +21,7 @@ BLURB = {
     "ozempic-wegovy-shot-tracker/": "Your weekly pen, on a calendar.",
     "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
     "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
+    "keep-muscle-on-glp-1/": "Protein, strength and water, explained.",
 }
 MAKER_SHARED = ("I've been taking tirzepatide for almost a year, alongside regular exercise and resistance training. "
                 "As my routine grew, keeping track of which site I used last, and when each cycle switched on or off, got harder, "
@@ -49,8 +51,10 @@ def ol(items):
     return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
 
-def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm=""):
+def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm="", top_cta=True):
     btn = f'<a class="btn" href="{store_link(campaign)}">Get Nexdose free</a>'
+    head_cta = (f'{btn}\n<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription.</p>'
+                if top_cta else "")
     secs = "".join(f"<h2>{h}</h2>{b}" for h, b in sections)
     faq_html = ld = ""
     if faq:
@@ -74,8 +78,7 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
 <div class="l-head">
 <h1>{h1}</h1>
 <p class="lead">{intro}</p>
-{btn}
-<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription.</p>
+{head_cta}
 </div>
 <div class="l-shot">{shot(img, alt)}</div>
 <div class="l-body prose">
@@ -294,3 +297,75 @@ page("telehealth-glp-1-tracker/",
           ("My medicine comes in a vial. Does that work?", "Yes. Add it by name, log each dose, and with Plus, track what's left in each vial."),
           FREE_FAQ],
      tm="Ro and Hims &amp; Hers are trademarks of their respective owners. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Ro, Hims &amp; Hers, or any telehealth provider, pharmacy or drug maker. Names are used only to describe where some people get their prescriptions.")
+
+
+# Educational page: keeping muscle while losing weight on a GLP-1. Rules: general guidance only, every figure
+# attributed to its source, no dose or gram instructions, no results claims, Russ's story framed as his own.
+SRC = [
+    ("Mozaffarian D, et al. Nutritional priorities to support GLP-1 therapy for obesity: a joint advisory from the American College of Lifestyle Medicine, the American Society for Nutrition, the Obesity Medicine Association, and The Obesity Society. 2025.",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC12125019/"),
+    ("Neeland IJ, Linge J, Birkenfeld AL. Changes in lean body mass with glucagon-like peptide-1-based therapies and mitigation strategies. Diabetes, Obesity and Metabolism. 2024.",
+     "https://pubmed.ncbi.nlm.nih.gov/38937282/"),
+    ("Centers for Disease Control and Prevention. Adult activity: an overview (Physical Activity Guidelines for Americans).",
+     "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"),
+]
+
+
+def cite(n):
+    return f'<sup><a href="#src-{n}" aria-label="Source {n}">{n}</a></sup>'
+
+
+SOURCES_HTML = '<ol class="sources">' + "".join(
+    f'<li id="src-{i}">{t} <a href="{u}" rel="noopener">{u.split("//")[1].split("/")[0]}</a></li>'
+    for i, (t, u) in enumerate(SRC, 1)) + "</ol>"
+
+STORY = ul([
+    "<strong>Protein first, every meal.</strong> I'm not doing keto or any special diet. I just make sure I get my protein, and I don't track carbs or fat. They end up on my plate anyway.",
+    "<strong>Lean protein sits better with me.</strong> When I eat a lot of carbs, sugar, bread, pasta or pizza, I get bloated and crampy, and end up with diarrhea or constipation. Meals built around good protein don't do that to me.",
+    "<strong>It's harder than it sounds.</strong> How much protein? Some days it feels like more than I can eat. I get full fast on a GLP-1, and that's exactly why the protein goes first.",
+    "<strong>Water and weights round it out.</strong> I drink lots of water, and I keep up my resistance training.",
+])
+
+CHECKIN_LINE = ("<li><strong>Daily check-ins:</strong> tap Water, Protein and Move once a day and watch your week fill in, "
+                "with badges along the way. No counting grams or calories.</li>") if CHECKINS_LIVE else ""
+
+page("keep-muscle-on-glp-1/",
+     "How to Keep Muscle on a GLP-1: Protein, Strength Training and Water | Nexdose",
+     "Losing weight on a GLP-1? Some of what you lose can be muscle. What common guidance says about protein, strength training and water, plus one GLP-1 user's own routine.",
+     "How to keep muscle on a GLP-1",
+     "When a GLP-1 turns down your appetite, the weight can come off quickly, and not all of it is fat. Here's why muscle is worth protecting, the three everyday habits that guidance points to again and again, and how I fit them into my own week.",
+     "weight", "Nexdose weight log with goal progress and chart",
+     [("Why muscle matters when you're losing weight",
+       f"<p>When you lose weight, some of what you lose is lean mass, and part of lean mass is muscle. In one large trial of weekly semaglutide, about 38% of the weight people lost was lean mass, according to a 2025 joint advisory from four obesity and nutrition societies.{cite(1)} Across studies, the share has ranged widely, from about 15% to as much as 60%, depending on who was studied and the medicine used.{cite(2)}</p>"
+       f"<p>Lean mass also includes water, organs and bone, so not all of it is muscle. Still, the same advisory lists preserving muscle and bone mass among its nutrition priorities for people on GLP-1 medicines.{cite(1)} That's why the conversation is shifting from &ldquo;how much did I lose&rdquo; to &ldquo;what did I lose&rdquo;.</p>"),
+      ("Habit 1: Protein first",
+       f"<p>GLP-1 medicines can leave you full on much less food. The joint advisory notes that low protein intake from reduced appetite may contribute to muscle loss.{cite(1)} When every meal is smaller, eating the protein first means it doesn't get crowded out.</p>"
+       f"<p><strong>How much?</strong> That depends on you. For context, the advisory notes that the general adult reference is 0.8 grams of protein per kilogram of body weight a day, and that higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss.{cite(1)} Your care team or a registered dietitian can help you work out the right amount for your body and your health.</p>"),
+      ("Habit 2: Strength training",
+       f"<p>The advisory recommends resistance training to help preserve muscle and bone during GLP-1 treatment.{cite(1)} For adults in general, the CDC says to aim for at least 2 days a week of muscle-strengthening activity that works all major muscle groups, along with 150 minutes a week of moderate activity such as brisk walking.{cite(3)}</p>"
+       "<p>Strength work can be free weights, machines, bands, or bodyweight moves like squats, push-ups and lunges. New to it? A trainer, a physical therapist or your care team can help you start safely.</p>"),
+      ("Habit 3: Water",
+       f"<p>Nausea, vomiting and diarrhea can happen on GLP-1 medicines, especially early on, and they can lead to dehydration. The advisory says efforts should be made to prevent dehydration, and it encourages adequate fluids, which also help with constipation.{cite(1)} Ask your care team how much fluid is right for you.</p>"),
+      ("What works for me",
+       '<div class="maker"><p>I\'ve been on tirzepatide for almost a year, alongside regular exercise and resistance training. Honestly, losing muscle scares me. I want to stay strong while the weight comes off. Here\'s what works for me. It\'s my own experience, not advice.</p>'
+       + STORY +
+       '<p class="note">Russ, maker of Nexdose &middot; <a href="../about/">About</a></p></div>'),
+      ("Keep track of your routine",
+       "<p>I built Nexdose to keep my own weekly shot on schedule, and it helps with the rest of the routine too:</p>"
+       "<ul>"
+       "<li><strong>Weigh-ins with body stats:</strong> log your weight, and optionally body fat and muscle, and see them charted against your own goal.</li>"
+       "<li><strong>Progress photos:</strong> private on your iPhone, behind your app lock.</li>"
+       + CHECKIN_LINE +
+       "<li><strong>Your shots, handled:</strong> a calendar, shot-day reminders and one-tap logging.</li>"
+       "</ul>"
+       "<p>It's a logbook, not a coach. Nexdose doesn't tell you what to eat or how to train.</p>"),
+      ("Sources", SOURCES_HTML),
+      ],
+     "web-muscle",
+     top_cta=False,
+     note="This page shares general information and one person's experience. It isn't medical advice. Talk with your care team before you change how you eat, drink or exercise.",
+     faq=[("Do GLP-1 medicines cause muscle loss?", "Losing weight usually includes losing some lean mass, and that's true on GLP-1 medicines too. How much varies between studies and between people. Your care team can talk with you about your own situation."),
+          ("How much protein do I need on a GLP-1?", "It depends on you. A 2025 joint advisory from four obesity and nutrition societies notes 0.8 g per kg of body weight a day as the general adult reference, and says higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss. Your care team or a registered dietitian can help you set your own."),
+          ("Do I have to do keto or count macros?", "No diet is required to put protein first. Some people, like the maker of Nexdose, simply make sure each meal starts with protein and don't track anything else. Ask your care team what fits you."),
+          ("Does Nexdose count calories or macros?", "No. Nexdose tracks your shots, weigh-ins, body stats and progress photos." + (" Daily check-ins let you tap Water, Protein and Move once a day, without counting grams or calories." if CHECKINS_LIVE else "")),
+          FREE_FAQ])

@@ -3,6 +3,9 @@ SITE = "https://www.nexdose.app"
 NAV = [("", "Home"), ("plus/", "Plus"), ("how-to/", "How-to"), ("about/", "About"), ("support/", "Support")]
 FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation/", "Site rotation"), ("shot-schedule/", "Shot schedule"), ("cycle-scheduler/", "Cycle scheduler"), ("printable-shot-log/", "Free printables"), ("privacy-policy/", "Privacy Policy"), ("support/", "Support")]
 APPSTORE = "https://apps.apple.com/app/id6824021246"
+# Flip to True once the Daily check-ins update (Water, Protein, Move) is live on the App Store.
+# It turns on the home page "Why these three?" section and the check-in lines on /keep-muscle-on-glp-1/.
+CHECKINS_LIVE = False
 # App Store Connect provider token (Analytics > Acquisition > Campaigns). Empty until Russ shares it.
 PT = "129632683"
 # Channels that get their own short link, nexdose.app/go/<name>/, counted as a page in Cloudflare.
@@ -48,7 +51,7 @@ def render(slug, title, desc, body, extra_head=""):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five iPhones showing Nexdose: calendar, peptide list, levels, weight and supply">
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
-<link rel="stylesheet" href="{r}assets/style.css?v=10">
+<link rel="stylesheet" href="{r}assets/style.css?v=11">
 {extra_head}</head>
 <body>
 <header class="site"><div class="wrap">

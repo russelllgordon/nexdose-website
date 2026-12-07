@@ -1,4 +1,4 @@
-from page import render, write, APPSTORE, store_link
+from page import render, write, APPSTORE, store_link, CHECKINS_LIVE
 ld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private injection tracker for weekly GLP-1 shots and other injections. One-tap logging, site rotation, reminders and reports. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"},{"@type":"Offer","price":"14.99","priceCurrency":"USD","name":"Nexdose Plus (one-time purchase)"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596"]}
 </script>
@@ -57,6 +57,16 @@ def feat_card(t,d):
     icon = f'<span class="f-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths}</svg></span>'
     return f'<div class="card feature" style="--c:{c}">{icon}<h3>{t}</h3><p>{d}</p></div>'
 feat_html = "".join(feat_card(t,d) for t,d in features)
+# Daily check-ins section: shown only once the update with Water, Protein and Move is on the App Store (CHECKINS_LIVE in page.py).
+checkins = '''
+<section class="alt"><div class="wrap">
+<h2>Water, protein, move: a quick daily check-in</h2>
+<ul class="checkins"><li>Water</li><li>Protein</li><li>Move</li></ul>
+<p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, with badges along the way. No counting grams or calories.</p>
+<p class="section-intro"><strong>Why these three?</strong> They're often recommended to help keep muscle while losing weight. Appetite often drops on a GLP-1, so protein comes first, with water and strength training alongside it. Ask your care team what's right for you.</p>
+<a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a>
+</div></section>
+''' if CHECKINS_LIVE else ""
 body = f'''
 <section class="hero dark"><div class="wrap">
 <h1>Track every dose.<br>Rotate every site.</h1>
@@ -66,7 +76,7 @@ body = f'''
 <p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic), tirzepatide (Mounjaro, Zepbound) and other injections.</p>
 <picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Five Nexdose screens: calendar, all peptides, Levels, weight log and peptide supply" width="1376" height="628"></picture>
 </div></section>
-
+{checkins}
 <section><div class="wrap">
 <h2>New: Today, weigh-ins and progress photos</h2>
 <p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey with your latest photo, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
