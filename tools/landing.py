@@ -323,10 +323,18 @@ STORY = ul([
     "<strong>Protein first, every meal.</strong> I'm not doing keto or any special diet. I just make sure I get my protein, and I don't track carbs or fat. They end up on my plate anyway.",
     "<strong>Lean protein sits better with me.</strong> When I eat a lot of carbs, sugar, bread, pasta or pizza, I get bloated and crampy, and end up with diarrhea or constipation. Meals built around good protein don't do that to me.",
     "<strong>It's harder than it sounds.</strong> How much protein? Some days it feels like more than I can eat. I get full fast on a GLP-1, and that's exactly why the protein goes first.",
-    # PLACEHOLDER: Russ's go-to protein foods, in his words. Fill in before merging.
-    "<strong>My go-to protein foods:</strong> [Russ to add 4 to 6 favorites, for example what's usually on the plate at breakfast, lunch and dinner].",
     "<strong>Water and weights round it out.</strong> I drink lots of water, and I keep up my resistance training.",
 ])
+
+# Russ's own picks, in his words (2026-12-07). Brands are his personal choices: no links, nothing sponsored.
+FOODS = ("<p><strong>My go-to protein foods.</strong> I try to get most of my protein from food, not supplements, whenever I can.</p>" + ul([
+    "<strong>Meat and fish:</strong> fish, poultry, lean beef and pork, and jerky of all kinds, as long as it has no added sugar.",
+    "<strong>Eggs and dairy:</strong> eggs, cottage cheese, hard cheeses and Greek yogurt. My wife loves Chobani protein drinks.",
+    "<strong>Beans:</strong> black beans, pinto beans, honestly any beans. Soy works too, though I'm not a tofu fan.",
+    "<strong>Nuts and seeds:</strong> any nuts, in moderation (roasted peanuts in the shell are my favorite), plus quinoa, pepitas, edamame, chickpeas and chia seeds.",
+    "<strong>Everyday swaps:</strong> protein pasta and keto tortillas. A protein bar now and then, but read the label: most have sugar or sugar alcohols.",
+    "<strong>Shakes:</strong> for me, a shake on top of normal food is what makes my protein goal doable. Homemade tastes a lot better than store-bought. I use Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream, because with vanilla I can make any other flavor (you can't do that with chocolate). I also add unflavored Vital Proteins Collagen Peptides.",
+]) + '<p class="note">Brands are just what I use. Nobody pays me to mention them.</p>')
 
 CHECKIN_LINE = ("<li><strong>Daily check-ins:</strong> tap Water, Protein and Move once a day and watch your week fill in, "
                 "with badges along the way. No counting grams or calories.</li>") if CHECKINS_LIVE else ""
@@ -350,7 +358,7 @@ page("keep-muscle-on-glp-1/",
        f"<p>Nausea, vomiting and diarrhea can happen on GLP-1 medicines, especially early on, and they can lead to dehydration. The advisory says efforts should be made to prevent dehydration, and it encourages adequate fluids, which also help with constipation.{cite(1)} Ask your care team how much fluid is right for you.</p>"),
       ("What works for me",
        '<div class="maker"><p>I\'ve been on tirzepatide for almost a year, alongside regular exercise and resistance training. Honestly, losing muscle scares me. I want to stay strong while the weight comes off. Here\'s what works for me. It\'s my own experience, not advice.</p>'
-       + STORY +
+       + STORY + FOODS +
        '<p class="note">Russ, maker of Nexdose &middot; <a href="../about/">About</a></p></div>'),
       ("Keep track of your routine",
        "<p>I built Nexdose to keep my own weekly shot on schedule, and it helps with the rest of the routine too:</p>"
