@@ -1,11 +1,11 @@
-"""Russipies: Russ's 8 high-protein smoothies. Recipe data lives in recipe_cards.py (same text as the printable cards).
+"""Russipes: Russ's 8 high-protein smoothies. Recipe data lives in recipe_cards.py (same text as the printable cards).
 Rules: no health or results claims, no brands, macros labelled as estimates, Performance Stack left off (Russ 2026-12-08)."""
 import json
 from page import render, write, store_link, SITE
 from recipe_cards import R, STEPS
 
 SLUG = "protein-smoothie-recipes/"
-PDF = "../assets/printables/russipies-recipe-cards.pdf"
+PDF = "../assets/printables/russipes-recipe-cards.pdf"
 PAGE_STORY = {"banana-con-leche": "My high-protein take on the family classic, and easily my #1."}
 
 
@@ -17,7 +17,7 @@ def card(n, r):
     return f'''<article class="recipe" id="{r["slug"]}">
 <picture><source srcset="../assets/russipies/{r["slug"]}.webp" type="image/webp"><img src="../assets/russipies/{r["slug"]}.jpg" alt="{r["name"]} protein smoothie in a tall glass" width="640" height="640" loading="lazy"></picture>
 <div class="r-body">
-<p class="r-num">Russipie no. {n}</p>
+<p class="r-num">Russipe no. {n}</p>
 <h3>{r["name"]}{aka}</h3>
 <p class="r-story">{PAGE_STORY.get(r["slug"], r["story"])}</p>
 <ul class="macros" aria-label="Estimated macros per smoothie"><li><strong>~{kcal}</strong> kcal</li><li class="p"><strong>{p} g</strong> protein</li><li><strong>{c} g</strong> carbs</li><li><strong>{f} g</strong> fat</li></ul>
@@ -31,7 +31,7 @@ steps = "".join(f"<li>{s}</li>" for s in STEPS)
 
 body = f'''
 <section><div class="wrap">
-<h1 class="page-h1">Russipies: 8 high-protein smoothies</h1>
+<h1 class="page-h1">Russipes: 8 high-protein smoothies</h1>
 <p class="lead page-lead">Growing up, my dad introduced our family to Banana con leche, or what we call &ldquo;Banana Drink.&rdquo; It's still my favorite, so I turned it into a high-protein shake. Seven more followed. These are the smoothies I actually make, each with over 40 grams of protein.</p>
 <p><a class="btn" href="{PDF}" download>Download the printable recipe cards</a></p>
 <p class="note">Free PDF, 8 cards, two to a page. No sign-up, no email.</p>
@@ -41,7 +41,7 @@ body = f'''
 <section class="alt"><div class="wrap">
 <h2>How I blend every one</h2>
 <ol class="r-steps">{steps}</ol>
-<p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor.</p>
+<p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor, and unsweetened oat milk. When a Russipe needs a little more sweetness, I add 2 to 4 tablespoons of a coffee creamer with simple ingredients. The macros don't include creamer.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -51,7 +51,7 @@ body = f'''
 
 <section class="alt"><div class="wrap printables-wrap">
 <div class="card printable r-print">
-<a href="{PDF}"><picture><source srcset="../assets/printables/russipies-recipe-cards-preview.webp" type="image/webp"><img src="../assets/printables/russipies-recipe-cards-preview.jpg" alt="Preview of the printable Russipies recipe cards: two cards on a letter page, each with a photo, macros and ingredients" width="600" height="776" loading="lazy"></picture></a>
+<a href="{PDF}"><picture><source srcset="../assets/printables/russipes-recipe-cards-preview.webp" type="image/webp"><img src="../assets/printables/russipes-recipe-cards-preview.jpg" alt="Preview of the printable Russipes recipe cards: two cards on a letter page, each with a photo, macros and ingredients" width="600" height="776" loading="lazy"></picture></a>
 <div><h2>Print them for the kitchen</h2>
 <p>All 8 recipes as half-page cards, with the photo, ingredients, blend steps and macros on each. Print on US Letter or A4, cut along the line, and keep them by the blender.</p>
 <p><a class="btn secondary" href="{PDF}" download>Download PDF</a></p></div>
@@ -62,7 +62,7 @@ body = f'''
 <h2>Why a shake?</h2>
 <p>On a GLP-1, I get full fast, and getting enough protein can feel like more than I can eat. A shake on top of normal food is what makes it doable for me. I wrote more about that, and about <a href="../keep-muscle-on-glp-1/">keeping muscle while losing weight</a>, on its own page.</p>
 <h2>About the macros</h2>
-<p>The numbers are estimates per smoothie, added up from typical values for each ingredient. They assume a protein powder with about 120 calories and 24 grams of protein per scoop, collagen peptides with about 70 calories and 18 grams of protein per 2 tablespoons, original oat milk and 2% milk. Your brands will change them, so check your labels.</p>
+<p>The numbers are estimates per smoothie, added up from typical values for each ingredient. They assume a protein powder with about 120 calories and 24 grams of protein per scoop, collagen peptides with about 70 calories and 18 grams of protein per 2 tablespoons, unsweetened oat milk and 2% milk, and no creamer. Your brands will change them, so check your labels.</p>
 <h2>Keep track of the rest of your routine</h2>
 <p>I built Nexdose to keep my own weekly shot on schedule. It puts your shots on a calendar, reminds you on shot day, and logs your weigh-ins and private progress photos. Free for iPhone, with no account and no ads.</p>
 <p><a class="btn" href="{store_link('web-recipes')}">Get Nexdose free</a></p>
@@ -83,6 +83,6 @@ ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": 
     for i, r in enumerate(R, 1)]}
 
 write(SLUG.rstrip("/"), render(SLUG,
-    "Russipies: 8 High-Protein Smoothie Recipes (Free Printable Cards) | Nexdose",
+    "Russipes: 8 High-Protein Smoothie Recipes (Free Printable Cards) | Nexdose",
     "Eight homemade protein smoothies with 40+ grams of protein each, from Banana con Leche to PB-JB. Exact measurements, estimated macros and free printable recipe cards.",
     body, '<script type="application/ld+json">' + json.dumps(ld) + "</script>\n"))

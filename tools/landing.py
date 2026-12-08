@@ -11,7 +11,7 @@ PAGES = [
     ("mounjaro-zepbound-shot-tracker/", "Mounjaro® and Zepbound® tracker"),
     ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
     ("keep-muscle-on-glp-1/", "Keeping muscle on a GLP-1"),
-    ("protein-smoothie-recipes/", "Russipies protein smoothies"),
+    ("protein-smoothie-recipes/", "Russipes protein smoothies"),
 ]
 BLURB = {
     "glp-1-shot-tracker/": "Never miss your weekly shot.",
@@ -335,7 +335,7 @@ FOODS = ("<p><strong>My go-to protein foods.</strong> I try to get most of my pr
     "<strong>Beans:</strong> black beans, pinto beans, honestly any beans. Soy works too, though I'm not a tofu fan.",
     "<strong>Nuts and seeds:</strong> any nuts, in moderation (roasted peanuts in the shell are my favorite), plus quinoa, pepitas, edamame, chickpeas and chia seeds.",
     "<strong>Everyday swaps:</strong> protein pasta and keto tortillas. A protein bar now and then, but read the label: most have sugar or sugar alcohols.",
-    "<strong>Shakes:</strong> for me, a shake on top of normal food is what makes my protein goal doable. Homemade tastes a lot better than store-bought. I use Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream, because with vanilla I can make any other flavor (you can't do that with chocolate). I also add unflavored Vital Proteins Collagen Peptides. My 8 favorite recipes are on the <a href=\"../protein-smoothie-recipes/\">Russipies page</a>, with free printable cards.",
+    "<strong>Shakes:</strong> for me, a shake on top of normal food is what makes my protein goal doable. Homemade tastes a lot better than store-bought. I use Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream, because with vanilla I can make any other flavor (you can't do that with chocolate). I also add unflavored Vital Proteins Collagen Peptides. My 8 favorite recipes are on the <a href=\"../protein-smoothie-recipes/\">Russipes page</a>, with free printable cards.",
 ]) + '<p class="note">Brands are just what I use. Nobody pays me to mention them.</p>')
 
 CHECKIN_LINE = ("<li><strong>Daily check-ins:</strong> tap Water, Protein and Move once a day and watch your week fill in, "
