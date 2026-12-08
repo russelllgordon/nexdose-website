@@ -20,9 +20,10 @@ P = 26
 STORE = "https://apps.apple.com/app/apple-store/id6824021246?pt=129632683&ct=recipe-cards&mt=8"
 SITE = "https://www.nexdose.app/?utm_source=recipe-cards"
 
-STEPS = ["Base: pour in the liquids, then any fresh fruit or nut butter. Want it sweeter? Add 2 to 4 tbsp creamer.",
+STEPS = ["Base: pour in the liquids, then any fresh fruit or nut butter. Want it sweeter? Add 2 to 4 tbsp creamer to a shake, or a little honey to a fruit smoothie.",
          "Powders: add protein powder, collagen and any spices.",
          "Chill & blend: frozen fruit or ice goes in last. Blend on high until smooth."]
+TIP = "Make it yours: add \u00bd cup plain Greek yogurt for a tangy, yogurty taste and extra protein. Add-ins aren't counted in the macros."
 
 R = [
  dict(slug="banana-con-leche", name="Banana con Leche", aka="“Banana Drink”", tint="#f3d99b",
@@ -142,6 +143,10 @@ def card(c, r, n, y0):
         for ln in wrap(c, st, "Helvetica", 9, rw - 16):
             c.drawString(rx + 16, y, ln); y -= 11.5
         y -= 2
+    y -= 4
+    c.setFillColor(MUTED); c.setFont("Helvetica-Oblique", 8.5)
+    for ln in wrap(c, TIP, "Helvetica-Oblique", 8.5, rw):
+        c.drawString(rx, y, ln); y -= 11
     fy = y0 + 14
     c.setStrokeColor(LINE); c.setLineWidth(.6); c.line(P, fy + 36, W - P, fy + 36)
     q = 30; qr(c, W - P - q, fy, q, STORE)
