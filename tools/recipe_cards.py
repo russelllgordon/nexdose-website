@@ -1,4 +1,4 @@
-"""Printable Russipies recipe cards: 8 protein smoothies, two half-letter cards per page.
+"""Printable Russipes recipe cards: 8 protein smoothies, two half-letter cards per page.
 Photos: drop square images in assets/printables/russipies/<slug>.jpg (or .png); a coloured tile is used until then.
 Macros are estimates (whey/plant isolate ~120 kcal / 24 g protein per scoop, collagen ~70 kcal / 18 g per 2 tbsp)."""
 import os
@@ -116,7 +116,7 @@ def card(c, r, n, y0):
         c.setFont("Helvetica-Oblique", 7); c.drawString(x0, my - 72, "Macros " + r["mnote"] + ".")
     rx = x0 + s + 22; rw = W - P - rx
     c.setFillColor(PURPLE); c.setFont("Helvetica-Bold", 8.5)
-    c.drawString(rx, top - 8, f"RUSSIPIES  ·  NO. {n}")
+    c.drawString(rx, top - 8, f"RUSSIPES  ·  NO. {n}")
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 22); c.drawString(rx, top - 32, r["name"])
     if r["aka"]:
         c.setFillColor(MUTED); c.setFont("Helvetica", 11)
@@ -162,9 +162,9 @@ def card(c, r, n, y0):
 
 
 def build():
-    path = os.path.join(OUT, "russipies-recipe-cards.pdf")
+    path = os.path.join(OUT, "russipes-recipe-cards.pdf")
     c = canvas.Canvas(path, pagesize=letter)
-    c.setTitle("Russipies: Protein Smoothie Recipe Cards"); c.setAuthor("Nexdose")
+    c.setTitle("Russipes: Protein Smoothie Recipe Cards"); c.setAuthor("Nexdose")
     for i in range(0, len(R), 2):
         for j, y0 in ((0, CH), (1, 0)):
             card(c, R[i + j], i + j + 1, y0)
