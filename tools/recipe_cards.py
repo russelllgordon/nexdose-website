@@ -20,15 +20,15 @@ P = 26
 STORE = "https://apps.apple.com/app/apple-store/id6824021246?pt=129632683&ct=recipe-cards&mt=8"
 SITE = "https://www.nexdose.app/?utm_source=recipe-cards"
 
-STEPS = ["Base: pour in the liquids, then any fresh fruit or nut butter.",
+STEPS = ["Base: pour in the liquids, then any fresh fruit or nut butter. Want it sweeter? Add 2 to 4 tbsp creamer.",
          "Powders: add protein powder, collagen and any spices.",
          "Chill & blend: frozen fruit or ice goes in last. Blend on high until smooth."]
 
 R = [
  dict(slug="banana-con-leche", name="Banana con Leche", aka="“Banana Drink”", tint="#f3d99b",
       story="Growing up, my dad introduced our family to Banana con leche, or what we call “Banana Drink.” This is my high-protein version, and easily my #1.",
-      m=(435, 49, 46, 7),
-      ing=["4 fl oz (120 ml) oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 tsp (5 ml) pure vanilla extract",
+      m=(405, 49, 41, 6),
+      ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 tsp (5 ml) pure vanilla extract",
            "1 tsp (2.5 g) ground cinnamon", "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "½ to 1 cup ice cubes"]),
  dict(slug="tom", name="TOM", aka="Tangerine Orange Mango", tint="#f7b45a",
       story="A bright, citrus-forward tropical blend with over 40 grams of protein.",
@@ -42,8 +42,8 @@ R = [
            "2 tbsp (about 20 g) collagen peptides", "1 cup (150 g) frozen strawberries"]),
  dict(slug="iced-espresso", name="Iced Espresso", aka="Coffee", tint="#b98a6a",
       story="My morning double-shot latte, turned into a thick, creamy protein shake.",
-      m=(315, 48, 17, 6),
-      ing=["2 fl oz (60 ml) double shot espresso, cooled", "4 fl oz (120 ml) oat milk", "4 fl oz (120 ml) 2% milk",
+      m=(285, 48, 12, 5),
+      ing=["2 fl oz (60 ml) double shot espresso, cooled", "4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk",
            "1 scoop (about 30 g) vanilla, mocha or unflavored protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup ice cubes"]),
  dict(slug="horchata", name="Horchata", aka="Cinnamon Rice Milk", tint="#d8c3a0",
       story="Smooth, lightly spiced and nostalgic, with all the classic flavors of horchata.",
@@ -52,19 +52,19 @@ R = [
            "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup ice cubes"]),
  dict(slug="pb-jb", name="PB-JB", aka="Peanut Butter Jelly Banana", tint="#c98a9a",
       story="Inspired by one of my favorite sandwiches: a creamy peanut butter, jelly and banana shake.",
-      m=(620, 58, 68, 16), mnote="with 1 cup berries and 1½ tbsp PB powder",
-      ing=["4 fl oz (120 ml) oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 tbsp (16 g) creamy peanut butter",
+      m=(590, 58, 63, 15), mnote="with 1 cup berries and 1½ tbsp PB powder",
+      ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 tbsp (16 g) creamy peanut butter",
            "1 to 2 tbsp (6.5 to 13 g) peanut butter powder", "1 scoop (about 30 g) vanilla or chocolate protein powder",
            "2 tbsp (about 20 g) collagen peptides", "1 cup (140 g) frozen berries (or 2 tbsp fruit jelly + ½ cup ice)"]),
  dict(slug="sbb", name="SBB", aka="Strawberry Blueberry Banana", tint="#9c8fd6",
       story="Mixed berries balanced with creamy banana and two kinds of milk.",
-      m=(545, 50, 76, 8),
-      ing=["4 fl oz (120 ml) oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 scoop (about 30 g) vanilla protein powder",
+      m=(515, 50, 71, 7),
+      ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)", "1 scoop (about 30 g) vanilla protein powder",
            "2 tbsp (about 20 g) collagen peptides", "1 cup (150 g) frozen strawberries", "1 cup (148 g) frozen blueberries"]),
  dict(slug="cherry-banana", name="Cherry Banana", aka="", tint="#b0405a",
       story="Tart-sweet dark cherries paired with banana for a velvety, deep-ruby shake.",
-      m=(515, 50, 69, 7),
-      ing=["4 fl oz (120 ml) oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)",
+      m=(485, 50, 64, 6),
+      ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)",
            "1 scoop (about 30 g) vanilla or chocolate protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup (155 g) frozen dark sweet cherries"]),
 ]
 
