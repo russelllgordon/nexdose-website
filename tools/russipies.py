@@ -6,7 +6,7 @@ from recipe_cards import R, STEPS
 
 SLUG = "protein-smoothie-recipes/"
 PDF = "../assets/printables/russipes-recipe-cards.pdf"
-PAGE_STORY = {"banana-con-leche": "My high-protein take on the family classic, and easily my #1."}
+PAGE_STORY = {}
 
 
 def card(n, r):
@@ -14,14 +14,15 @@ def card(n, r):
     kcal, p, c, f = r["m"]
     mnote = f'<p class="note">Macros {r["mnote"]}.</p>' if r.get("mnote") else ""
     ing = "".join(f"<li>{i}</li>" for i in r["ing"])
+    tip = f'<p class="r-tip"><strong>Tip:</strong> {r["tip"]}</p>' if r.get("tip") else ""
     return f'''<article class="recipe" id="{r["slug"]}">
 <picture><source srcset="../assets/russipies/{r["slug"]}.webp" type="image/webp"><img src="../assets/russipies/{r["slug"]}.jpg" alt="{r["name"]} protein smoothie in a tall glass" width="640" height="640" loading="lazy"></picture>
 <div class="r-body">
 <p class="r-num">Russipe no. {n}</p>
 <h3>{r["name"]}{aka}</h3>
-<p class="r-story">{PAGE_STORY.get(r["slug"], r["story"])}</p>
+<p class="r-story">{r.get("long", r["story"])}</p>
 <ul class="macros" aria-label="Estimated macros per smoothie"><li><strong>~{kcal}</strong> kcal</li><li class="p"><strong>{p} g</strong> protein</li><li><strong>{c} g</strong> carbs</li><li><strong>{f} g</strong> fat</li></ul>
-{mnote}<h4>Ingredients</h4><ul class="r-ing">{ing}</ul>
+{mnote}<h4>Ingredients</h4><ul class="r-ing">{ing}</ul>{tip}
 </div></article>'''
 
 
@@ -32,7 +33,7 @@ steps = "".join(f"<li>{s}</li>" for s in STEPS)
 body = f'''
 <section><div class="wrap">
 <h1 class="page-h1">Russipes: 8 high-protein smoothies</h1>
-<p class="lead page-lead">Growing up, my dad introduced our family to Banana con leche, or what we call &ldquo;Banana Drink.&rdquo; It's still my favorite, so I turned it into a high-protein shake. Seven more followed. These are the smoothies I actually make, each with over 40 grams of protein.</p>
+<p class="lead page-lead">Every Russipe started with a story: my dad&rsquo;s Banana Drink, my mom&rsquo;s Rice Milk, a banana-and-PBJ save from when my kids were little. These are the 8 high-protein smoothies I actually make, each with over 40 grams of protein.</p>
 <p><a class="btn" href="{PDF}" download>Download the printable recipe cards</a></p>
 <p class="note">Free PDF, 8 cards, two to a page. No sign-up, no email.</p>
 <p class="r-jump">{jump}</p>
@@ -44,6 +45,7 @@ body = f'''
 <p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor.</p>
 <h3 style="margin-top:28px">Make it yours</h3>
 <ul class="r-steps">
+<li><strong>Frozen fruit beats ice.</strong> Whenever I can, I use frozen fruit instead of ice cubes for more flavor.</li>
 <li><strong>Want a yogurty taste?</strong> I sometimes add &frac12; cup of plain Greek yogurt. It adds protein, and Greek yogurt with live cultures sits well with me.</li>
 <li><strong>Need it sweeter?</strong> I use unsweetened oat milk, so for a shake-style Russipe I add 2 to 4 tablespoons of a coffee creamer with simple ingredients.</li>
 <li><strong>Fruit smoothie?</strong> There I use a little honey instead of creamer.</li>
@@ -81,7 +83,7 @@ body = f'''
 ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
     {"@type": "ListItem", "position": i, "item": {
         "@type": "Recipe", "name": f'{r["name"]} protein smoothie', "url": f"{SITE}/{SLUG}#{r['slug']}",
-        "image": f"{SITE}/assets/russipies/{r['slug']}.jpg", "description": PAGE_STORY.get(r["slug"], r["story"]),
+        "image": f"{SITE}/assets/russipies/{r['slug']}.jpg", "description": r.get("long", r["story"]),
         "author": {"@type": "Person", "name": "Russell Gordon"}, "recipeCategory": "Smoothie", "recipeYield": "1 smoothie",
         "totalTime": "PT5M", "recipeIngredient": r["ing"],
         "recipeInstructions": [{"@type": "HowToStep", "text": s} for s in STEPS],
