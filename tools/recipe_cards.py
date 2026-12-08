@@ -119,10 +119,11 @@ def card(c, r, n, y0):
     c.setFillColor(PURPLE); c.setFont("Helvetica-Bold", 8.5)
     c.drawString(rx, top - 8, f"RUSSIPES  ·  NO. {n}")
     c.setFillColor(INK); c.setFont("Helvetica-Bold", 22); c.drawString(rx, top - 32, r["name"])
-    if r["aka"]:
-        c.setFillColor(MUTED); c.setFont("Helvetica", 11)
-        c.drawString(rx + c.stringWidth(r["name"], "Helvetica-Bold", 22) + 8, top - 32, r["aka"])
     y = top - 50
+    if r["aka"]:
+        c.setFillColor(MUTED); c.setFont("Helvetica", 11.5)
+        c.drawString(rx, top - 48, r["aka"])
+        y = top - 66
     c.setFillColor(MUTED); c.setFont("Helvetica-Oblique", 9.5)
     for ln in wrap(c, r["story"], "Helvetica-Oblique", 9.5, rw):
         c.drawString(rx, y, ln); y -= 12.5
