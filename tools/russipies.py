@@ -41,7 +41,14 @@ body = f'''
 <section class="alt"><div class="wrap">
 <h2>How I blend every one</h2>
 <ol class="r-steps">{steps}</ol>
-<p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor, and unsweetened oat milk. When a Russipe needs a little more sweetness, I add 2 to 4 tablespoons of a coffee creamer with simple ingredients. The macros don't include creamer.</p>
+<p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor.</p>
+<h3 style="margin-top:28px">Make it yours</h3>
+<ul class="r-steps">
+<li><strong>Want a yogurty taste?</strong> I sometimes add &frac12; cup of plain Greek yogurt. It adds protein, and Greek yogurt with live cultures sits well with me.</li>
+<li><strong>Need it sweeter?</strong> I use unsweetened oat milk, so for a shake-style Russipe I add 2 to 4 tablespoons of a coffee creamer with simple ingredients.</li>
+<li><strong>Fruit smoothie?</strong> There I use a little honey instead of creamer.</li>
+</ul>
+<p class="note">The macros don't include add-ins.</p>
 </div></section>
 
 <section><div class="wrap">
@@ -62,7 +69,7 @@ body = f'''
 <h2>Why a shake?</h2>
 <p>On a GLP-1, I get full fast, and getting enough protein can feel like more than I can eat. A shake on top of normal food is what makes it doable for me. I wrote more about that, and about <a href="../keep-muscle-on-glp-1/">keeping muscle while losing weight</a>, on its own page.</p>
 <h2>About the macros</h2>
-<p>The numbers are estimates per smoothie, added up from typical values for each ingredient. They assume a protein powder with about 120 calories and 24 grams of protein per scoop, collagen peptides with about 70 calories and 18 grams of protein per 2 tablespoons, unsweetened oat milk and 2% milk, and no creamer. Your brands will change them, so check your labels.</p>
+<p>The numbers are estimates per smoothie, added up from typical values for each ingredient. They assume a protein powder with about 120 calories and 24 grams of protein per scoop, collagen peptides with about 70 calories and 18 grams of protein per 2 tablespoons, unsweetened oat milk and 2% milk, with no add-ins. Your brands will change them, so check your labels.</p>
 <h2>Keep track of the rest of your routine</h2>
 <p>I built Nexdose to keep my own weekly shot on schedule. It puts your shots on a calendar, reminds you on shot day, and logs your weigh-ins and private progress photos. Free for iPhone, with no account and no ads.</p>
 <p><a class="btn" href="{store_link('web-recipes')}">Get Nexdose free</a></p>
