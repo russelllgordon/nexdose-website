@@ -127,3 +127,18 @@ a.tag{text-decoration:none}a.tag:hover{background:var(--accent);color:#fff}
 .r-print h2{margin-top:0}
 @media (max-width:640px){.r-print{grid-template-columns:1fr}.r-print a:first-child{max-width:240px}}
 .r-tip{margin:12px 0 0;font-size:15px;color:var(--muted)}
+/* Keep-muscle page: habit color blocks, icon lists, routine cards */
+.habit{--c:var(--accent);margin:28px 0;padding:22px 24px;border-radius:var(--radius);border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));border-left:5px solid var(--c);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 12%,var(--bg)),color-mix(in srgb,var(--c) 3%,var(--bg)))}
+.habit .h-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}.habit .f-icon{margin:0;flex:none}
+.habit h2{margin:0!important}.habit p:last-child{margin-bottom:0}
+.h-num{margin:0;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.f-icon.sm{width:36px;height:36px;border-radius:10px;margin:0;flex:none}.f-icon.sm svg{width:19px;height:19px}
+.icon-list{list-style:none;padding:0;margin:16px 0}.icon-list li{display:flex;gap:14px;align-items:flex-start;margin:0 0 16px}
+.il-title{display:block;font-weight:700;font-size:17px;color:color-mix(in srgb,var(--c) 85%,var(--text));margin-bottom:2px}
+.il-head{margin:28px 0 4px}
+.routine{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+.r-card{--c:var(--accent);border-radius:var(--radius);padding:14px 14px 16px;border:1px solid color-mix(in srgb,var(--c) 25%,var(--line));background:linear-gradient(170deg,color-mix(in srgb,var(--c) 16%,var(--bg)),color-mix(in srgb,var(--c) 4%,var(--bg)))}
+.r-img{position:relative;border-radius:10px;overflow:hidden;box-shadow:0 6px 18px color-mix(in srgb,var(--c) 25%,transparent)}.r-img img{display:block;width:100%;height:auto}
+.r-cap{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px}
+.r-card h3{margin:14px 0 4px!important;font-size:17px;color:color-mix(in srgb,var(--c) 85%,var(--text))}.r-card p{margin:0;font-size:15px}
+@media (max-width:760px){.routine{grid-template-columns:1fr;max-width:360px}}

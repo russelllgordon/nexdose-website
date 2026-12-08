@@ -57,7 +57,7 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
     btn = f'<a class="btn" href="{store_link(campaign)}">Get Nexdose free</a>'
     head_cta = (f'{btn}\n<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription.</p>'
                 if top_cta else "")
-    secs = "".join(f"<h2>{h}</h2>{b}" for h, b in sections)
+    secs = "".join((f"<h2>{h}</h2>" if h else "") + b for h, b in sections)
     faq_html = ld = ""
     if faq:
         faq_html = "<h2>Questions</h2>" + "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q, a in faq)
@@ -321,25 +321,77 @@ SOURCES_HTML = '<ol class="sources">' + "".join(
     f'<li id="src-{i}">{t} <a href="{u}" rel="noopener">{u.split("//")[1].split("/")[0]}</a></li>'
     for i, (t, u) in enumerate(SRC, 1)) + "</ol>"
 
-STORY = ul([
-    "<strong>Protein first, every meal.</strong> I'm not doing keto or any special diet. I just make sure I get my protein, and I don't track carbs or fat. They end up on my plate anyway.",
-    "<strong>Lean protein sits better with me.</strong> When I eat a lot of carbs, sugar, bread, pasta or pizza, I get bloated and crampy, and end up with diarrhea or constipation. Meals built around good protein don't do that to me.",
-    "<strong>It's harder than it sounds.</strong> How much protein? Some days it feels like more than I can eat. I get full fast on a GLP-1, and that's exactly why the protein goes first.",
-    "<strong>Water and weights round it out.</strong> I drink lots of water, and I keep up my resistance training.",
+# Lucide-style line icons (24x24) used on this page.
+IC = {
+    "protein": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    "strength": '<path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/>',
+    "water": '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    "target": '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    "meat": '<path d="M15.4 15.63a7.875 6 135 1 1 6.23-6.23 4.5 3.43 135 0 0-6.23 6.23"/><path d="m8.29 12.71-2.6 2.6a2.5 2.5 0 1 0-1.65 4.65A2.5 2.5 0 1 0 8.7 18.3l2.59-2.59"/>',
+    "egg": '<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/>',
+    "bean": '<path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/>',
+    "seed": '<path d="M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>',
+    "swap": '<path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
+    "shake": '<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8M5 8h14M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0M12 8l1-6h2"/>',
+}
+PROTEIN, STRENGTH, WATER = "#e0457b", "#6a3fd6", "#2f7fe0"
+
+
+def icon(name, small=False):
+    cls = "f-icon sm" if small else "f-icon"
+    return (f'<span class="{cls}" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" '
+            f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{IC[name]}</svg></span>')
+
+
+def icon_list(items):
+    """List with a colored icon and a colored title line per item: (icon, color, title, text)."""
+    return '<ul class="icon-list">' + "".join(
+        f'<li style="--c:{c}">{icon(i, True)}<div><span class="il-title">{t}</span>{x}</div></li>' for i, c, t, x in items) + "</ul>"
+
+
+def habit(n, ic, color, title, body):
+    return (f'<div class="habit" style="--c:{color}"><div class="h-head">{icon(ic)}<div><p class="h-num">Habit {n}</p>'
+            f'<h2>{title}</h2></div></div>{body}</div>')
+
+
+STORY = icon_list([
+    ("protein", PROTEIN, "Protein first, every meal", "I'm not doing keto or any special diet. I just make sure I get my protein, and I don't track carbs or fat. They end up on my plate anyway."),
+    ("heart", "#2fa45a", "Lean protein sits better with me", "When I eat a lot of carbs, sugar, bread, pasta or pizza, I get bloated and crampy, and end up with diarrhea or constipation. Meals built around good protein don't do that to me."),
+    ("target", "#f08c1c", "It's harder than it sounds", "How much protein? Some days it feels like more than I can eat. I get full fast on a GLP-1, and that's exactly why the protein goes first."),
+    ("water", WATER, "Water and weights round it out", "I drink lots of water, and I keep up my resistance training."),
 ])
 
 # Russ's own picks, in his words (2026-12-07). Brands are his personal choices: no links, nothing sponsored.
-FOODS = ("<p><strong>My go-to protein foods.</strong> I try to get most of my protein from food, not supplements, whenever I can.</p>" + ul([
-    "<strong>Meat and fish:</strong> fish, poultry, lean beef and pork, and jerky of all kinds, as long as it has no added sugar.",
-    "<strong>Eggs and dairy:</strong> eggs, cottage cheese, hard cheeses and Greek yogurt. My wife loves Chobani protein drinks.",
-    "<strong>Beans:</strong> black beans, pinto beans, honestly any beans. Soy works too, though I'm not a tofu fan.",
-    "<strong>Nuts and seeds:</strong> any nuts, in moderation (roasted peanuts in the shell are my favorite), plus quinoa, pepitas, edamame, chickpeas and chia seeds.",
-    "<strong>Everyday swaps:</strong> protein pasta and keto tortillas. A protein bar now and then, but read the label: most have sugar or sugar alcohols.",
-    "<strong>Shakes:</strong> for me, a shake on top of normal food is what makes my protein goal doable. Homemade tastes a lot better than store-bought. I use Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream, because with vanilla I can make any other flavor (you can't do that with chocolate). I also add unflavored Vital Proteins Collagen Peptides. My 8 favorite recipes are on the <a href=\"../protein-smoothie-recipes/\">Russipes page</a>, with free printable cards.",
+FOODS = ('<h3 class="il-head">My go-to protein foods</h3><p>I try to get most of my protein from food, not supplements, whenever I can.</p>' + icon_list([
+    ("meat", "#e0457b", "Meat and fish", "Fish, poultry, lean beef and pork, and jerky of all kinds, as long as it has no added sugar."),
+    ("egg", "#e0a312", "Eggs and dairy", "Eggs, cottage cheese, hard cheeses and Greek yogurt. My wife loves Chobani protein drinks."),
+    ("bean", "#b8662c", "Beans", "Black beans, pinto beans, honestly any beans. Soy works too, though I'm not a tofu fan."),
+    ("seed", "#14a3a8", "Nuts and seeds", "Any nuts, in moderation (roasted peanuts in the shell are my favorite), plus quinoa, pepitas, edamame, chickpeas and chia seeds."),
+    ("swap", "#5b5fd6", "Everyday swaps", "Protein pasta and keto tortillas. A protein bar now and then, but read the label: most have sugar or sugar alcohols."),
+    ("shake", "#d14bc4", "Shakes", "For me, a shake on top of normal food is what makes my protein goal doable. Homemade tastes a lot better than store-bought. I use Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream, because with vanilla I can make any other flavor (you can't do that with chocolate). I also add unflavored Vital Proteins Collagen Peptides. My 8 favorite recipes are on the <a href=\"../protein-smoothie-recipes/\">Russipes page</a>, with free printable cards."),
 ]) + '<p class="note">Brands are just what I use. Nobody pays me to mention them.</p>')
 
-CHECKIN_LINE = ("<li><strong>Daily check-ins:</strong> tap Water, Protein and Move once a day and watch your week fill in, "
-                "with badges along the way. No counting grams or calories.</li>") if CHECKINS_LIVE else ""
+
+def rcard(color, img, alt, title, text, caption=""):
+    cap = f'<span class="r-cap">{caption}</span>' if caption else ""
+    return (f'<div class="r-card" style="--c:{color}"><div class="r-img"><picture><source srcset="../assets/shots/{img}.webp" type="image/webp">'
+            f'<img src="../assets/shots/{img}.jpg" alt="{alt}" width="600" height="704" loading="lazy"></picture>{cap}</div>'
+            f'<h3>{title}</h3><p>{text}</p></div>')
+
+
+# Third card: Daily check-ins once 1.6 is live, otherwise the shot calendar.
+THIRD = (rcard(WATER, "mm-checkins", "Nexdose Daily check-in intro with Water, Protein and Move",
+               "Daily check-ins", "Tap Water, Protein and Move once a day and watch your week fill in, with badges along the way. No counting grams or calories.")
+         if CHECKINS_LIVE else
+         rcard(WATER, "mm-calendar", "Nexdose month calendar with each shot marked by a colored symbol",
+               "Your shots, handled", "A calendar, shot-day reminders and one-tap logging, so the routine around your shot is the only thing to think about."))
+ROUTINE = ('<div class="routine">'
+           + rcard(PROTEIN, "mm-lean-mass", "Nexdose body composition with body fat, lean mass and a lean mass chart, using sample data",
+                   "Weigh-ins and lean mass", "Log your weight, and optionally body fat, and see lean mass charted next to it. Weight alone doesn't tell the whole story.")
+           + rcard(STRENGTH, "mm-photos", "Nexdose progress photo grid with dates, using a sample image",
+                   "Progress photos", "Add a photo now and then. They stay private on your iPhone, behind your app lock.", "Sample image")
+           + THIRD + "</div>")
 
 page("keep-muscle-on-glp-1/",
      "How to Keep Muscle on a GLP-1: Protein, Strength Training and Water | Nexdose",
@@ -350,26 +402,21 @@ page("keep-muscle-on-glp-1/",
      [("Why muscle matters when you're losing weight",
        f"<p>When you lose weight, some of what you lose is lean mass, and part of lean mass is muscle. In one large trial of weekly semaglutide, about 38% of the weight people lost was lean mass, according to a 2025 joint advisory from four obesity and nutrition societies.{cite(1)} Across studies, the share has ranged widely, from about 15% to as much as 60%, depending on who was studied and the medicine used.{cite(2)}</p>"
        f"<p>Lean mass also includes water, organs and bone, so not all of it is muscle. Still, the same advisory lists preserving muscle and bone mass among its nutrition priorities for people on GLP-1 medicines.{cite(1)} That's why the conversation is shifting from &ldquo;how much did I lose&rdquo; to &ldquo;what did I lose&rdquo;.</p>"),
-      ("Habit 1: Protein first",
+      ("", habit(1, "protein", PROTEIN, "Protein first",
        f"<p>GLP-1 medicines can leave you full on much less food. The joint advisory notes that low protein intake from reduced appetite may contribute to muscle loss.{cite(1)} When every meal is smaller, eating the protein first means it doesn't get crowded out.</p>"
-       f"<p><strong>How much?</strong> That depends on you. For context, the advisory notes that the general adult reference is 0.8 grams of protein per kilogram of body weight a day, and that higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss.{cite(1)} Your care team or a registered dietitian can help you work out the right amount for your body and your health.</p>"),
-      ("Habit 2: Strength training",
+       f"<p><strong>How much?</strong> That depends on you. For context, the advisory notes that the general adult reference is 0.8 grams of protein per kilogram of body weight a day, and that higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss.{cite(1)} Your care team or a registered dietitian can help you work out the right amount for your body and your health.</p>")),
+      ("", habit(2, "strength", STRENGTH, "Strength training",
        f"<p>The advisory recommends resistance training to help preserve muscle and bone during GLP-1 treatment.{cite(1)} For adults in general, the CDC says to aim for at least 2 days a week of muscle-strengthening activity that works all major muscle groups, along with 150 minutes a week of moderate activity such as brisk walking.{cite(3)}</p>"
-       "<p>Strength work can be free weights, machines, bands, or bodyweight moves like squats, push-ups and lunges. New to it? A trainer, a physical therapist or your care team can help you start safely.</p>"),
-      ("Habit 3: Water",
-       f"<p>Nausea, vomiting and diarrhea can happen on GLP-1 medicines, especially early on, and they can lead to dehydration. The advisory says efforts should be made to prevent dehydration, and it encourages adequate fluids, which also help with constipation.{cite(1)} Ask your care team how much fluid is right for you.</p>"),
+       "<p>Strength work can be free weights, machines, bands, or bodyweight moves like squats, push-ups and lunges. New to it? A trainer, a physical therapist or your care team can help you start safely.</p>")),
+      ("", habit(3, "water", WATER, "Water",
+       f"<p>Nausea, vomiting and diarrhea can happen on GLP-1 medicines, especially early on, and they can lead to dehydration. The advisory says efforts should be made to prevent dehydration, and it encourages adequate fluids, which also help with constipation.{cite(1)} Ask your care team how much fluid is right for you.</p>")),
       ("What works for me",
        '<div class="maker"><p>I\'ve been on tirzepatide for almost a year, alongside regular exercise and resistance training. Honestly, losing muscle scares me. I want to stay strong while the weight comes off. Here\'s what works for me. It\'s my own experience, not advice.</p>'
        + STORY + FOODS +
        '<p class="note">Russ, maker of Nexdose &middot; <a href="../about/">About</a></p></div>'),
       ("Keep track of your routine",
-       "<p>I built Nexdose to keep my own weekly shot on schedule, and it helps with the rest of the routine too:</p>"
-       "<ul>"
-       "<li><strong>Weigh-ins with body stats:</strong> log your weight, and optionally body fat and muscle, and see them charted against your own goal.</li>"
-       "<li><strong>Progress photos:</strong> private on your iPhone, behind your app lock.</li>"
-       + CHECKIN_LINE +
-       "<li><strong>Your shots, handled:</strong> a calendar, shot-day reminders and one-tap logging.</li>"
-       "</ul>"
+       "<p>I built Nexdose to keep my own weekly shot on schedule, and it helps with the rest of the routine too.</p>"
+       + ROUTINE +
        "<p>It's a logbook, not a coach. Nexdose doesn't tell you what to eat or how to train.</p>"),
       ("Sources", SOURCES_HTML),
       ],
