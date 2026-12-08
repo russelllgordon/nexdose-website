@@ -1,0 +1,88 @@
+"""Russipies: Russ's 8 high-protein smoothies. Recipe data lives in recipe_cards.py (same text as the printable cards).
+Rules: no health or results claims, no brands, macros labelled as estimates, Performance Stack left off (Russ 2026-12-08)."""
+import json
+from page import render, write, store_link, SITE
+from recipe_cards import R, STEPS
+
+SLUG = "protein-smoothie-recipes/"
+PDF = "../assets/printables/russipies-recipe-cards.pdf"
+PAGE_STORY = {"banana-con-leche": "My high-protein take on the family classic, and easily my #1."}
+
+
+def card(n, r):
+    aka = f' <span class="r-aka">{r["aka"]}</span>' if r["aka"] else ""
+    kcal, p, c, f = r["m"]
+    mnote = f'<p class="note">Macros {r["mnote"]}.</p>' if r.get("mnote") else ""
+    ing = "".join(f"<li>{i}</li>" for i in r["ing"])
+    return f'''<article class="recipe" id="{r["slug"]}">
+<picture><source srcset="../assets/russipies/{r["slug"]}.webp" type="image/webp"><img src="../assets/russipies/{r["slug"]}.jpg" alt="{r["name"]} protein smoothie in a tall glass" width="640" height="640" loading="lazy"></picture>
+<div class="r-body">
+<p class="r-num">Russipie no. {n}</p>
+<h3>{r["name"]}{aka}</h3>
+<p class="r-story">{PAGE_STORY.get(r["slug"], r["story"])}</p>
+<ul class="macros" aria-label="Estimated macros per smoothie"><li><strong>~{kcal}</strong> kcal</li><li class="p"><strong>{p} g</strong> protein</li><li><strong>{c} g</strong> carbs</li><li><strong>{f} g</strong> fat</li></ul>
+{mnote}<h4>Ingredients</h4><ul class="r-ing">{ing}</ul>
+</div></article>'''
+
+
+cards = "".join(card(i, r) for i, r in enumerate(R, 1))
+jump = " &middot; ".join(f'<a href="#{r["slug"]}">{r["name"]}</a>' for r in R)
+steps = "".join(f"<li>{s}</li>" for s in STEPS)
+
+body = f'''
+<section><div class="wrap">
+<h1 class="page-h1">Russipies: 8 high-protein smoothies</h1>
+<p class="lead page-lead">Growing up, my dad introduced our family to Banana con leche, or what we call &ldquo;Banana Drink.&rdquo; It's still my favorite, so I turned it into a high-protein shake. Seven more followed. These are the smoothies I actually make, each with over 40 grams of protein.</p>
+<p><a class="btn" href="{PDF}" download>Download the printable recipe cards</a></p>
+<p class="note">Free PDF, 8 cards, two to a page. No sign-up, no email.</p>
+<p class="r-jump">{jump}</p>
+</div></section>
+
+<section class="alt"><div class="wrap">
+<h2>How I blend every one</h2>
+<ol class="r-steps">{steps}</ol>
+<p class="note">Each recipe makes one smoothie. I use a vanilla protein powder because vanilla goes with every flavor.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>The recipes</h2>
+<div class="recipes">{cards}</div>
+</div></section>
+
+<section class="alt"><div class="wrap printables-wrap">
+<div class="card printable r-print">
+<a href="{PDF}"><picture><source srcset="../assets/printables/russipies-recipe-cards-preview.webp" type="image/webp"><img src="../assets/printables/russipies-recipe-cards-preview.jpg" alt="Preview of the printable Russipies recipe cards: two cards on a letter page, each with a photo, macros and ingredients" width="600" height="776" loading="lazy"></picture></a>
+<div><h2>Print them for the kitchen</h2>
+<p>All 8 recipes as half-page cards, with the photo, ingredients, blend steps and macros on each. Print on US Letter or A4, cut along the line, and keep them by the blender.</p>
+<p><a class="btn secondary" href="{PDF}" download>Download PDF</a></p></div>
+</div>
+</div></section>
+
+<section><div class="wrap prose">
+<h2>Why a shake?</h2>
+<p>On a GLP-1, I get full fast, and getting enough protein can feel like more than I can eat. A shake on top of normal food is what makes it doable for me. I wrote more about that, and about <a href="../keep-muscle-on-glp-1/">keeping muscle while losing weight</a>, on its own page.</p>
+<h2>About the macros</h2>
+<p>The numbers are estimates per smoothie, added up from typical values for each ingredient. They assume a protein powder with about 120 calories and 24 grams of protein per scoop, collagen peptides with about 70 calories and 18 grams of protein per 2 tablespoons, original oat milk and 2% milk. Your brands will change them, so check your labels.</p>
+<h2>Keep track of the rest of your routine</h2>
+<p>I built Nexdose to keep my own weekly shot on schedule. It puts your shots on a calendar, reminds you on shot day, and logs your weigh-ins and private progress photos. Free for iPhone, with no account and no ads.</p>
+<p><a class="btn" href="{store_link('web-recipes')}">Get Nexdose free</a></p>
+<p class="note">These are food ideas from one person's kitchen, not medical or nutrition advice. Ask your care team what's right for you, especially if you have allergies, kidney concerns or a prescribed diet.</p>
+<p class="note">Recipe photos are AI-generated.</p>
+</div></section>
+'''
+
+ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+    {"@type": "ListItem", "position": i, "item": {
+        "@type": "Recipe", "name": f'{r["name"]} protein smoothie', "url": f"{SITE}/{SLUG}#{r['slug']}",
+        "image": f"{SITE}/assets/russipies/{r['slug']}.jpg", "description": PAGE_STORY.get(r["slug"], r["story"]),
+        "author": {"@type": "Person", "name": "Russell Gordon"}, "recipeCategory": "Smoothie", "recipeYield": "1 smoothie",
+        "totalTime": "PT5M", "recipeIngredient": r["ing"],
+        "recipeInstructions": [{"@type": "HowToStep", "text": s} for s in STEPS],
+        "nutrition": {"@type": "NutritionInformation", "calories": f'{r["m"][0]} calories', "proteinContent": f'{r["m"][1]} g',
+                      "carbohydrateContent": f'{r["m"][2]} g', "fatContent": f'{r["m"][3]} g'}}}
+    for i, r in enumerate(R, 1)]}
+
+write(SLUG.rstrip("/"), render(SLUG,
+    "Russipies: 8 High-Protein Smoothie Recipes (Free Printable Cards) | Nexdose",
+    "Eight homemade protein smoothies with 40+ grams of protein each, from Banana con Leche to PB-JB. Exact measurements, estimated macros and free printable recipe cards.",
+    body, '<script type="application/ld+json">' + json.dumps(ld) + "</script>\n"))
