@@ -59,12 +59,15 @@ def feat_card(t,d):
 feat_html = "".join(feat_card(t,d) for t,d in features)
 # Daily check-ins section: shown only once the update with Water, Protein and Move is on the App Store (CHECKINS_LIVE in page.py).
 checkins = '''
-<section class="alt"><div class="wrap">
+<section class="alt"><div class="wrap checkin-split">
+<div>
 <h2>Water, protein, move: a quick daily check-in</h2>
-<ul class="checkins"><li>Water</li><li>Protein</li><li>Move</li></ul>
+<ul class="checkins"><li style="--c:#14919b">Water</li><li style="--c:#d6364f">Protein</li><li style="--c:#3d6cf0">Move</li></ul>
 <p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, with badges along the way. No counting grams or calories.</p>
 <p class="section-intro"><strong>Why these three?</strong> They're often recommended to help keep muscle while losing weight. Appetite often drops on a GLP-1, so protein comes first, with water and strength training alongside it. Ask your care team what's right for you.</p>
 <a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a>
+</div>
+<figure class="shot checkin-shot"><picture><source srcset="assets/shots/today-checkins.webp" type="image/webp"><img src="assets/shots/today-checkins.jpg" alt="Nexdose Today screen with today's shots and the Daily check-in chips for Water, Protein and Move, each with a week of dots" width="660" height="635" loading="lazy"></picture></figure>
 </div></section>
 ''' if CHECKINS_LIVE else ""
 body = f'''

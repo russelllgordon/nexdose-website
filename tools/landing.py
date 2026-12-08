@@ -40,9 +40,9 @@ MAKER_LINE = {
 PLUS = '<a class="tag" href="../plus/" title="Part of Nexdose Plus">Plus</a>'
 
 
-def shot(f, alt):
+def shot(f, alt, w=660, h=1434):
     return (f'<figure class="shot plus-shot"><picture><source srcset="../assets/shots/{f}.webp" type="image/webp">'
-            f'<img src="../assets/shots/{f}.jpg" alt="{alt}" width="660" height="1434"></picture></figure>')
+            f'<img src="../assets/shots/{f}.jpg" alt="{alt}" width="{w}" height="{h}"></picture></figure>')
 
 
 def ul(items):
@@ -53,7 +53,7 @@ def ol(items):
     return "<ol>" + "".join(f"<li>{i}</li>" for i in items) + "</ol>"
 
 
-def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm="", top_cta=True):
+def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm="", top_cta=True, img_size=(660, 1434)):
     btn = f'<a class="btn" href="{store_link(campaign)}">Get Nexdose free</a>'
     head_cta = (f'{btn}\n<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription.</p>'
                 if top_cta else "")
@@ -82,7 +82,7 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
 <p class="lead">{intro}</p>
 {head_cta}
 </div>
-<div class="l-shot">{shot(img, alt)}</div>
+<div class="l-shot">{shot(img, alt, *img_size)}</div>
 <div class="l-body prose">
 {secs}
 {maker}
@@ -398,7 +398,9 @@ page("keep-muscle-on-glp-1/",
      "Losing weight on a GLP-1? Some of what you lose can be muscle. What common guidance says about protein, strength training and water, plus one GLP-1 user's own routine.",
      "How to keep muscle on a GLP-1",
      "When a GLP-1 turns down your appetite, the weight can come off quickly, and not all of it is fat. Here's why muscle is worth protecting, the three everyday habits that guidance points to again and again, and how I fit them into my own week.",
-     "weight", "Nexdose weight log with goal progress and chart",
+     # Right column: the Today screen with the Water, Protein and Move check-ins once 1.6 is live.
+     *(("today-checkins", "Nexdose Today screen with today's shots and the Daily check-in chips for Water, Protein and Move")
+       if CHECKINS_LIVE else ("weight", "Nexdose weight log with goal progress and chart")),
      [("Why muscle matters when you're losing weight",
        f"<p>When you lose weight, some of what you lose is lean mass, and part of lean mass is muscle. In one large trial of weekly semaglutide, about 38% of the weight people lost was lean mass, according to a 2025 joint advisory from four obesity and nutrition societies.{cite(1)} Across studies, the share has ranged widely, from about 15% to as much as 60%, depending on who was studied and the medicine used.{cite(2)}</p>"
        f"<p>Lean mass also includes water, organs and bone, so not all of it is muscle. Still, the same advisory lists preserving muscle and bone mass among its nutrition priorities for people on GLP-1 medicines.{cite(1)} That's why the conversation is shifting from &ldquo;how much did I lose&rdquo; to &ldquo;what did I lose&rdquo;.</p>"),
@@ -422,6 +424,7 @@ page("keep-muscle-on-glp-1/",
       ],
      "web-muscle",
      top_cta=False,
+     img_size=(660, 635) if CHECKINS_LIVE else (660, 1434),
      note="This page shares general information and one person's experience. It isn't medical advice. Talk with your care team before you change how you eat, drink or exercise.",
      faq=[("Do GLP-1 medicines cause muscle loss?", "Losing weight usually includes losing some lean mass, and that's true on GLP-1 medicines too. How much varies between studies and between people. Your care team can talk with you about your own situation."),
           ("How much protein do I need on a GLP-1?", "It depends on you. A 2025 joint advisory from four obesity and nutrition societies notes 0.8 g per kg of body weight a day as the general adult reference, and says higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss. Your care team or a registered dietitian can help you set your own."),
