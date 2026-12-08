@@ -5,7 +5,7 @@ FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation
 APPSTORE = "https://apps.apple.com/app/id6824021246"
 # Flip to True once the Daily check-ins update (Water, Protein, Move) is live on the App Store.
 # It turns on the home page "Why these three?" section and the check-in lines on /keep-muscle-on-glp-1/.
-CHECKINS_LIVE = False
+CHECKINS_LIVE = True
 # App Store Connect provider token (Analytics > Acquisition > Campaigns). Empty until Russ shares it.
 PT = "129632683"
 # Channels that get their own short link, nexdose.app/go/<name>/, counted as a page in Cloudflare.
