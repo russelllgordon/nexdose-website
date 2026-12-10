@@ -14,6 +14,46 @@ SOURCES = ["app", "telegram", "reddit", "instagram", "threads", "facebook", "tik
 # Official social profiles: shown in the footer. Add each one as Russ creates it.
 SOCIAL = [("Instagram", "https://www.instagram.com/nexdoseapp/"), ("Facebook", "https://www.facebook.com/profile.php?id=61596660748596")]
 
+# "More from Nexdose" cards at the bottom of the search and content pages. Thumbnails come from tools/thumbs.py.
+PAGES = [
+    ("glp-1-shot-tracker/", "GLP-1 shot tracker"),
+    ("injection-site-rotation/", "Injection site rotation"),
+    ("shot-schedule/", "Shot schedule calendar"),
+    ("cycle-scheduler/", "On and off cycles"),
+    ("printable-shot-log/", "Free printable shot log"),
+    ("ozempic-wegovy-shot-tracker/", "Ozempic® and Wegovy® tracker"),
+    ("mounjaro-zepbound-shot-tracker/", "Mounjaro® and Zepbound® tracker"),
+    ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
+    ("keep-muscle-on-glp-1/", "Keeping muscle on a GLP-1"),
+    ("protein-smoothie-recipes/", "Russipes protein smoothies"),
+]
+BLURB = {
+    "glp-1-shot-tracker/": "Never miss your weekly shot.",
+    "injection-site-rotation/": "Know where to inject next.",
+    "shot-schedule/": "Schedule it once. Nexdose remembers.",
+    "cycle-scheduler/": "Cycles that run themselves.",
+    "printable-shot-log/": "A free PDF log and site chart to print.",
+    "ozempic-wegovy-shot-tracker/": "Your weekly pen, on a calendar.",
+    "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
+    "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
+    "keep-muscle-on-glp-1/": "Protein, strength and water, explained.",
+    "protein-smoothie-recipes/": "8 homemade shakes with 40+ g protein.",
+}
+
+
+def more_from(slug):
+    cards = "".join(
+        f'<a class="card more-card" href="../{s}"><picture><source srcset="../assets/thumbs/{s.rstrip("/")}.webp" type="image/webp">'
+        f'<img src="../assets/thumbs/{s.rstrip("/")}.jpg" alt="" width="600" height="340" loading="lazy"></picture>'
+        f'<div class="more-txt"><h3>{n}</h3><p>{BLURB[s]}</p><div class="more-go">{"Get the recipes" if s.startswith("protein") else "Get the PDFs" if s.startswith("printable") else "Read more"} &rarr;</div></div></a>'
+        for s, n in PAGES if s != slug)
+    return f'''<section class="alt"><div class="wrap">
+<h2>More from Nexdose</h2>
+<div class="grid more-grid">{cards}</div>
+</div></section>
+'''
+
+
 def store_link(campaign):
     """App Store link tagged with a campaign, so App Store Connect shows installs per channel."""
     return f"{APPSTORE}?pt={PT}&ct={campaign}&mt=8" if PT else APPSTORE

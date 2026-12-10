@@ -1,5 +1,5 @@
 """Free printables page: links to the PDFs made by printables.py."""
-from page import render, write, store_link
+from page import render, write, store_link, more_from
 
 SHEETS = [
     ("nexdose-shot-log", "Shot log", "Two pages, 52 rows: a full year of weekly shots. Columns for date, time, medicine, dose, site number, weight and notes.",
@@ -37,6 +37,8 @@ body = f'''
 <p class="note">These sheets are for your own records. They don't give medical advice. Ask your healthcare provider which sites suit your medicine and how to space your shots.</p>
 </div></section>
 '''
+
+body += more_from("printable-shot-log/")
 
 write("printable-shot-log", render("printable-shot-log/",
     "Free Printable Shot Log and Injection Site Rotation Chart (PDF) | Nexdose",
