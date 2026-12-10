@@ -43,7 +43,7 @@ BLURB = {
     "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
     "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
     "keep-muscle-on-glp-1/": "Protein, strength and water, explained.",
-    "protein-smoothie-recipes/": "8 homemade shakes with 40+ g protein.",
+    "protein-smoothie-recipes/": "12 homemade shakes with 40+ g protein.",
     "glp-1-guides/": "Plain-language guides with free printables.",
     "getting-started-on-glp-1/": "Your first-weeks checklist.",
     "glp-1-stomach-tips/": "Nausea, constipation, bloating and more.",
