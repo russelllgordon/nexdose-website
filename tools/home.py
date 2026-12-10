@@ -65,7 +65,7 @@ checkins = '''
 <ul class="checkins"><li style="--c:#14919b">Water</li><li style="--c:#d6364f">Protein</li><li style="--c:#3d6cf0">Move</li></ul>
 <p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, with badges along the way. No counting grams or calories.</p>
 <p class="section-intro"><strong>Why these three?</strong> They're often recommended to help keep muscle while losing weight. Appetite often drops on a GLP-1, so protein comes first, with water and strength training alongside it. Ask your care team what's right for you.</p>
-<a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a>
+<a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a> &middot; <a href="whats-new/">What's new</a>
 </div>
 <figure class="shot checkin-shot"><picture><source srcset="assets/shots/today-checkins.webp" type="image/webp"><img src="assets/shots/today-checkins.jpg" alt="Nexdose Today screen with today's shots and the Daily check-in chips for Water, Protein and Move, each with a week of dots" width="660" height="635" loading="lazy"></picture></figure>
 </div></section>
@@ -80,11 +80,15 @@ body = f'''
 <picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Five Nexdose screens: calendar, all peptides, Levels, weight log and peptide supply" width="1376" height="628"></picture>
 </div></section>
 {checkins}
-<section><div class="wrap">
+<section><div class="wrap checkin-split photos-split">
+<div>
 <h2>New: Today, weigh-ins and progress photos</h2>
 <p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey with your latest photo, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
 <p class="section-intro"><strong>Your photos stay yours.</strong> They're stored on your iPhone behind your app lock, never shown in notifications or widgets, and never sent to us. Back them up to your own private iCloud if you like. No account, ever.</p>
 <p class="section-intro">And it's still a logbook that cheers you on, with badges for streaks, doses logged, on-time shots and site rotation in your Trophy case.</p>
+<a href="whats-new/">See everything that's new in Nexdose</a>
+</div>
+<figure class="shot checkin-shot"><div class="r-img" style="--c:#6a3fd6"><picture><source srcset="assets/shots/mm-photos.webp" type="image/webp"><img src="assets/shots/mm-photos.jpg" alt="Nexdose progress photo grid with dates and a Before and after button, using sample images" width="600" height="704" loading="lazy"></picture><span class="r-cap">Sample images</span></div></figure>
 </div></section>
 
 <section class="alt"><div class="wrap">
