@@ -171,3 +171,12 @@ a.tag{text-decoration:none}a.tag:hover{background:var(--accent);color:#fff}
 @media (prefers-reduced-motion:reduce){.g-card{transition:none}.g-card:hover{transform:none}}
 @media (max-width:760px){.guide .l-shot{max-width:300px}}
 .g-sheets{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:none}
+.photos-split .checkin-shot .r-img img{border-radius:0;box-shadow:none}.photos-split .r-img{border-radius:22px;box-shadow:0 10px 30px rgba(40,20,90,.25)}
+.updates{margin-top:40px}
+.update{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:start;padding:36px 0;border-top:1px solid var(--line)}
+.update h2{margin:4px 0 10px}
+.u-date{margin:0;color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.03em;text-transform:uppercase}
+.u-list{padding-left:20px;margin:12px 0}.u-list li{margin:6px 0}
+.u-shot{margin:0}.u-shot .r-img{border-radius:18px}
+@media (max-width:760px){.update{grid-template-columns:1fr;gap:20px}.u-shot{max-width:260px}}
+@media (max-width:440px){nav.main{gap:11px}nav.main a{font-size:14px}}
