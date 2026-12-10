@@ -1,4 +1,4 @@
-"""Printable Russipes recipe cards: 8 protein smoothies, two half-letter cards per page.
+"""Printable Russipes recipe cards: 12 protein smoothies, two half-letter cards per page.
 Photos: drop square images in assets/printables/russipies/<slug>.jpg (or .png); a coloured tile is used until then.
 Macros are estimates (whey/plant isolate ~120 kcal / 24 g protein per scoop, collagen ~70 kcal / 18 g per 2 tbsp)."""
 import os
@@ -67,6 +67,32 @@ R = [
       m=(485, 50, 64, 6),
       ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "1 medium banana (about 118 g)",
            "1 scoop (about 30 g) vanilla or chocolate protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup (155 g) frozen dark sweet cherries"]),
+ # Nos. 9-12 (2026-12-10). Stories are placeholders from Russ's blurbs until he sends his own.
+ dict(slug="pb-chocaramel", name="PB ChoCaramel", aka="Peanut Butter Chocolate Caramel", tint="#a8724e",
+      tip="No frozen fruit here, so use the full cup of ice for a thick shake.",
+      story="Decadent chocolate, creamy peanut butter and sweet caramel, blended into a thick, dessert-worthy shake.",
+      m=(485, 55, 29, 17), mnote="with 1½ tbsp PB powder and the caramel creamer",
+      ing=["4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk", "2 tbsp (30 ml) caramel coffee creamer",
+           "1 tbsp (16 g) creamy peanut butter", "1 to 2 tbsp (6.5 to 13 g) peanut butter powder", "1 scoop (about 30 g) chocolate protein powder",
+           "2 tbsp (about 20 g) collagen peptides", "½ to 1 cup ice cubes"]),
+ dict(slug="russ-o-lada", name="Russ-O-Lada", aka="Piña Colada", tint="#f2dc8c",
+      story="A creamy, high-protein twist on the piña colada, with sweet pineapple, coconut milk and coconut cream.",
+      m=(425, 44, 36, 13), mnote="with 1½ tbsp coconut cream",
+      ing=["8 fl oz (240 ml) unsweetened coconut milk (the carton kind)", "2 fl oz (60 ml) pineapple juice", "1 to 2 tbsp (15 to 30 g) canned coconut cream",
+           "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup (165 g) frozen pineapple chunks"]),
+ dict(slug="purple-cow", name="Purple Cow", aka="Grape Vanilla Shake", tint="#8c5fb8",
+      tip="Use the grape juice concentrate thawed and undiluted. Don't add water.",
+      story="A nostalgic, soda-fountain-style grape and vanilla shake, made high-protein.",
+      m=(730, 50, 123, 6), mnote="with 2% milk",
+      ing=["8 fl oz (240 ml) 2% or whole milk", "6 fl oz (180 ml) frozen grape juice concentrate, thawed and undiluted",
+           "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "½ to 1 cup ice cubes"]),
+ dict(slug="chocolate-coffee-chunk", name="Chocolate Coffee Chunk", aka="Mocha Chip", tint="#6b4a3a",
+      tip="Add the ice and chocolate chips last, pulse, then blend for fine chunks throughout. Save a few chips for the top.",
+      story="A rich, mocha-style blend of a double shot of espresso, chocolate protein and crunchy dark chocolate chips.",
+      m=(425, 49, 30, 14), mnote="with 2% milk, not chocolate milk",
+      ing=["2 fl oz (60 ml) double shot espresso, cooled", "4 fl oz (120 ml) unsweetened oat milk", "4 fl oz (120 ml) 2% milk or chocolate milk",
+           "1 scoop (about 30 g) chocolate protein powder", "2 tbsp (about 20 g) collagen peptides",
+           "2 tbsp (about 30 g) dark chocolate chips", "½ to 1 cup ice cubes"]),
 ]
 
 

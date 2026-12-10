@@ -399,7 +399,7 @@ guide("protein-and-fiber-foods/",
        ])),
        ("From Russ, maker of Nexdose",
         '<div class="maker"><p>I try to get most of my protein from food, not supplements, whenever I can: fish, poultry, lean beef and pork, eggs, cottage cheese, Greek yogurt, and beans of all kinds. A homemade shake on top of normal food is what makes my protein goal doable. '
-        'My full list is on the <a href="../keep-muscle-on-glp-1/">keep-muscle page</a>, and my 8 favorite shakes are on the <a href="../protein-smoothie-recipes/">Russipes page</a>.</p>'
+        'My full list is on the <a href="../keep-muscle-on-glp-1/">keep-muscle page</a>, and my 12 favorite shakes are on the <a href="../protein-smoothie-recipes/">Russipes page</a>.</p>'
         '<p class="note">Russ &middot; <a href="../about/">About</a></p></div>'),
        ],
       "web-foods",
@@ -464,7 +464,7 @@ CARDS = [
     ("keep-muscle-on-glp-1/", "strength", PINK, "Keeping muscle on a GLP-1", "Protein, strength training and water, explained."),
     ("glp-1-weight-loss-plateau/", "trend", BLUE, "Stuck on a plateau?", "What's normal, what to check, and when to call your care team."),
     ("injection-site-lumps/", "rotate", TEAL, "Lumps at injection sites", "Why rotating sites helps, and how to do it."),
-    ("protein-smoothie-recipes/", "protein", RED, "Russipes protein smoothies", "8 homemade shakes with 40+ g protein, plus printable cards."),
+    ("protein-smoothie-recipes/", "protein", RED, "Russipes protein smoothies", "12 homemade shakes with 40+ g protein, plus printable cards."),
     ("printable-shot-log/", "note", PURPLE, "Free printables", "A shot log, a site chart, and every guide's printable sheet."),
 ]
 hub_cards = "".join(
