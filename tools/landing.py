@@ -1,30 +1,6 @@
 """Search landing pages: one page per thing people search for. Text comes from Russ's approved drafts doc."""
-from page import render, write, store_link, CHECKINS_LIVE
+from page import render, write, store_link, CHECKINS_LIVE, more_from
 
-PAGES = [
-    ("glp-1-shot-tracker/", "GLP-1 shot tracker"),
-    ("injection-site-rotation/", "Injection site rotation"),
-    ("shot-schedule/", "Shot schedule calendar"),
-    ("cycle-scheduler/", "On and off cycles"),
-    ("printable-shot-log/", "Free printable shot log"),
-    ("ozempic-wegovy-shot-tracker/", "Ozempic® and Wegovy® tracker"),
-    ("mounjaro-zepbound-shot-tracker/", "Mounjaro® and Zepbound® tracker"),
-    ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
-    ("keep-muscle-on-glp-1/", "Keeping muscle on a GLP-1"),
-    ("protein-smoothie-recipes/", "Russipes protein smoothies"),
-]
-BLURB = {
-    "glp-1-shot-tracker/": "Never miss your weekly shot.",
-    "injection-site-rotation/": "Know where to inject next.",
-    "shot-schedule/": "Schedule it once. Nexdose remembers.",
-    "cycle-scheduler/": "Cycles that run themselves.",
-    "printable-shot-log/": "A free PDF log and site chart to print.",
-    "ozempic-wegovy-shot-tracker/": "Your weekly pen, on a calendar.",
-    "mounjaro-zepbound-shot-tracker/": "Pen or vial, never miss shot day.",
-    "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
-    "keep-muscle-on-glp-1/": "Protein, strength and water, explained.",
-    "protein-smoothie-recipes/": "8 homemade shakes with 40+ g protein.",
-}
 MAKER_SHARED = ("I've been taking tirzepatide for almost a year, alongside regular exercise and resistance training. "
                 "As my routine grew, keeping track of which site I used last, and when each cycle switched on or off, got harder, "
                 "so I built Nexdose to handle it for me. I use it every week.")
@@ -66,8 +42,6 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
             "@context": "https://schema.org", "@type": "FAQPage",
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
         }) + "</script>\n"
-    more = "".join(f'<a class="card" href="../{s}" style="text-decoration:none;color:inherit"><h3>{n}</h3><p>{BLURB[s]}</p></a>'
-                   for s, n in PAGES if s != slug)
     maker = ""
     if slug in MAKER_LINE:
         maker = (f'<h2>Why I built Nexdose</h2><div class="maker"><p>{MAKER_SHARED} {MAKER_LINE[slug]}</p>'
@@ -92,10 +66,7 @@ def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", fa
 </div>
 </div></section>
 
-<section class="alt"><div class="wrap">
-<h2>More from Nexdose</h2>
-<div class="grid">{more}</div>
-</div></section>
+{more_from(slug)}
 '''
     write(slug.rstrip("/"), render(slug, title, desc, body, ld))
 

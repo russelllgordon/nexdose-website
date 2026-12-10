@@ -1,7 +1,7 @@
 """Russipes: Russ's 8 high-protein smoothies. Recipe data lives in recipe_cards.py (same text as the printable cards).
 Rules: no health or results claims, no brands, macros labelled as estimates, Performance Stack left off (Russ 2026-12-08)."""
 import json
-from page import render, write, store_link, SITE
+from page import render, write, store_link, more_from, SITE
 from recipe_cards import R, STEPS
 
 SLUG = "protein-smoothie-recipes/"
@@ -90,6 +90,8 @@ ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": 
         "nutrition": {"@type": "NutritionInformation", "calories": f'{r["m"][0]} calories', "proteinContent": f'{r["m"][1]} g',
                       "carbohydrateContent": f'{r["m"][2]} g', "fatContent": f'{r["m"][3]} g'}}}
     for i, r in enumerate(R, 1)]}
+
+body += more_from(SLUG)
 
 write(SLUG.rstrip("/"), render(SLUG,
     "Russipes: 8 High-Protein Smoothie Recipes (Free Printable Cards) | Nexdose",
