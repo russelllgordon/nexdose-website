@@ -1,7 +1,7 @@
 import os, sys
 SITE = "https://www.nexdose.app"
-NAV = [("", "Home"), ("whats-new/", "What's new"), ("plus/", "Plus"), ("how-to/", "How-to"), ("about/", "About"), ("support/", "Support")]
-FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation/", "Site rotation"), ("shot-schedule/", "Shot schedule"), ("cycle-scheduler/", "Cycle scheduler"), ("whats-new/", "What's new"), ("printable-shot-log/", "Free printables"), ("protein-smoothie-recipes/", "Protein smoothies"), ("privacy-policy/", "Privacy Policy"), ("support/", "Support")]
+NAV = [("", "Home"), ("whats-new/", "What's new"), ("plus/", "Plus"), ("how-to/", "How-to"), ("glp-1-guides/", "Guides"), ("about/", "About"), ("support/", "Support")]
+FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation/", "Site rotation"), ("shot-schedule/", "Shot schedule"), ("cycle-scheduler/", "Cycle scheduler"), ("whats-new/", "What's new"), ("glp-1-guides/", "GLP-1 guides"), ("printable-shot-log/", "Free printables"), ("protein-smoothie-recipes/", "Protein smoothies"), ("privacy-policy/", "Privacy Policy"), ("support/", "Support")]
 APPSTORE = "https://apps.apple.com/app/id6824021246"
 # Flip to True once the Daily check-ins update (Water, Protein, Move) is live on the App Store.
 # It turns on the home page "Why these three?" section and the check-in lines on /keep-muscle-on-glp-1/.
@@ -26,6 +26,12 @@ PAGES = [
     ("telehealth-glp-1-tracker/", "GLP-1 from an online program"),
     ("keep-muscle-on-glp-1/", "Keeping muscle on a GLP-1"),
     ("protein-smoothie-recipes/", "Russipes protein smoothies"),
+    ("glp-1-guides/", "All GLP-1 guides"),
+    ("getting-started-on-glp-1/", "Getting started on a GLP-1"),
+    ("glp-1-stomach-tips/", "Stomach comfort tips"),
+    ("protein-and-fiber-foods/", "Protein and fiber foods"),
+    ("glp-1-weight-loss-plateau/", "Stuck on a plateau?"),
+    ("injection-site-lumps/", "Lumps at injection sites"),
 ]
 BLURB = {
     "glp-1-shot-tracker/": "Never miss your weekly shot.",
@@ -38,6 +44,12 @@ BLURB = {
     "telehealth-glp-1-tracker/": "Prescribed online? Track it here.",
     "keep-muscle-on-glp-1/": "Protein, strength and water, explained.",
     "protein-smoothie-recipes/": "8 homemade shakes with 40+ g protein.",
+    "glp-1-guides/": "Plain-language guides with free printables.",
+    "getting-started-on-glp-1/": "Your first-weeks checklist.",
+    "glp-1-stomach-tips/": "Nausea, constipation, bloating and more.",
+    "protein-and-fiber-foods/": "A shopping list with grams per portion.",
+    "glp-1-weight-loss-plateau/": "What's normal, and what to check.",
+    "injection-site-lumps/": "Why rotating sites helps, and how.",
 }
 
 
@@ -45,7 +57,7 @@ def more_from(slug):
     cards = "".join(
         f'<a class="card more-card" href="../{s}"><picture><source srcset="../assets/thumbs/{s.rstrip("/")}.webp" type="image/webp">'
         f'<img src="../assets/thumbs/{s.rstrip("/")}.jpg" alt="" width="600" height="340" loading="lazy"></picture>'
-        f'<div class="more-txt"><h3>{n}</h3><p>{BLURB[s]}</p><div class="more-go">{"Get the recipes" if s.startswith("protein") else "Get the PDFs" if s.startswith("printable") else "Read more"} &rarr;</div></div></a>'
+        f'<div class="more-txt"><h3>{n}</h3><p>{BLURB[s]}</p><div class="more-go">{"Get the recipes" if s.startswith("protein-smoothie") else "Get the PDFs" if s.startswith("printable") else "See all guides" if s == "glp-1-guides/" else "Read more"} &rarr;</div></div></a>'
         for s, n in PAGES if s != slug)
     return f'''<section class="alt"><div class="wrap">
 <h2>More from Nexdose</h2>
@@ -91,7 +103,7 @@ def render(slug, title, desc, body, extra_head=""):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five iPhones showing Nexdose: calendar, peptide list, levels, weight and supply">
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
-<link rel="stylesheet" href="{r}assets/style.css?v=16">
+<link rel="stylesheet" href="{r}assets/style.css?v=17">
 {extra_head}</head>
 <body>
 <header class="site"><div class="wrap">
