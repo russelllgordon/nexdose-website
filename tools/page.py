@@ -1,7 +1,7 @@
 import os, sys
 SITE = "https://www.nexdose.app"
-NAV = [("", "Home"), ("plus/", "Plus"), ("how-to/", "How-to"), ("about/", "About"), ("support/", "Support")]
-FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation/", "Site rotation"), ("shot-schedule/", "Shot schedule"), ("cycle-scheduler/", "Cycle scheduler"), ("printable-shot-log/", "Free printables"), ("protein-smoothie-recipes/", "Protein smoothies"), ("privacy-policy/", "Privacy Policy"), ("support/", "Support")]
+NAV = [("", "Home"), ("whats-new/", "What's new"), ("plus/", "Plus"), ("how-to/", "How-to"), ("about/", "About"), ("support/", "Support")]
+FOOT = [("glp-1-shot-tracker/", "GLP-1 shot tracker"), ("injection-site-rotation/", "Site rotation"), ("shot-schedule/", "Shot schedule"), ("cycle-scheduler/", "Cycle scheduler"), ("whats-new/", "What's new"), ("printable-shot-log/", "Free printables"), ("protein-smoothie-recipes/", "Protein smoothies"), ("privacy-policy/", "Privacy Policy"), ("support/", "Support")]
 APPSTORE = "https://apps.apple.com/app/id6824021246"
 # Flip to True once the Daily check-ins update (Water, Protein, Move) is live on the App Store.
 # It turns on the home page "Why these three?" section and the check-in lines on /keep-muscle-on-glp-1/.
@@ -51,7 +51,7 @@ def render(slug, title, desc, body, extra_head=""):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five iPhones showing Nexdose: calendar, peptide list, levels, weight and supply">
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
-<link rel="stylesheet" href="{r}assets/style.css?v=15">
+<link rel="stylesheet" href="{r}assets/style.css?v=16">
 {extra_head}</head>
 <body>
 <header class="site"><div class="wrap">
