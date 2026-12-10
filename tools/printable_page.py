@@ -8,6 +8,23 @@ SHEETS = [
      "Preview of the Nexdose site rotation chart: a body outline with 12 numbered injection sites and a table of date boxes"),
 ]
 
+GUIDE_SHEETS = [
+    ("nexdose-getting-started-checklist", "Getting started checklist", "Questions for your care team, a shot-day plan and your starting point.", "getting-started-on-glp-1/",
+     "Preview of the Nexdose getting started checklist"),
+    ("nexdose-stomach-comfort-tips", "Stomach comfort tips", "Tips for nausea, constipation, diarrhea and bloating on one page.", "glp-1-stomach-tips/",
+     "Preview of the Nexdose stomach comfort tip sheet"),
+    ("nexdose-protein-fiber-list", "Protein and fiber shopping list", "Good sources of each, with grams per portion and tick boxes.", "protein-and-fiber-foods/",
+     "Preview of the Nexdose protein and fiber shopping list"),
+    ("nexdose-plateau-checklist", "Plateau check-in sheet", "A basics checklist and a 6-week log for weight, waist and habits.", "glp-1-weight-loss-plateau/",
+     "Preview of the Nexdose plateau check-in sheet"),
+]
+
+guide_cards = "".join(f'''<div class="card printable">
+<a href="../assets/printables/{f}.pdf"><picture><source srcset="../assets/printables/{f}-preview.webp" type="image/webp"><img src="../assets/printables/{f}-preview.jpg" alt="{alt}" width="600" height="776" loading="lazy"></picture></a>
+<h3>{t}</h3><p>{d} <a href="../{g}">Read the guide</a></p>
+<a class="btn secondary" href="../assets/printables/{f}.pdf" download>Download PDF</a>
+</div>''' for f, t, d, g, alt in GUIDE_SHEETS)
+
 cards = "".join(f'''<div class="card printable">
 <a href="../assets/printables/{f}.pdf"><picture><source srcset="../assets/printables/{f}-preview.webp" type="image/webp"><img src="../assets/printables/{f}-preview.jpg" alt="{alt}" width="600" height="776" loading="lazy"></picture></a>
 <h3>{t}</h3><p>{d}</p>
@@ -20,6 +37,12 @@ body = f'''
 <p class="lead page-lead">Prefer paper, or want a backup on the fridge? Print these two free sheets to keep track of every shot: the date, the dose, the site and your weight. No sign-up, no email.</p>
 <div class="grid printables">{cards}</div>
 <p class="note">US Letter PDFs. They also print fine on A4.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>GLP-1 guide sheets</h2>
+<p class="section-intro">One-page sheets that go with our <a href="../glp-1-guides/">GLP-1 guides</a>. Print them for the fridge, or share them with someone who's just starting.</p>
+<div class="grid printables g-sheets">{guide_cards}</div>
 </div></section>
 
 <section><div class="wrap prose">
