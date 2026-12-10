@@ -82,7 +82,7 @@ R = [
            "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "1 cup (165 g) frozen pineapple chunks"]),
  dict(slug="purple-cow", name="Purple Cow", aka="Grape Vanilla Shake", tint="#8c5fb8",
       tip="Want fewer calories and carbs? Use less concentrate, and freeze no-sugar-added Concord grape juice into ice cubes to keep the grape flavor.",
-      story="When I was 12, I had my first Purple Cow milkshake and fell in love. This is my protein nod to that old memory.",
+      story="When I was 12, I had my first Purple Cow milkshake and fell in love. This is my protein nod to that old memory. It's a splurge, so I don't make it often.",
       m=(730, 50, 123, 6), mnote="with 2% milk",
       ing=["8 fl oz (240 ml) 2% or whole milk", "6 fl oz (180 ml) frozen grape juice concentrate, thawed and undiluted",
            "1 scoop (about 30 g) vanilla protein powder", "2 tbsp (about 20 g) collagen peptides", "½ to 1 cup ice cubes"]),
