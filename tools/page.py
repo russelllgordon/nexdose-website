@@ -12,7 +12,7 @@ PT = "129632683"
 SOURCES = ["app", "telegram", "reddit", "instagram", "threads", "facebook", "tiktok", "youtube", "x", "email", "producthunt", "printable", "groups", "discord", "pinterest", "alternativeto", "saashub", "indiehackers", "uneed", "creator", "recipe-cards"]
 
 # Official social profiles: shown in the footer. Add each one as Russ creates it.
-SOCIAL = [("Instagram", "https://www.instagram.com/nexdoseapp/"), ("Facebook", "https://www.facebook.com/profile.php?id=61596660748596")]
+SOCIAL = [("Instagram", "https://www.instagram.com/nexdoseapp/"), ("Facebook", "https://www.facebook.com/profile.php?id=61596660748596"), ("Threads", "https://www.threads.com/@nexdoseapp")]
 
 # "More from Nexdose" cards at the bottom of the search and content pages. Thumbnails come from tools/thumbs.py.
 PAGES = [
