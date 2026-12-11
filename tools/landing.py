@@ -1,5 +1,5 @@
 """Search landing pages: one page per thing people search for. Text comes from Russ's approved drafts doc."""
-from page import render, write, store_link, CHECKINS_LIVE, more_from
+from page import render, write, store_link, CHECKINS_LIVE, more_from, signup_form
 
 MAKER_SHARED = ("I've been taking tirzepatide for almost a year, alongside regular exercise and resistance training. "
                 "As my routine grew, keeping track of which site I used last, and when each cycle switched on or off, got harder, "
@@ -391,6 +391,9 @@ page("keep-muscle-on-glp-1/",
        "<p>I built Nexdose to keep my own weekly shot on schedule, and it helps with the rest of the routine too.</p>"
        + ROUTINE +
        "<p>It's a logbook, not a coach. Nexdose doesn't tell you what to eat or how to train.</p>"),
+      ("Join the New Year, New Routine challenge",
+       "<p>From Dec 28 to Jan 27, I'll send one small step each Monday: water, protein, moving, and keeping your schedule. Each one comes with a Russipe. Free, and you can leave anytime.</p>"
+       '<div class="inline-signup">' + signup_form("keep-muscle", button="Join the challenge") + "</div>"),
       ("Sources", SOURCES_HTML),
       ],
      "web-muscle",
