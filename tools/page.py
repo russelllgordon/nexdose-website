@@ -66,6 +66,36 @@ def more_from(slug):
 '''
 
 
+# Email list (MailerLite, Nexdose group). Plain HTML form, no MailerLite script and no cookies.
+# Double opt-in is on in MailerLite, so nobody is added until they click the confirm email.
+SIGNUP_URL = "https://assets.mailerlite.com/jsonp/2245416/forms/206591962394920751/subscribe"
+CONSENT = 'Get Russipes, printables and Nexdose updates by email. Unsubscribe anytime. See our <a href="{r}privacy-policy/#email">privacy policy</a>.'
+# Sends the form in the background and shows a thank-you, so the visitor stays on the page.
+SIGNUP_JS = ("<script>document.addEventListener('submit',function(e){var f=e.target;if(!f.classList||!f.classList.contains('signup-form'))return;"
+             "e.preventDefault();var b=f.querySelector('button');b.disabled=true;"
+             "fetch(f.action,{method:'POST',body:new FormData(f),mode:'no-cors'}).then(function(){f.classList.add('done')})"
+             ".catch(function(){b.disabled=false;f.submit()})})</script>")
+
+
+def signup_form(page, r="../", button="Send it to me", compact=False):
+    """Email-only signup. `page` is saved to the Signup page field so we can see which page works."""
+    return f'''<form class="signup-form{" compact" if compact else ""}" action="{SIGNUP_URL}" method="post">
+<input type="hidden" name="fields[signup_page]" value="{page}"><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true">
+<div class="signup-row"><label class="sr-only" for="email-{page}">Email address</label><input id="email-{page}" type="email" name="fields[email]" placeholder="you@example.com" autocomplete="email" required><button class="btn" type="submit">{button}</button></div>
+<p class="signup-consent">{CONSENT.format(r=r)}</p>
+<p class="signup-thanks" role="status">Almost done. Check your inbox and tap the confirm link to get your first email.</p>
+</form>'''
+
+
+def signup_band(page, heading, text, r="../", button="Send it to me", alt=True):
+    """A full-width section with the signup form."""
+    return f'''<section{" class=alt" if alt else ""} id="signup"><div class="wrap signup-band">
+<div><h2>{heading}</h2><p>{text}</p></div>
+{signup_form(page, r, button)}
+</div></section>
+'''
+
+
 def store_link(campaign):
     """App Store link tagged with a campaign, so App Store Connect shows installs per channel."""
     return f"{APPSTORE}?pt={PT}&ct={campaign}&mt=8" if PT else APPSTORE
@@ -103,7 +133,7 @@ def render(slug, title, desc, body, extra_head=""):
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Five iPhones showing Nexdose: calendar, peptide list, levels, weight and supply">
 <meta name="twitter:image" content="{SITE}/assets/og-image.jpg">
-<link rel="stylesheet" href="{r}assets/style.css?v=17">
+<link rel="stylesheet" href="{r}assets/style.css?v=18">
 {extra_head}</head>
 <body>
 <header class="site"><div class="wrap">
@@ -114,9 +144,11 @@ def render(slug, title, desc, body, extra_head=""):
 {body}
 </main>
 <footer class="site"><div class="wrap">
+<div class="foot-signup"><strong>Get Nexdose updates</strong> New Russipes, printables and app news, about twice a month.{signup_form("footer-" + (slug.rstrip("/").replace("/", "-") or "home"), r, "Sign up", compact=True)}</div>
 <div>&copy; 2026 Russell Gordon &middot; St. George, Utah<br>Nexdose is a tracking tool only. It does not provide medical advice. Always follow your healthcare provider's guidance.</div>
 <nav aria-label="Footer">{foot}<a href="mailto:contact@nexdose.app">contact@nexdose.app</a></nav>
 </div></footer>
+{SIGNUP_JS}
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "7fc7dd84de7d45c392822e8bfa5e17fb"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

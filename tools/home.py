@@ -1,4 +1,9 @@
-from page import render, write, APPSTORE, store_link, CHECKINS_LIVE
+# Home signup band: the New Year, New Routine challenge until it ends Jan 27, 2027, then general updates.
+import datetime
+HOME_SIGNUP = (("Join the New Year, New Routine challenge", "One small routine step by email each Monday from Dec 28 to Jan 27, with a Russipe to go with it. Free, and you can leave anytime.", "Join the challenge")
+               if datetime.date.today() <= datetime.date(2027, 1, 27) else
+               ("Get Nexdose updates", "New Russipes, free printables and app news, about twice a month.", "Sign up"))
+from page import render, write, APPSTORE, store_link, CHECKINS_LIVE, signup_band
 ld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private injection tracker for weekly GLP-1 shots and other injections. One-tap logging, site rotation, reminders and reports. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"},{"@type":"Offer","price":"14.99","priceCurrency":"USD","name":"Nexdose Plus (one-time purchase)"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
 </script>
@@ -130,6 +135,6 @@ body = f'''
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
 <p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
-'''
+''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
 write("", render("", "Nexdose: Simple, Private GLP-1 Shot Tracker for iPhone",
  "Schedule your weekly GLP-1 shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation and reports. No account, no ads, no subscription.", body, ld))
