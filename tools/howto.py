@@ -104,7 +104,7 @@ body = '''
 <h3>Cycles</h3>
 <p>Set on and off cycles, such as days on and days off or weeks on and weeks off, once, and Nexdose follows them.</p>
 
-<p class="note">Still stuck? Visit <a href="../support/">Support</a> or email <a href="mailto:contact@nexdose.app">contact@nexdose.app</a>.</p>
+<p class="note">Still stuck? Visit <a href="../support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
 '''
 write("how-to/", render("how-to/", "How to Use Nexdose: Setup, Logging, Schedules and More",

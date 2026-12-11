@@ -13,16 +13,22 @@ items = "".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a i
 body = f'''
 <section><div class="wrap prose">
 <h1>Nexdose Support</h1>
-<p>Need help or want to share an idea? Email <a href="mailto:contact@nexdose.app"><strong>contact@nexdose.app</strong></a> and we'll reply as soon as we can. Including your iPhone model and iOS version helps.</p>
+<p>Need help or want to share an idea? Email <a href="mailto:support@nexdose.app"><strong>support@nexdose.app</strong></a> and we'll reply as soon as we can. Including your iPhone model and iOS version helps.</p>
 <p>Looking for how to do something, like setting a schedule or logging from your watch? See the <a href="../how-to/">How-to guide</a>.</p>
 <h2>Troubleshooting and common questions</h2>
 {items}
+<h2>Contact us</h2>
+<ul>
+<li>Help with the app: <a href="mailto:support@nexdose.app">support@nexdose.app</a></li>
+<li>Privacy questions or data requests: <a href="mailto:privacy@nexdose.app">privacy@nexdose.app</a></li>
+<li>Everything else, including press and partnerships: <a href="mailto:contact@nexdose.app">contact@nexdose.app</a></li>
+</ul>
 <h2>Medical disclaimer</h2>
 <p>Nexdose is a personal tracking tool. It does not diagnose, treat or give medical or dosing advice, and it is not a substitute for a healthcare professional. Always consult your provider about your treatment.</p>
 </div></section>
 '''
 write("support/", render("support/", "Nexdose Support and FAQ",
- "Get help with Nexdose: reminders, iCloud sync, deleting your data, Plus and device requirements. Contact contact@nexdose.app.", body))
+ "Get help with Nexdose: reminders, iCloud sync, deleting your data, Plus and device requirements. Contact support@nexdose.app.", body))
 
 privacy = '''
 <section><div class="wrap prose">
@@ -51,7 +57,7 @@ privacy = '''
 <h2>Sharing and exports</h2>
 <p>Slideshows, before-and-after images, and PDF or CSV exports are made on your device. They go only where you choose to send them.</p>
 <h2>Feedback</h2>
-<p>If you choose to email us from within the app or at contact@nexdose.app, we receive only what you write and the email address you send from. We use it only to reply to you.</p>
+<p>If you choose to email us from within the app or at any nexdose.app address, we receive only what you write and the email address you send from. We use it only to reply to you.</p>
 <h2>Information we do not collect</h2>
 <p>We do not collect your name, email address (unless you write to us), location, contacts, device identifiers, advertising identifiers, usage analytics or crash data. We do not sell or share personal information, and we do not track you across other apps or websites.</p>
 <h2>Health information</h2>
@@ -65,7 +71,7 @@ privacy = '''
 <h2>Changes to this policy</h2>
 <p>If this policy changes, we will update the effective date above. Material changes will be reflected in the app's next update.</p>
 <h2>Contact</h2>
-<p>Questions about privacy? Email <a href="mailto:contact@nexdose.app"><strong>contact@nexdose.app</strong></a>.</p>
+<p>Questions about privacy? Email <a href="mailto:privacy@nexdose.app"><strong>privacy@nexdose.app</strong></a>.</p>
 </div></section>
 '''
 write("privacy-policy/", render("privacy-policy/", "Nexdose Privacy Policy",
