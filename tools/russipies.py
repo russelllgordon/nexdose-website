@@ -28,7 +28,22 @@ def card(n, r):
 
 cards = "".join(card(i, r) for i, r in enumerate(R, 1))
 jump = " &middot; ".join(f'<a href="#{r["slug"]}">{r["name"]}</a>' for r in R)
-steps = "".join(f"<li>{s}</li>" for s in STEPS)
+STEP_IDS = [f"step-{i}" for i in range(1, len(STEPS) + 1)]
+steps = "".join(f'<li id="{sid}">{s}</li>' for sid, s in zip(STEP_IDS, STEPS))
+
+
+def how_to(r):
+    """Recipe steps for the JSON-LD: the shared blend steps, named, linked to their spot on the page, with the recipe photo."""
+    img = f"{SITE}/assets/russipies/{r['slug']}.jpg"
+    return [{"@type": "HowToStep", "name": s.split(":", 1)[0], "text": s, "url": f"{SITE}/{SLUG}#{sid}", "image": img}
+            for sid, s in zip(STEP_IDS, STEPS)]
+
+
+def keywords(r):
+    words = [f'{r["name"]} protein smoothie', "high protein smoothie", "protein shake", "40 grams protein"]
+    if r["aka"]:
+        words.insert(1, r["aka"].strip("\u201c\u201d") + " smoothie")
+    return ", ".join(words)
 
 body = f'''
 <section><div class="wrap">
@@ -84,9 +99,10 @@ ld = {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": 
     {"@type": "ListItem", "position": i, "item": {
         "@type": "Recipe", "name": f'{r["name"]} protein smoothie', "url": f"{SITE}/{SLUG}#{r['slug']}",
         "image": f"{SITE}/assets/russipies/{r['slug']}.jpg", "description": r.get("long", r["story"]),
-        "author": {"@type": "Person", "name": "Russell Gordon"}, "recipeCategory": "Smoothie", "recipeYield": "1 smoothie",
+        "author": {"@type": "Person", "name": "Russell Gordon"}, "recipeCategory": "Smoothie", "recipeCuisine": "American",
+        "keywords": keywords(r), "recipeYield": "1 smoothie",
         "totalTime": "PT5M", "recipeIngredient": r["ing"],
-        "recipeInstructions": [{"@type": "HowToStep", "text": s} for s in STEPS],
+        "recipeInstructions": how_to(r),
         "nutrition": {"@type": "NutritionInformation", "calories": f'{r["m"][0]} calories', "proteinContent": f'{r["m"][1]} g',
                       "carbohydrateContent": f'{r["m"][2]} g', "fatContent": f'{r["m"][3]} g'}}}
     for i, r in enumerate(R, 1)]}
