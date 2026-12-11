@@ -128,7 +128,7 @@ body = f'''
 <h2>Get Nexdose</h2>
 <p class="section-intro" style="margin-left:auto;margin-right:auto">Free on iPhone, with an Apple Watch app. Requires iOS 18 or later.</p>
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
-<p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:contact@nexdose.app">contact@nexdose.app</a>.</p>
+<p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
 '''
 write("", render("", "Nexdose: Simple, Private GLP-1 Shot Tracker for iPhone",
