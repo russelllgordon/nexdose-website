@@ -17,7 +17,7 @@ THUMBS = {
     "printable-shot-log":            ("printables/nexdose-shot-log-preview.jpg", (0, 0, 600, 375), "#f59e0b", "#fde7c0"),
     "ozempic-wegovy-shot-tracker":   ("shots/upcoming.jpg",        (0, 560, 660, 972),  "#ec4899", "#fbd0e6"),
     "mounjaro-zepbound-shot-tracker":("shots/today.jpg",           (0, 140, 660, 552),  "#6366f1", "#d6d7ff"),
-    "telehealth-glp-1-tracker":      ("shots/weight.jpg",          (0, 150, 660, 562),  "#0ea5e9", "#c8ecfc"),
+    "telehealth-glp-1-tracker":      ("shots/weight.jpg",          (0, 40, 660, 452),  "#0ea5e9", "#c8ecfc"),
     "getting-started-on-glp-1":      ("printables/nexdose-getting-started-checklist-preview.jpg", (0, 0, 600, 375), "#6a3fd6", "#ddd0ff"),
     "glp-1-stomach-tips":            ("printables/nexdose-stomach-comfort-tips-preview.jpg", (0, 0, 600, 375), "#2fa45a", "#cdf3da"),
     "protein-and-fiber-foods":       ("printables/nexdose-protein-fiber-list-preview.jpg", (0, 0, 600, 375), "#f08c1c", "#fde3c4"),

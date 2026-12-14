@@ -3,7 +3,20 @@ from page import render, write, store_link
 # Each entry: (iso date, shown date, title, intro, [(item, plus?)], image or None, link or None)
 # image = (file in assets/shots, alt, width, height, caption)
 P, F = True, False
+# RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
+RELEASE_ISO, RELEASE_SHOWN = "2026-12-15", "December 15, 2026"
 UPDATES = [
+ (RELEASE_ISO, RELEASE_SHOWN, "A fresh new look and a better report for your care team",
+  "Nexdose: GLP-1 Tracker gets a clean white Light mode, a clearer report to bring to your appointments, and more ways to see your progress beyond the scale.",
+  [("A clean new white Light mode", F),
+   ("Care-team report redesigned: a 2-page summary with your dose changes, weight trend, side effects, check-ins and your own questions", P),
+   ("Touch and drag the weight chart to see any day", F),
+   ("Fat and lean mass changes on your Today journey card", F),
+   ("Streaks on your daily Water, Protein and Move check-ins", F),
+   ("Move a single shot or a whole cycle", F),
+   ("Faster launch and calendar, with fixes and polish", F)],
+  ("report", "Nexdose care-team report, page one: questions for your care team, medications, shots, side effects and daily check-ins, using a sample name", 660, 1434, "Sample report"),
+  ("plus/", "What comes with Nexdose Plus")),
  ("2026-12-08", "December 8, 2026", "Daily check-ins: Water, Protein, Move",
   "Small daily habits, one tap each. Tap Water, Protein and Move once a day on Today and watch your week fill in with dots.",
   [("Water, Protein and Move chips on Today, with a dot for each day of the week", F),
@@ -38,11 +51,11 @@ UPDATES = [
   ("trophies", "Nexdose Trophy case with streak and doses-logged badges", 660, 1434, ""),
   None),
  ("2026-11-25", "November 25, 2026", "Nexdose Plus",
-  "Extras for people who want more, for a one-time $14.99. Never a subscription, and it works with Family Sharing. The core app stays free with no ads.",
+  "Extras for people who want more. The core app stays free with no ads.",
   [("On and off cycles", P), ("Dose-up plans", P), ("Levels: a half-life graph of estimated levels", P),
    ("PDF reports for your provider", P), ("The detailed 72-site body map", P),
    ("If you installed Nexdose before November 25, 2026, Plus is yours free", F)],
-  ("plus", "Nexdose Plus screen listing the one-time upgrade features", 660, 1434, ""),
+  ("plus", "Nexdose Plus screen listing the upgrade features", 660, 1434, ""),
   ("plus/", "Compare Free and Plus")),
  ("2026-11-12", "November 12, 2026", "Nexdose launches",
   "A simple, private calendar for your shots. Schedule it once and Nexdose remembers.",
@@ -75,11 +88,11 @@ def entry(d):
 body = f'''
 <section><div class="wrap">
 <h1>What's new in Nexdose</h1>
-<p class="lead">Nexdose keeps getting better, and every update is free to download. Here's what's changed, newest first. Features marked <span class="tag" style="margin-left:0">Plus</span> come with the one-time Nexdose Plus upgrade. Everything else is free.</p>
+<p class="lead">Nexdose keeps getting better, and every update is free to download. Here's what's changed, newest first. Features marked <span class="tag" style="margin-left:0">Plus</span> come with <a href="../plus/">Nexdose Plus</a>. Everything else is free.</p>
 <a class="btn" href="{store_link('web-updates')}">Download on the App Store</a>
 <div class="updates">{"".join(entry(u) for u in UPDATES)}</div>
 <p class="note">Have an idea for the next update? Send it from inside the app, or email <a href="mailto:contact@nexdose.app">contact@nexdose.app</a>.</p>
 </div></section>
 '''
 write("whats-new/", render("whats-new/", "What's New in Nexdose: App Updates",
- "Every Nexdose update, newest first: Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))
+ "Every Nexdose update, newest first: a new Light mode and care-team report, Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))
