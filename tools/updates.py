@@ -4,7 +4,7 @@ from page import render, write, store_link
 # image = (file in assets/shots, alt, width, height, caption)
 P, F = True, False
 # RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
-RELEASE_ISO, RELEASE_SHOWN = "2026-12-15", "December 15, 2026"
+RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
 UPDATES = [
  (RELEASE_ISO, RELEASE_SHOWN, "A fresh new look and a better report for your care team",
   "Nexdose: GLP-1 Tracker gets a clean white Light mode, a clearer report to bring to your appointments, and more ways to see your progress beyond the scale.",
