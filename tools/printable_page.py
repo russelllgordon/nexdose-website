@@ -1,5 +1,5 @@
 """Free printables page: links to the PDFs made by printables.py."""
-from page import render, write, store_link, more_from
+from page import render, write, store_link, more_from, signup_band
 
 SHEETS = [
     ("nexdose-shot-log", "Shot log", "Two pages, 52 rows: a full year of weekly shots. Columns for date, time, medicine, dose, site number, weight and notes.",
@@ -38,7 +38,7 @@ body = f'''
 <div class="grid printables">{cards}</div>
 <p class="note">US Letter PDFs. They also print fine on A4.</p>
 </div></section>
-
+{signup_band("printables", "Get new printables by email", "The downloads stay free with no sign-up. If you'd like the next printable when it's ready, plus every sheet and all 12 Russipe cards in one email, leave your address.", alt=False)}
 <section><div class="wrap">
 <h2>GLP-1 guide sheets</h2>
 <p class="section-intro">One-page sheets that go with our <a href="../glp-1-guides/">GLP-1 guides</a>. Print them for the fridge, or share them with someone who's just starting.</p>

@@ -1,7 +1,7 @@
 """Russipes: Russ's 12 high-protein smoothies. Recipe data lives in recipe_cards.py (same text as the printable cards).
 Rules: no health or results claims, no brands, macros labelled as estimates, Performance Stack left off (Russ 2026-12-08)."""
 import json
-from page import render, write, store_link, more_from, SITE
+from page import render, write, store_link, more_from, SITE, signup_band
 from recipe_cards import R, STEPS
 
 SLUG = "protein-smoothie-recipes/"
@@ -72,7 +72,7 @@ body = f'''
 <h2>The recipes</h2>
 <div class="recipes">{cards}</div>
 </div></section>
-
+{signup_band("russipes", "Get the free printable pack by email", "All 12 Russipe cards and every Nexdose printable in one email, plus new Russipes before they hit the site.")}
 <section class="alt"><div class="wrap printables-wrap">
 <div class="card printable r-print">
 <a href="{PDF}"><picture><source srcset="../assets/printables/russipes-recipe-cards-preview.webp" type="image/webp"><img src="../assets/printables/russipes-recipe-cards-preview.jpg" alt="Preview of the printable Russipes recipe cards: two cards on a letter page, each with a photo, macros and ingredients" width="600" height="776" loading="lazy"></picture></a>

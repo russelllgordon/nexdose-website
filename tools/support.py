@@ -33,10 +33,10 @@ write("support/", render("support/", "Nexdose Support and FAQ",
 privacy = '''
 <section><div class="wrap prose">
 <h1>Nexdose Privacy Policy</h1>
-<p>Effective date: December 7, 2026</p>
+<p>Effective date: December 11, 2026</p>
 <p>Nexdose ("the app") is developed by Russell Gordon in St. George, Utah. This policy explains what happens to your information when you use Nexdose.</p>
 <h2>The short version</h2>
-<p>We do not collect your data. Nexdose has no accounts, no ads, no analytics, no third-party tracking, and no servers of ours that receive your information.</p>
+<p>The app does not collect your data. Nexdose has no accounts, no ads, no analytics, no third-party tracking, and no servers of ours that receive your information. The only personal information we hold is an email address you choose to give us, to write to us or to join our email list on this website.</p>
 <h2>Information you enter</h2>
 <p>You may enter peptide names, doses, injection sites, dates and times, schedules, notes, and optionally body weight, body fat and muscle, a goal weight, and progress photos. This information is stored on your device so the app can work. We do not receive it, and we cannot see it.</p>
 <p>Daily check-ins and badges are stored on your device, and in your private iCloud (key-value storage) if you turn on iCloud backup.</p>
@@ -58,14 +58,23 @@ privacy = '''
 <p>Slideshows, before-and-after images, and PDF or CSV exports are made on your device. They go only where you choose to send them.</p>
 <h2>Feedback</h2>
 <p>If you choose to email us from within the app or at any nexdose.app address, we receive only what you write and the email address you send from. We use it only to reply to you.</p>
+<h2 id="email">Email list (optional)</h2>
+<p>You can sign up on nexdose.app to get Russipes, printables, challenge emails and Nexdose news by email. Here's what that involves:</p>
+<ul>
+<li><strong>What we collect:</strong> your email address, which page of the website you signed up on, and the date. The form asks for nothing else: no name, no health, weight or medication questions.</li>
+<li><strong>Confirmation:</strong> we send one email asking you to confirm. You're only added once you click the link in it.</li>
+<li><strong>Who stores it:</strong> our email service, MailerLite, stores your address and sends the emails for us. MailerLite records whether an email was delivered, opened or clicked, so we can see which emails are useful. We don't use this for advertising.</li>
+<li><strong>What we never do:</strong> sell, rent or share your address, or link it to the app. The app still has no account, and nothing you enter in the app is connected to your email address.</li>
+<li><strong>Unsubscribe or delete:</strong> every email has an unsubscribe link. To have your address deleted completely, email <a href="mailto:privacy@nexdose.app">privacy@nexdose.app</a> and we'll remove it.</li>
+</ul>
 <h2>Information we do not collect</h2>
-<p>We do not collect your name, email address (unless you write to us), location, contacts, device identifiers, advertising identifiers, usage analytics or crash data. We do not sell or share personal information, and we do not track you across other apps or websites.</p>
+<p>We do not collect your name, email address (unless you write to us or join our email list), location, contacts, device identifiers, advertising identifiers, usage analytics or crash data. We do not sell or share personal information, and we do not track you across other apps or websites.</p>
 <h2>Health information</h2>
 <p>Nexdose lets you record personal health-related entries such as doses, weight and progress photos. This information stays on your device (and your private iCloud if enabled). It is not shared with us or anyone else. Nexdose does not provide medical advice.</p>
 <h2>Data retention and deletion</h2>
 <p>Your data remains on your device until you delete it. You can delete shots and peptides in the app, or delete the app to remove local data. To remove iCloud copies, go to iPhone Settings &gt; your name &gt; iCloud &gt; Manage Account Storage &gt; Nexdose.</p>
 <h2>This website</h2>
-<p>The Nexdose website (nexdose.app) uses Cloudflare Web Analytics to count visits in aggregate, such as page views and which pages are popular. It uses no cookies, does not identify you, and does not track you across other websites. The Nexdose app itself has no analytics of any kind.</p>
+<p>The Nexdose website (nexdose.app) uses Cloudflare Web Analytics to count visits in aggregate, such as page views and which pages are popular. It uses no cookies, does not identify you, and does not track you across other websites. The email signup form sends only what you type to MailerLite and loads no MailerLite scripts or cookies. The Nexdose app itself has no analytics of any kind.</p>
 <h2>Children</h2>
 <p>Nexdose is intended for adults and is not directed to children under 13. We do not knowingly collect information from children.</p>
 <h2>Changes to this policy</h2>

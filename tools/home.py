@@ -1,4 +1,9 @@
-from page import render, write, APPSTORE, store_link, CHECKINS_LIVE
+# Home signup band: the New Year, New Routine challenge until it ends Jan 27, 2027, then general updates.
+import datetime
+HOME_SIGNUP = (("Join the New Year, New Routine challenge", "One small routine step by email each Monday from Dec 28 to Jan 27, with a Russipe to go with it. Free, and you can leave anytime.", "Join the challenge")
+               if datetime.date.today() <= datetime.date(2027, 1, 27) else
+               ("Get Nexdose updates", "New Russipes, free printables and app news, about twice a month.", "Sign up"))
+from page import render, write, APPSTORE, store_link, CHECKINS_LIVE, signup_band
 ld = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose: GLP-1 Tracker","alternateName":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private GLP-1 tracker: a shot and dose calendar for your weekly GLP-1 shot and other injections. One-tap logging, site rotation, reminders, daily check-ins, weight with fat and lean mass, and a report for your care team. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
 </script>
@@ -132,6 +137,6 @@ body = f'''
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
 <p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
-'''
+''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
 write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Dose Calendar",
  "Nexdose: GLP-1 Tracker. Schedule your weekly shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))
