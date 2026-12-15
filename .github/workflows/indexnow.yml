@@ -1,0 +1,94 @@
+# Tells Bing (and other IndexNow search engines) about changed pages.
+# Runs after each push to main that changes a page, once GitHub Pages
+# has had time to publish. Run it by hand ("Run workflow") to send
+# every URL in sitemap.xml.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/index.html"
+      - "index.html"
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in sitemap.xml"
+        type: boolean
+        default: true
+
+env:
+  HOST: www.nexdose.app
+  KEY: 8e7bc92ead4a5a5f8d3d968f9b970231
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Pick URLs
+        id: urls
+        run: |
+          python3 - <<'PY'
+          import os, re, subprocess
+          host = os.environ["HOST"]
+          sitemap = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read())
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              urls = sitemap
+          else:
+              before = os.environ.get("BEFORE", "")
+              rng = f"{before}..HEAD" if before and not set(before) <= {"0"} else "HEAD~1..HEAD"
+              try:
+                  out = subprocess.run(["git", "diff", "--name-only", rng],
+                                       capture_output=True, text=True, check=True).stdout
+              except subprocess.CalledProcessError:
+                  out = subprocess.run(["git", "diff", "--name-only", "HEAD~1..HEAD"],
+                                       capture_output=True, text=True, check=True).stdout
+              urls = []
+              for f in out.split():
+                  if f == "index.html":
+                      u = f"https://{host}/"
+                  elif f.endswith("/index.html"):
+                      u = f"https://{host}/{f[:-len('index.html')]}"
+                  else:
+                      continue
+                  if u in sitemap:  # skip redirects and pages not in the sitemap
+                      urls.append(u)
+          open("urls.txt", "w").write("\n".join(urls))
+          print(f"{len(urls)} URL(s):", *urls, sep="\n")
+          PY
+          echo "count=$(grep -c . urls.txt || true)" >> "$GITHUB_OUTPUT"
+        env:
+          BEFORE: ${{ github.event.before }}
+
+      - name: Wait for GitHub Pages to publish
+        if: steps.urls.outputs.count != '0'
+        run: |
+          for i in $(seq 1 30); do
+            body=$(curl -fsS "https://$HOST/$KEY.txt" || true)
+            [ "$body" = "$KEY" ] && break
+            sleep 10
+          done
+          [ "$body" = "$KEY" ] || { echo "Key file not live at https://$HOST/$KEY.txt"; exit 1; }
+          # Give the Pages deploy for this push a little longer to finish.
+          [ "$GITHUB_EVENT_NAME" = "push" ] && sleep 90 || true
+
+      - name: Submit to IndexNow
+        if: steps.urls.outputs.count != '0'
+        run: |
+          python3 - <<'PY'
+          import json, os
+          host, key = os.environ["HOST"], os.environ["KEY"]
+          urls = [u for u in open("urls.txt").read().split("\n") if u]
+          json.dump({"host": host, "key": key,
+                     "keyLocation": f"https://{host}/{key}.txt",
+                     "urlList": urls}, open("payload.json", "w"))
+          PY
+          code=$(curl -sS -o resp.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data @payload.json)
+          echo "IndexNow answered HTTP $code"; cat resp.txt
+          # 200 = accepted, 202 = accepted while the key is being checked
+          case "$code" in 200|202) ;; *) exit 1 ;; esac
