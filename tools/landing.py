@@ -31,7 +31,7 @@ def ol(items):
 
 def page(slug, title, desc, h1, intro, img, alt, sections, campaign, note="", faq=None, tm="", top_cta=True, img_size=(660, 1434)):
     btn = f'<a class="btn" href="{store_link(campaign)}">Get Nexdose free</a>'
-    head_cta = (f'{btn}\n<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription.</p>'
+    head_cta = (f'{btn}\n<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads.</p>'
                 if top_cta else "")
     secs = "".join((f"<h2>{h}</h2>" if h else "") + b for h, b in sections)
     faq_html = ld = ""
@@ -76,7 +76,7 @@ page("glp-1-shot-tracker/",
      "Track your weekly GLP-1 shot in one tap. Nexdose schedules it on a calendar, reminds you on shot day, rotates sites and tracks your weight. Free, private, no account.",
      "Never miss a shot",
      "Let's face it, you're busy and a once-a-week shot is easy to forget. Nexdose puts your GLP-1 shot on a calendar, reminds you on shot day, and logs it in one tap. Next week, you'll know.",
-     "calendar-logged", "Nexdose calendar with a weekly shot just logged",
+     "today-light", "Nexdose Today screen with today's shots and next sites, Daily check-ins, and a journey card showing weight, fat and lean mass changes with a sample photo",
      [("Built around a weekly shot", ul([
          "<strong>Set it once.</strong> Choose Weekly and pick the day and time you inject. Start from your last shot and Nexdose picks up from there.",
          "<strong>Shot-day reminder</strong> at the time you choose.",
@@ -84,17 +84,19 @@ page("glp-1-shot-tracker/",
          "<strong>Log from anywhere:</strong> a single tap in the app, tap a Lock Screen widget, tap your Apple Watch, or tell Siri to do it for you.",
      ])),
       ("Track what changes", ul([
-          "<strong>View weight loss, body fat loss and muscle gain</strong> against a goal, with charts from one month to all time.",
+          "<strong>See more than the scale.</strong> Log your weight against your own goal, add body fat and waist if you track them, and see fat and lean mass side by side. Touch and drag the chart to see any day, from one month to all time.",
+          "<strong>Your journey on Today.</strong> Your change so far, split into fat and lean, next to your latest photo.",
+          "<strong>Daily check-ins.</strong> Tap Water, Protein and Move once a day and keep your streak going. No counting grams or calories.",
           "<strong>Progress photos.</strong> Add one now and then and see a slideshow or a before-and-after. Private behind your app lock, and shared only if you choose.",
           f"<strong>Dose increases.</strong> Plan your steps up once, and Nexdose moves you to the next dose on schedule. {PLUS}",
           f"<strong>Pens and vials.</strong> Know how much is left before you run out. {PLUS}",
-          f"<strong>Reports for your provider.</strong> Export your history as a CSV, or as a clean PDF. {PLUS}",
+          f"<strong>A report for your care team.</strong> A clear 2-page summary of your doses and dose changes, weight trend, side effects, check-ins and your own questions. {PLUS} A CSV export is free.",
       ])),
       ("Private by design", "<p>No account, no ads, and no tracking. Your data stays on your iPhone, with optional backup to your own iCloud.</p>"),
       ("Works with", '''<p>Semaglutide, tirzepatide and other weekly or daily injections, including brand-name pens like <a href="../ozempic-wegovy-shot-tracker/">Ozempic® and Wegovy®</a> or <a href="../mounjaro-zepbound-shot-tracker/">Mounjaro® and Zepbound®</a>. Nexdose is a tracking tool and doesn't give medical advice. It helps you follow your provider's instructions.</p>'''),
       ],
      "web-glp1",
-     faq=[("Is it free?", "Yes. The core tracker is free. Plus is a one-time purchase, not a subscription."),
+     faq=[("Is it free?", "Yes. Scheduling, reminders, one-tap logging, site rotation, check-ins and weigh-ins are free, with no ads and no account. Nexdose Plus adds extras like the care-team report."),
           ("Does it work for daily injections too?", "Yes: daily, weekly, monthly, every weekday or custom, with up to 3 doses a day.")])
 
 page("injection-site-rotation/",
@@ -147,7 +149,7 @@ page("shot-schedule/",
          ("Where do I see my next dose?",
           "On the Today screen, which also shows the site to use, and on the Home Screen and Lock Screen widgets and your Apple Watch."),
          ("Does it cost anything?",
-          "Scheduling, reminders and logging are free, with no account and no ads. Plus is a one-time upgrade for cycles, dose increases and supply tracking."),
+          "Scheduling, reminders and logging are free, with no account and no ads. Nexdose Plus adds cycles, dose increases, supply tracking and the care-team report."),
      ])
 
 page("cycle-scheduler/",
@@ -164,7 +166,7 @@ page("cycle-scheduler/",
      ]) + "<p>Already partway through? Pick the day of your first dose this cycle, and Nexdose tells you where you are, for example &ldquo;Today is week 4 of 8 in this cycle&rdquo;.</p>"),
       ("Different cycles, side by side", "<p>Each peptide keeps its own cycle, so one can be on while another is off, all on the same calendar.</p>"),
       ("Weekdays on, weekends off", "<p>Some schedules pulse: doses on weekdays and a break at weekends. Choose <strong>Every weekday</strong> and Nexdose handles the weekend gaps, inside your longer on and off cycle too.</p>"),
-      (f"Part of Nexdose Plus {PLUS}", '<p>Cycle scheduling is a Plus feature, a one-time purchase that also includes dose increases, supply tracking, Levels and PDF reports. <a href="../plus/">See Plus</a></p>'),
+      (f"Part of Nexdose Plus {PLUS}", '<p>Cycle scheduling is a Plus feature. Plus also includes dose increases, supply tracking, Levels and the care-team report. <a href="../plus/">See Plus</a></p>'),
       ],
      "web-cycles",
      note="Nexdose follows the cycle you enter. It doesn't recommend cycle lengths or give medical advice.")
@@ -174,7 +176,7 @@ page("cycle-scheduler/",
 # and a clear "not affiliated" note on every page. Screenshots use generic sample data.
 PRIVATE = ("Private by design", "<p>No account, no ads, and no tracking. Your data stays on your iPhone, with optional backup to your own iCloud. Nothing is shared with a drug maker, pharmacy or provider unless you export it yourself.</p>")
 LOG_ANYWHERE = ("<strong>Log it your way:</strong> one tap in the app, a Lock Screen widget, your Apple Watch, or Siri.")
-FREE_FAQ = ("Is it free?", "Yes. The core tracker is free, with no ads and no account. Plus is a one-time purchase, not a subscription.")
+FREE_FAQ = ("Is it free?", "Yes. The core tracker is free, with no ads and no account. Nexdose Plus adds extras like the care-team report, cycles and dose-up plans.")
 ADVICE = "Nexdose is a tracking tool. It doesn't give medical advice, recommend doses, or replace your prescriber's instructions."
 
 page("ozempic-wegovy-shot-tracker/",
@@ -199,9 +201,9 @@ page("ozempic-wegovy-shot-tracker/",
           f"<strong>Pen supply.</strong> Enter what's in each pen, and Nexdose counts down as you log and puts a reorder reminder on your calendar. {PLUS}",
       ])),
       ("Your own record", ul([
-          "Log your weight and body stats and see charts against your own goal.",
+          "Log your weight, body fat and waist, and see fat and lean mass charted against your own goal.",
           "Add notes to any dose, so you remember how the week went.",
-          f"Export your history as a CSV or a clean PDF to bring to your next appointment. {PLUS}",
+          f"A free CSV export, or a clear 2-page care-team report with your doses, dose changes, weight trend, side effects and your own questions. {PLUS}",
       ])),
       PRIVATE,
       ],
@@ -256,9 +258,9 @@ page("telehealth-glp-1-tracker/",
       ("Know when to reorder", f"<p>Shipments take time. Enter what's in each pen or vial, and Nexdose counts down as you log, shows what's left, and puts a reorder reminder on your calendar before you run out. {PLUS}</p>"),
       ("Ready for your next check-in", ul([
           "Your shot history, grouped by medicine or by date.",
-          "Weight and body stats charted against your own goal.",
+          "Weight, fat and lean mass charted against your own goal.",
           "Notes and symptoms you logged along the way.",
-          f"A CSV or clean PDF report you can share with your provider. {PLUS}",
+          f"A free CSV export, or a clear 2-page care-team report with your doses, dose changes, weight trend, side effects and your own questions. {PLUS}",
       ])),
       ("Dose changes between visits", f"<p>If your prescriber plans step-ups, enter the plan once and Nexdose moves you to the next dose on the date you set. {PLUS}</p>"),
       ("Yours, not your program's", "<p>Nexdose doesn't connect to any telehealth service, pharmacy or drug maker. No account, no ads, and your data stays on your iPhone, with optional backup to your own iCloud. You decide what to share.</p>"),
@@ -353,15 +355,15 @@ def rcard(color, img, alt, title, text, caption=""):
 
 # Third card: Daily check-ins once 1.6 is live, otherwise the shot calendar.
 THIRD = (rcard(WATER, "mm-checkins", "Nexdose Daily check-in intro with Water, Protein and Move",
-               "Daily check-ins", "Tap Water, Protein and Move once a day and watch your week fill in, with badges along the way. No counting grams or calories.")
+               "Daily check-ins", "Tap Water, Protein and Move once a day, watch your week fill in and keep your streak going, with badges along the way. No counting grams or calories.")
          if CHECKINS_LIVE else
          rcard(WATER, "mm-calendar", "Nexdose month calendar with each shot marked by a colored symbol",
                "Your shots, handled", "A calendar, shot-day reminders and one-tap logging, so the routine around your shot is the only thing to think about."))
 ROUTINE = ('<div class="routine">'
-           + rcard(PROTEIN, "mm-lean-mass", "Nexdose body composition with body fat, lean mass and a lean mass chart, using sample data",
-                   "Weigh-ins and lean mass", "Log your weight, and optionally body fat, and see lean mass charted next to it. Weight alone doesn't tell the whole story.")
-           + rcard(STRENGTH, "mm-photos", "Nexdose progress photo grid with dates, using a sample image",
-                   "Progress photos", "Add a photo now and then. They stay private on your iPhone, behind your app lock.", "Sample image")
+           + rcard(PROTEIN, "mm-lean-mass", "Nexdose body composition with body fat, lean mass and waist, and a chart you can switch between weight, fat, lean mass and waist, using sample numbers",
+                   "Fat and lean mass", "Log your weight, and optionally body fat and waist, and see fat and lean mass side by side. Touch and drag the chart to see any day. Weight alone doesn't tell the whole story.")
+           + rcard(STRENGTH, "mm-journey", "Nexdose journey card on Today: weight change with how much was fat and how much was lean mass, next to a sample progress photo",
+                   "Your journey on Today", "Your change so far, split into fat and lean, next to your latest progress photo. Photos stay private on your iPhone, behind your app lock.", "Sample numbers")
            + THIRD + "</div>")
 
 page("keep-muscle-on-glp-1/",
@@ -370,7 +372,7 @@ page("keep-muscle-on-glp-1/",
      "How to keep muscle on a GLP-1",
      "When a GLP-1 turns down your appetite, the weight can come off quickly, and not all of it is fat. Here's why muscle is worth protecting, the three everyday habits that guidance points to again and again, and how I fit them into my own week.",
      # Right column: the Today screen with the Water, Protein and Move check-ins once 1.6 is live.
-     *(("today-checkins", "Nexdose Today screen with today's shots and the Daily check-in chips for Water, Protein and Move")
+     *(("today-checkins", "Nexdose Today screen in Light mode with today's shots and the Daily check-in chips for Water, Protein and Move")
        if CHECKINS_LIVE else ("weight", "Nexdose weight log with goal progress and chart")),
      [("Why muscle matters when you're losing weight",
        f"<p>When you lose weight, some of what you lose is lean mass, and part of lean mass is muscle. In one large trial of weekly semaglutide, about 38% of the weight people lost was lean mass, according to a 2025 joint advisory from four obesity and nutrition societies.{cite(1)} Across studies, the share has ranged widely, from about 15% to as much as 60%, depending on who was studied and the medicine used.{cite(2)}</p>"
@@ -403,5 +405,5 @@ page("keep-muscle-on-glp-1/",
      faq=[("Do GLP-1 medicines cause muscle loss?", "Losing weight usually includes losing some lean mass, and that's true on GLP-1 medicines too. How much varies between studies and between people. Your care team can talk with you about your own situation."),
           ("How much protein do I need on a GLP-1?", "It depends on you. A 2025 joint advisory from four obesity and nutrition societies notes 0.8 g per kg of body weight a day as the general adult reference, and says higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss. Your care team or a registered dietitian can help you set your own."),
           ("Do I have to do keto or count macros?", "No diet is required to put protein first. Some people, like the maker of Nexdose, simply make sure each meal starts with protein and don't track anything else. Ask your care team what fits you."),
-          ("Does Nexdose count calories or macros?", "No. Nexdose tracks your shots, weigh-ins, body stats and progress photos." + (" Daily check-ins let you tap Water, Protein and Move once a day, without counting grams or calories." if CHECKINS_LIVE else "")),
+          ("Does Nexdose count calories or macros?", "No. Nexdose tracks your shots, weigh-ins, body fat, lean mass, waist and progress photos." + (" Daily check-ins let you tap Water, Protein and Move once a day, without counting grams or calories." if CHECKINS_LIVE else "")),
           FREE_FAQ])

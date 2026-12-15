@@ -5,11 +5,11 @@ HOME_SIGNUP = (("Join the New Year, New Routine challenge", "One small routine s
                ("Get Nexdose updates", "New Russipes, free printables and app news, about twice a month.", "Sign up"))
 from page import render, write, APPSTORE, store_link, CHECKINS_LIVE, signup_band
 ld = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private injection tracker for weekly GLP-1 shots and other injections. One-tap logging, site rotation, reminders and reports. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"},{"@type":"Offer","price":"14.99","priceCurrency":"USD","name":"Nexdose Plus (one-time purchase)"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose: GLP-1 Tracker","alternateName":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private GLP-1 tracker: a shot and dose calendar for your weekly GLP-1 shot and other injections. One-tap logging, site rotation, reminders, daily check-ins, weight with fat and lean mass, and a report for your care team. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
 </script>
 '''
 # New screens for the Today + progress photos update use placeholders (file None) until final captures arrive.
-shots = [("tour-today","Meet Today screen from the Nexdose tour: your shots for the day, your journey, new badges and a heads-up","Start on Today"),("calendar","Nexdose calendar showing logged and upcoming shots for the month","See your month at a glance"),("calendar-logged","Calendar with a Logged message and Undo button after tapping a shot","Log a shot in one tap"),("all-peptides","All Peptides list showing each schedule, cycle, sites and dose-up step","Every schedule in one place"),("trophies","Trophy case with streak and doses-logged badges","Earn badges as you go"),("history","Shot History grouped by peptide with totals at the top","Every dose, organized"),("body-map","Body map showing recent injection sites by zone","Rotate sites without thinking"),("levels","Levels graph showing estimated levels between shots","See your levels"),("weight","Weight log with goal progress and chart","Log your weigh-ins"),("tour-photos","See your progress screen from the Nexdose tour: progress photos become a slideshow and a before-and-after, kept behind your app lock","Progress photos, kept private")]
+shots = [("today-light","Nexdose Today screen: today's shots with the next site, Daily check-ins for Water, Protein and Move, and your journey card with fat and lean mass and a sample photo","Start on Today"),("calendar","Nexdose calendar for December with each peptide marked by its own colored symbol, and the next shots below","See your month at a glance"),("calendar-logged","Calendar with a Logged message and Undo button after tapping a shot","Log a shot in one tap"),("all-peptides","All Peptides list showing each schedule, cycle, sites and dose-up step","Every schedule in one place"),("trophies","Trophy case with streak and doses-logged badges","Earn badges as you go"),("history","Shot History grouped by peptide with totals at the top","Every dose, organized"),("body-map","Body map showing recent injection sites by zone","Rotate sites without thinking"),("levels","Levels graph showing estimated levels between shots","See your levels"),("weight","Log Weight screen with start, now and goal, progress photos, and body composition with body fat, lean mass and waist, using sample numbers","Fat, lean mass and waist"),("report","Care-team report, page one: questions for your care team, medications, shots, side effects and daily check-ins, using a sample name","A report for your care team"),("tour-photos","See your progress screen from the Nexdose tour: progress photos become a slideshow and a before-and-after, kept behind your app lock","Progress photos, kept private")]
 def fig(f,a,c,kind="",w=660,ht=1434):
     return f'<figure class="shot {kind}"><picture><source srcset="assets/shots/{f}.webp" type="image/webp"><img src="assets/shots/{f}.jpg" alt="{a}" width="{w}" height="{ht}" loading="lazy"></picture><figcaption>{c}</figcaption></figure>'
 def shot(f,a,c):
@@ -25,20 +25,20 @@ rows = [
 ]
 shot_html = "".join(f'<div class="shot-row"><h3>{t}</h3><p class="row-intro">{d}</p><div class="shots">{s}</div></div>' for t,d,s in rows)
 features = [
- ("Start on Today","Nexdose opens on Today: your next shot and site, your journey with your latest photo, recent badges and a helpful tip. Your calendar and Shot List are one tap away."),
+ ("Start on Today","Nexdose opens on Today: your next shot and site, your daily check-ins, and your journey with fat and lean mass and your latest photo. Your calendar and Shot List are one tap away."),
  ("Log in one tap","Tap a due shot to log it. Or log from a Lock Screen widget, your Apple Watch, or Siri."),
  ("Flexible schedules","Weekly, daily, monthly, every weekday or custom. Several doses a day, on and off cycles, and mid-cycle starts."),
  ("Step-by-step setup","Adding a peptide walks you through it: goal, schedule, cycle, injection sites, then optional extras. Editing uses the same simple pages."),
  ("Badges and a Trophy case","Earn badges for streaks, doses logged, on-time shots, site rotation and more. Your Trophy case lives at the top of Today."),
  ("Smart site rotation","A body map shows where you've injected and suggests the next spot. Each site area shows its zones, and you can turn tracking off for any peptide."),
- ("Reminders","Optional notifications at each dose time. Need to change a day? Swipe a future dose on the calendar to move or skip it, and your schedule carries on."),
+ ("Reminders","Optional notifications at each dose time. Need to change a day? Move or skip a single shot, or move a whole cycle, and your schedule carries on."),
  ("Dose increases","Plan your titration once, preview it on a chart, and Nexdose moves you up to the next dose on schedule. <span class=tag>Plus</span>"),
- ("Weight and body stats","Log weigh-ins and watch a chart build, with a goal and optional body fat and muscle. With Plus, weight can also come in from Apple Health."),
+ ("Weight, fat and lean mass","Log weigh-ins against your own goal, and add body fat and waist if you track them. See fat and lean mass side by side, and touch and drag the chart to see any day. With Plus, weight can also come in from Apple Health."),
  ("Progress photos","Add a photo now and then to see a slideshow of them all, compare two side by side, and share a before-and-after if you choose. Photos stay behind your app lock and never appear in notifications or widgets."),
  ("Levels","See a half-life graph of your estimated levels between shots, with an example graph to show how it works. <span class=tag>Plus</span>"),
  ("Supply tracking","See what's left in each pen or vial at a glance, with support for 60 and 80 click pens and reorder reminders on your calendar. <span class=tag>Plus</span>"),
- ("Reports for your provider","Choose what goes in a clean PDF report: weight and body composition, levels, supply, photos and badges, with your full shot history at the end. <span class=tag>Plus</span> Or export a CSV file for free."),
- ("Easy to read","Larger text fits throughout the app, long names show in full, and light mode is easier on the eyes."),
+ ("A report for your care team","A clear 2-page summary to bring to your next appointment: your doses and dose changes, weight trend, side effects, check-ins and your own questions. <span class=tag>Plus</span> Or export a CSV file for free."),
+ ("Light or dark, easy to read","A clean white Light mode and a rich Dark mode. Larger text fits throughout the app, and long names show in full."),
 ]
 # Line icons (Lucide-style, drawn at 24x24) and a color for each feature card, keyed by card title.
 ICON = {
@@ -50,12 +50,12 @@ ICON = {
  "Smart site rotation":('#e0457b','<circle cx="12" cy="4.5" r="1.8"/><path d="m9 21 3-7 3 7M5.5 8.5 12 10l6.5-1.5M12 10v4"/>'),
  "Reminders":('#ef6a3a','<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>'),
  "Dose increases":('#8a4fe0','<path d="M3 20h4v-4h4v-4h4V8h4V4"/><path d="M15 4h4v4"/>'),
- "Weight and body stats":('#14a3a8','<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>'),
+ "Weight, fat and lean mass":('#14a3a8','<circle cx="12" cy="5" r="3"/><path d="M6.5 8a2 2 0 0 0-1.9 1.46L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.93-2.54L19.4 9.5A2 2 0 0 0 17.48 8Z"/>'),
  "Progress photos":('#d14bc4','<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>'),
  "Levels":('#3b6fe0','<path d="M3 3v18h18"/><path d="M7 7c1 0 1.5 9 5 9s4-4 8-4"/>'),
  "Supply tracking":('#1e9e8a','<path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/>'),
- "Reports for your provider":('#5b5fd6','<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>'),
- "Easy to read":('#6a3fd6','<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'),
+ "A report for your care team":('#5b5fd6','<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M16 13H8M16 17H8M10 9H8"/>'),
+ "Light or dark, easy to read":('#6a3fd6','<path d="M4 7V4h16v3M9 20h6M12 4v16"/>'),
 }
 def feat_card(t,d):
     c,paths = ICON.get(t,('#6a3fd6','<circle cx="12" cy="12" r="9"/>'))
@@ -68,7 +68,7 @@ checkins = '''
 <div>
 <h2>Water, protein, move: a quick daily check-in</h2>
 <ul class="checkins"><li style="--c:#14919b">Water</li><li style="--c:#d6364f">Protein</li><li style="--c:#3d6cf0">Move</li></ul>
-<p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, with badges along the way. No counting grams or calories.</p>
+<p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, then keep your streak going, with badges along the way. No counting grams or calories.</p>
 <p class="section-intro"><strong>Why these three?</strong> They're often recommended to help keep muscle while losing weight. Appetite often drops on a GLP-1, so protein comes first, with water and strength training alongside it. Ask your care team what's right for you.</p>
 <a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a> &middot; <a href="whats-new/">What's new</a>
 </div>
@@ -77,23 +77,25 @@ checkins = '''
 ''' if CHECKINS_LIVE else ""
 body = f'''
 <section class="hero dark"><div class="wrap">
-<h1>Track every dose.<br>Rotate every site.</h1>
-<p class="lead">Nexdose puts your weekly GLP-1 shot and other injections on a simple, private calendar. Schedule it once and Nexdose remembers: it reminds you, logs each shot in one tap, and shows where to inject next.</p>
-<ul class="badges"><li>No account</li><li>No ads</li><li>No subscription</li><li>Your data stays on your iPhone</li></ul>
+<h1>Your GLP-1 shots,<br>scheduled for you.</h1>
+<p class="lead">Nexdose is a simple, private GLP-1 tracker. It puts your weekly shot, and any other injections, on a calendar. Schedule it once and Nexdose remembers: it reminds you, logs each shot in one tap, and shows where to inject next.</p>
+<ul class="badges"><li>No account</li><li>No ads</li><li>Free core app</li><li>Your data stays on your iPhone</li></ul>
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
 <p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic), tirzepatide (Mounjaro, Zepbound) and other injections.</p>
-<picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Five Nexdose screens: calendar, all peptides, Levels, weight log and peptide supply" width="1376" height="628"></picture>
+<picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Four Nexdose screens in Light mode: the shot calendar, Today with daily check-ins and your journey, the weight log with fat and lean mass, and the care-team report" width="1376" height="628"></picture>
 </div></section>
 {checkins}
 <section><div class="wrap checkin-split photos-split">
 <div>
-<h2>New: Today, weigh-ins and progress photos</h2>
-<p class="section-intro">Nexdose now opens on <strong>Today</strong>: your next shot and site, your journey with your latest photo, your latest badges and a helpful tip, with your calendar and Shot List one tap away. Turn on weight tracking to log weigh-ins against your own goal, and add a progress photo now and then. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
+<h2>New: a fresh look and a better report for your care team</h2>
+<p class="section-intro">Nexdose has a clean new white <strong>Light mode</strong>, and the <strong>care-team report</strong> is now a clear 2-page summary: your dose changes, weight trend, side effects, check-ins and the questions you want to ask, ready for your next appointment. <span class="tag">Plus</span></p>
+<p class="section-intro"><strong>See more than the scale.</strong> Your journey card on Today now shows how much of your change is fat and how much is lean mass, and you can touch and drag the weight chart to see any day. Your daily check-ins keep a streak, and you can move a single shot or a whole cycle when plans change.</p>
+<p class="section-intro">Add a progress photo now and then too. Nexdose plays them as a slideshow, lines them up side by side, and makes a before-and-after you can share, only if you choose to.</p>
 <p class="section-intro"><strong>Your photos stay yours.</strong> They're stored on your iPhone behind your app lock, never shown in notifications or widgets, and never sent to us. Back them up to your own private iCloud if you like. No account, ever.</p>
 <p class="section-intro">And it's still a logbook that cheers you on, with badges for streaks, doses logged, on-time shots and site rotation in your Trophy case.</p>
 <a href="whats-new/">See everything that's new in Nexdose</a>
 </div>
-<figure class="shot checkin-shot"><div class="r-img" style="--c:#6a3fd6"><picture><source srcset="assets/shots/mm-photos.webp" type="image/webp"><img src="assets/shots/mm-photos.jpg" alt="Nexdose progress photo grid with dates and a Before and after button, using sample images" width="600" height="704" loading="lazy"></picture><span class="r-cap">Sample images</span></div></figure>
+<figure class="shot checkin-shot"><div class="r-img" style="--c:#6a3fd6"><picture><source srcset="assets/shots/mm-report.webp" type="image/webp"><img src="assets/shots/mm-report.jpg" alt="Nexdose care-team report, page one: questions for your care team, medications, shots, side effects and daily check-ins, using a sample name" width="600" height="704" loading="lazy"></picture><span class="r-cap">Sample report</span></div></figure>
 </div></section>
 
 <section class="alt"><div class="wrap">
@@ -124,8 +126,8 @@ body = f'''
 </div></section>
 
 <section class="alt"><div class="wrap">
-<h2>Free to use. Plus is yours to keep.</h2>
-<p class="section-intro">The core app is free with no ads. Nexdose Plus adds advanced features for a one-time $14.99, shared with your family through Family Sharing. Never a subscription.</p>
+<h2>Free to use. Plus when you want more.</h2>
+<p class="section-intro">Scheduling, one-tap logging, reminders, site rotation, check-ins, weigh-ins, notes and symptoms are free, with no ads. Nexdose Plus adds the care-team report, cycles, dose-up plans, supply tracking and Levels.</p>
 <a class="btn secondary" href="plus/">Compare Free and Plus</a>
 </div></section>
 
@@ -136,5 +138,5 @@ body = f'''
 <p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
 ''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
-write("", render("", "Nexdose: Simple, Private GLP-1 Shot Tracker for iPhone",
- "Schedule your weekly GLP-1 shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation and reports. No account, no ads, no subscription.", body, ld))
+write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Dose Calendar",
+ "Nexdose: GLP-1 Tracker. Schedule your weekly shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))

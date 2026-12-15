@@ -129,7 +129,7 @@ def guide(slug, title, desc, h1, lead, side, sections, campaign, keys, faq=(), a
             "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
         }) + "</script>\n"
     app_html = (f'<h2>Keep track with Nexdose</h2>{app}<p><a class="btn" href="{store_link(campaign)}">Get Nexdose free</a></p>'
-                '<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads, no subscription. '
+                '<p class="note">Free for iPhone, with an Apple Watch app. No account, no ads. '
                 "Nexdose is a tracking tool. It doesn't tell you what to eat, how to inject or what dose to take.</p>") if app else ""
     body = f'''
 <section><div class="wrap landing guide">
