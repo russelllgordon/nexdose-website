@@ -8,7 +8,7 @@ RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
 # PILLS_ISO / PILLS_SHOWN: set to the day the pills update goes live on the App Store.
 PILLS_ISO, PILLS_SHOWN = "2027-01-12", "January 12, 2027"
 # PLANS_ISO / PLANS_SHOWN: set to the day the Plus plans + habit reminders update goes live on the App Store.
-PLANS_ISO, PLANS_SHOWN = "2027-01-05", "January 5, 2027"
+PLANS_ISO, PLANS_SHOWN = "2026-12-22", "December 22, 2026"
 UPDATES = [
  (PILLS_ISO, PILLS_SHOWN, "Now for pills, too",
   "Track shots, pills or both in the same place.",
