@@ -5,7 +5,17 @@ from page import render, write, store_link
 P, F = True, False
 # RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
 RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
+# PLANS_ISO / PLANS_SHOWN: set to the day the Plus plans + habit reminders update goes live on the App Store.
+PLANS_ISO, PLANS_SHOWN = "2027-01-05", "January 5, 2027"
 UPDATES = [
+ (PLANS_ISO, PLANS_SHOWN, "New Plus plans and habit reminders",
+  "Pick the Plus plan that suits you, and get a nudge for your daily habits if you want one.",
+  [("Nexdose Plus now comes as Annual, Monthly or Lifetime. Annual starts with a 7-day free trial, then $34.99 a year until cancelled", F),
+   ("Notes and symptoms are now free for everyone", F),
+   ("Turn on a reminder for Water, Protein and Move. You choose how often and between which hours", F),
+   ("Already have Plus? You keep it", F)],
+  ("paywall", "Nexdose Plus screen: Try Plus free for 7 days, with the Annual, Monthly and Lifetime plans", 660, 1280, ""),
+  ("plus/", "Compare Free and Plus")),
  (RELEASE_ISO, RELEASE_SHOWN, "A fresh new look and a better report for your care team",
   "Nexdose: GLP-1 Tracker gets a clean white Light mode, a clearer report to bring to your appointments, and more ways to see your progress beyond the scale.",
   [("A clean new white Light mode", F),
@@ -95,4 +105,4 @@ body = f'''
 </div></section>
 '''
 write("whats-new/", render("whats-new/", "What's New in Nexdose: App Updates",
- "Every Nexdose update, newest first: a new Light mode and care-team report, Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))
+ "Every Nexdose update, newest first: new Plus plans and habit reminders, a new Light mode and care-team report, Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))
