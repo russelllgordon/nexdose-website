@@ -34,7 +34,7 @@ privacy = '''
 <section><div class="wrap prose">
 <h1>Nexdose Privacy Policy</h1>
 <p>Effective date: December 11, 2026</p>
-<p>Nexdose ("the app") is developed by Russell Gordon in St. George, Utah. This policy explains what happens to your information when you use Nexdose.</p>
+<p>Nexdose ("the app") is developed by Russell Gordon. This policy explains what happens to your information when you use Nexdose.</p>
 <h2>The short version</h2>
 <p>The app does not collect your data. Nexdose has no accounts, no ads, no analytics, no third-party tracking, and no servers of ours that receive your information. The only personal information we hold is an email address you choose to give us, to write to us or to join our email list on this website.</p>
 <h2>Information you enter</h2>
