@@ -9,6 +9,7 @@ rows = [
  ("CSV export",1,1),
  ("Siri, widgets and Apple Watch",1,1),
  ("Daily check-ins (Water, Protein, Move) with streaks",1,1),
+ ("Optional habit reminders for Water, Protein and Move",1,1),
  ("Fat and lean mass, and a touch-and-drag weight chart",1,1),
  ("Notes and symptoms after a shot",1,1),
  ("Light and Dark mode",1,1),
@@ -27,9 +28,22 @@ tr = "".join(f"<tr><td>{n}</td><td>{c(f)}</td><td>{c(p)}</td></tr>" for n,f,p in
 body = f'''
 <section class="hero"><div class="wrap">
 <h1>Nexdose Plus</h1>
-<p class="lead">The core of Nexdose is free, with no ads and no account. Plus adds a clear report for your care team, cycles, dose-up plans, supply tracking and Levels.</p>
+<p class="lead">Free to start. Plus when you want more. Scheduling, reminders, one-tap logging, check-ins, notes and symptoms are free, with no ads and no account. Plus adds the Levels graph, cycles and dose-up plans, supply tracking, a PDF report for your care team, weight import and a detailed body map.</p>
 <a class="btn" href="{store_link('web-plus')}">Get Nexdose free</a>
-<p class="note">Installed Nexdose before the Plus update on November 25, 2026? You keep Plus free, for good.</p>
+<p class="note">Already have Plus? If you bought it, redeemed a code for it, or first installed Nexdose before November 25, 2026, you keep it.</p>
+</div></section>
+<section id="plans"><div class="wrap plus-grid">
+<div class="prose">
+<h2>Choose your plan</h2>
+<div class="plans">
+<div class="card plan"><h3>Annual</h3><p class="price">$34.99 a year</p><p>Free for 7 days, then $34.99 a year.</p></div>
+<div class="card plan"><h3>Monthly</h3><p class="price">$5.99 a month</p><p>Billed monthly.</p></div>
+<div class="card plan"><h3>Lifetime</h3><p class="price">$59.99 once</p><p>Not a subscription.</p></div>
+</div>
+<p class="note">Annual and Monthly renew automatically until cancelled. Cancel anytime in Settings at least 24 hours before renewal. The free trial is for new subscribers. Prices are in US dollars and may vary by country.</p>
+<a class="btn" href="{store_link('web-plus')}">Try Plus free for 7 days</a>
+</div>
+<figure class="shot plus-shot"><picture><source srcset="../assets/shots/paywall.webp" type="image/webp"><img src="../assets/shots/paywall.jpg" alt="Nexdose Plus screen: Try Plus free for 7 days, with the Annual, Monthly and Lifetime plans" width="660" height="1280" loading="lazy"></picture><figcaption>Pick a plan inside the app</figcaption></figure>
 </div></section>
 <section class="alt"><div class="wrap plus-grid">
 <div class="prose">
@@ -43,12 +57,13 @@ body = f'''
 </div></section>
 <section><div class="wrap prose">
 <h2>Questions about Plus</h2>
-<details><summary>How do I get Plus?</summary><p>Upgrade from inside the Nexdose app. You'll see what's included and the current price before you buy, and purchases go through Apple.</p></details>
+<details><summary>How do I get Plus?</summary><p>Choose a plan from inside the Nexdose app: Annual at $34.99 a year with a 7-day free trial, Monthly at $5.99 a month, or Lifetime at $59.99 once. You'll see the price before you buy, and purchases go through Apple.</p></details>
+<details><summary>What happens after the free trial?</summary><p>The Annual plan renews at $34.99 a year unless you cancel at least 24 hours before the trial ends. You can cancel anytime in iPhone Settings &gt; your name &gt; Subscriptions.</p></details>
 <details><summary>What's in the care-team report?</summary><p>A 2-page PDF summary for your appointments: your medications, current doses and dose changes, shots logged and on time, side effects, daily check-ins, injection sites, your weight trend and body composition, and space for your own questions. It's your own log, not medical advice. A CSV export of your shots stays free.</p></details>
-<details><summary>I installed Nexdose at launch. Do I need to buy Plus?</summary><p>No. Everyone who installed Nexdose before the Plus update on November 25, 2026 keeps Plus free, as a thank-you.</p></details>
+<details><summary>I already have Plus. Do I need to subscribe?</summary><p>No. If you bought Plus, redeemed a code for it, or first installed Nexdose before November 25, 2026, you keep it. There's nothing you need to do.</p></details>
 <details><summary>What does the Tip Jar do?</summary><p>Nothing extra. Tips of $1.99, $4.99 or $9.99 are an optional way to say thanks and don't unlock anything.</p></details>
 <details><summary>Does Plus change my privacy?</summary><p>No. Purchases go through Apple. Nexdose still has no account, no ads and no tracking.</p></details>
 </div></section>
 '''
-write("plus/", render("plus/", "Nexdose Plus: Care-Team Report, Cycles, Dose-Up and More",
- "Compare Nexdose Free and Plus. The core GLP-1 tracker is free. Plus adds a 2-page care-team report, cycles, dose-up plans, supply tracking and Levels.", body))
+write("plus/", render("plus/", "Nexdose Plus: Plans, Care-Team Report, Cycles and More",
+ "Nexdose is free to start. Try Plus free for 7 days, then $34.99 a year, or choose Monthly or Lifetime. Plus adds Levels, cycles, dose-up plans, supply tracking and a care-team report.", body))

@@ -65,6 +65,8 @@ body = '''
 
 <h2 id="checkins">Daily check-ins and streaks</h2>
 <p>On Today, tap <strong>Water</strong>, <strong>Protein</strong> and <strong>Move</strong> once a day when you've done them. Each one has a row of dots for the week, and your streak grows each day you keep it going, with badges in your Trophy case along the way. There's nothing to count: no grams, no calories. Your check-ins also show up in the care-team report.</p>
+<p><strong>Want a nudge?</strong> Turn on <strong>Settings &gt; Daily check-in &gt; Remind me</strong>. It's off until you turn it on. One reminder covers Water, Protein and Move. Choose hourly, every 2 or 3 hours, or 1 to 4 times a day, and the hours it can come. Once you've tapped every habit, it stays quiet until tomorrow.</p>
+<figure class="shot" style="max-width:300px"><picture><source srcset="../assets/shots/remind-me.webp" type="image/webp"><img src="../assets/shots/remind-me.jpg" alt="Daily check-in settings with Water, Protein, Move and Remind me turned on, 3 times a day from 9:00 AM until 8:00 PM" width="660" height="835" loading="lazy"></picture><figcaption>Settings &gt; Daily check-in &gt; Remind me</figcaption></figure>
 
 <h2 id="reminders">Turn on reminders</h2>
 <p>Turn on <strong>Remind me at each dose time</strong> in a peptide's schedule. If reminders don't appear, check iPhone Settings &gt; Notifications &gt; Nexdose.</p>

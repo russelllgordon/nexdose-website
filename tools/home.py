@@ -69,6 +69,7 @@ checkins = '''
 <h2>Water, protein, move: a quick daily check-in</h2>
 <ul class="checkins"><li style="--c:#14919b">Water</li><li style="--c:#d6364f">Protein</li><li style="--c:#3d6cf0">Move</li></ul>
 <p class="section-intro">Tap each one once a day on Today and watch your week fill in with dots, then keep your streak going, with badges along the way. No counting grams or calories.</p>
+<p class="section-intro"><strong>Want a nudge?</strong> Turn on an optional reminder and choose how often it comes. Once you've tapped all three, it's quiet until tomorrow.</p>
 <p class="section-intro"><strong>Why these three?</strong> They're often recommended to help keep muscle while losing weight. Appetite often drops on a GLP-1, so protein comes first, with water and strength training alongside it. Ask your care team what's right for you.</p>
 <a href="keep-muscle-on-glp-1/">How to keep muscle on a GLP-1</a> &middot; <a href="whats-new/">What's new</a>
 </div>
@@ -126,8 +127,9 @@ body = f'''
 </div></section>
 
 <section class="alt"><div class="wrap">
-<h2>Free to use. Plus when you want more.</h2>
-<p class="section-intro">Scheduling, one-tap logging, reminders, site rotation, check-ins, weigh-ins, notes and symptoms are free, with no ads. Nexdose Plus adds the care-team report, cycles, dose-up plans, supply tracking and Levels.</p>
+<h2>Free to start. Plus when you want more.</h2>
+<p class="section-intro">Scheduling, reminders, one-tap logging, site rotation, check-ins, weigh-ins, notes and symptoms are free, with no ads. Nexdose Plus adds the Levels graph, cycles and dose-up plans, supply tracking, a PDF report for your care team, weight import and a detailed body map.</p>
+<p class="section-intro"><strong>Try Plus free for 7 days</strong>, then $34.99 a year, renewing until you cancel. Or choose $5.99 a month, or Lifetime for $59.99 once.</p>
 <a class="btn secondary" href="plus/">Compare Free and Plus</a>
 </div></section>
 
