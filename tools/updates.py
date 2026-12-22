@@ -5,9 +5,19 @@ from page import render, write, store_link
 P, F = True, False
 # RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
 RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
+# PILLS_ISO / PILLS_SHOWN: set to the day the pills update goes live on the App Store.
+PILLS_ISO, PILLS_SHOWN = "2027-01-12", "January 12, 2027"
 # PLANS_ISO / PLANS_SHOWN: set to the day the Plus plans + habit reminders update goes live on the App Store.
 PLANS_ISO, PLANS_SHOWN = "2027-01-05", "January 5, 2027"
 UPDATES = [
+ (PILLS_ISO, PILLS_SHOWN, "Now for pills, too",
+  "Track shots, pills or both in the same place.",
+  [("Choose \u201cShot\u201d or \u201cPill\u201d when you add a medication", F),
+   ("See both on Today, your calendar, widgets and Apple Watch", F),
+   ("Say \u201cLog a pill in Nexdose\u201d and Siri asks which one", F),
+   ("Habit reminders now name just the habits you've turned on", F)],
+  ("today-pill", "Nexdose Today screen titled Shots and Pills, with a GLP-1 pill due at 8:00 AM and the Water, Protein and Move check-ins", 660, 550, ""),
+  ("how-to/#pill", "How to add a pill")),
  (PLANS_ISO, PLANS_SHOWN, "New Plus plans and habit reminders",
   "Pick the Plus plan that suits you, and get a nudge for your daily habits if you want one.",
   [("Nexdose Plus now comes as Annual, Monthly or Lifetime. Annual starts with a 7-day free trial, then $34.99 a year until cancelled", F),
@@ -105,4 +115,4 @@ body = f'''
 </div></section>
 '''
 write("whats-new/", render("whats-new/", "What's New in Nexdose: App Updates",
- "Every Nexdose update, newest first: new Plus plans and habit reminders, a new Light mode and care-team report, Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))
+ "Every Nexdose update, newest first: pill tracking, new Plus plans and habit reminders, a new Light mode and care-team report, Daily check-ins, Today, progress photos, badges, step-by-step setup, Supply and Nexdose Plus.", body))

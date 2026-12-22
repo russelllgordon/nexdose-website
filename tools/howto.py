@@ -6,6 +6,7 @@ body = '''
 <nav class="toc" aria-label="On this page"><strong>On this page</strong><ul>
 <li><a href="#today">Start on Today</a></li>
 <li><a href="#add">Add your first shot</a></li>
+<li><a href="#pill">Add a pill</a></li>
 <li><a href="#schedule">Set a schedule</a></li>
 <li><a href="#log">Log a shot</a></li>
 <li><a href="#move">Move or skip a dose</a></li>
@@ -35,6 +36,11 @@ body = '''
 </ol>
 <p>To change it later, open the <strong>All Peptides</strong> page. Each row shows the goal, schedule, cycle, sites and supply, and editing uses the same pages as setup, one for each part.</p>
 <p>On the calendar, the <strong>+</strong> button opens the same steps. On a past day, it also lets you log a shot you took earlier.</p>
+
+<h2 id="pill">Add a pill</h2>
+<p>Tap the <strong>+</strong> button. The first step asks <strong>Shot or pill?</strong> Choose <strong>Pill</strong>, name it, and set the dose. A pill starts as once a day in mg, and weekly, custom and as-needed schedules work too. Pills skip the injection-site and pen or vial steps, so setup is quick. Pill tracking is free.</p>
+<p>Shots and pills share Today, the calendar and your history. If you only take pills, Today shows <strong>Today's Pills</strong>. To log one with your voice, say &ldquo;Log a pill in Nexdose&rdquo; and Siri asks which one.</p>
+<figure class="shot" style="max-width:260px"><picture><source srcset="../assets/shots/pill-setup.webp" type="image/webp"><img src="../assets/shots/pill-setup.jpg" alt="Add Pill screen: Shot or pill? with Pill selected, the name GLP-1 Pill, a 25 mg dose, and Log today's pill now" width="660" height="1380" loading="lazy"></picture><figcaption>Choose Pill when you add a medication</figcaption></figure>
 
 <h2 id="schedule">Set a schedule</h2>
 <p>Choose <strong>Daily</strong>, <strong>Weekly</strong>, <strong>Monthly</strong>, <strong>Every weekday</strong> or <strong>Custom</strong>. The day of the week comes from the <strong>First Dose</strong> date you pick, so for a weekly GLP-1 shot, set it to the day you inject. A <strong>Repeats on</strong> summary updates as you go, so you can check the schedule before you save.</p>

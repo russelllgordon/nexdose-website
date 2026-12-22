@@ -7,6 +7,8 @@ faq = [
 ("I already have Plus. Do I need to subscribe?","No. If you bought Plus, redeemed a code for it, or first installed Nexdose before November 25, 2026, you keep it."),
 ("What happens after the free trial?","The Annual plan renews at $34.99 a year unless you cancel at least 24 hours before the trial ends. Cancel anytime in iPhone Settings &gt; your name &gt; Subscriptions."),
 ("Will Nexdose send me habit reminders?","Only if you turn them on. Go to Settings &gt; Daily check-in &gt; Remind me."),
+("Can I track pills in Nexdose?","Yes. Choose \"Pill\" when you add a medication, then set the dose and schedule. Pill tracking is free. See <a href=\"../how-to/#pill\">how to add a pill</a>."),
+("Can I track a shot and a pill at the same time?","Yes. They share one calendar, and each keeps its own history."),
 ("Which devices does Nexdose work on?","iPhone with iOS 18 or later. The Apple Watch app needs watchOS 11 or later."),
 ("Is the calculator medical advice?","No. The calculators only do arithmetic. Always confirm any dose or reconstitution with your healthcare provider."),
 ("Does Nexdose collect my data?","No. There's no account, no ads and no analytics. Your data stays on your iPhone and, if you choose, your own iCloud. See the <a href=\"../privacy-policy/\">Privacy Policy</a>."),
