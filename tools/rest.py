@@ -2,7 +2,7 @@ from page import render, write
 about = '''
 <section><div class="wrap prose">
 <h1>Why I created Nexdose</h1>
-<p>I inject several peptides and blends, each on its own schedule. Keeping it all straight was the hard part: which shot today, how much, what time, where to inject next, and when a cycle starts and stops.</p>
+<p>I started my peptide journey with a GLP-1, and I've lost almost <!-- RUSS WEIGHT LOSS: update the number and month here -->60 pounds so far (as of December 2026). That's my own experience, and everyone's is different. Along the way I added other peptides, each on its own schedule. Keeping it all straight was the hard part: which shot today, how much, what time, where to inject next, and when a cycle starts and stops.</p>
 <p>I tried a bunch of peptide trackers and got frustrated (see below), so I built Nexdose for myself and for family and friends with the same frustrations in managing GLP-1 and other peptide shots. Which means I built it for you too.</p>
 
 <h2>What I wanted it to do</h2>
