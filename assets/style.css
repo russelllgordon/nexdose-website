@@ -211,3 +211,7 @@ a.tag{text-decoration:none}a.tag:hover{background:var(--accent);color:#fff}
 .journey figcaption{color:var(--muted);font-size:14px;margin-top:8px}
 .journey details{margin-top:12px}.journey table{width:100%}
 @media (max-width:600px){.journey-chart{font-size:22px}.journey-chart .stamp{font-size:56px}}
+
+.founder{float:right;width:220px;margin:4px 0 16px 24px;text-align:center;font-size:14px;color:var(--muted)}
+.founder img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(40,20,90,.18);margin-bottom:8px}
+@media (max-width:640px){.founder{float:none;width:180px;margin:0 auto 18px}}

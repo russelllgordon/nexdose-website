@@ -4,6 +4,7 @@ LOST, ASOF = headline()
 about = f'''
 <section><div class="wrap prose">
 <h1>Why I created Nexdose</h1>
+<figure class="founder"><picture><source srcset="../assets/russ.webp" type="image/webp"><img src="../assets/russ.jpg" alt="Russ, creator of Nexdose" width="560" height="700"></picture><figcaption>Russ, creator of Nexdose</figcaption></figure>
 <p>I started my peptide journey with a GLP-1, and I've lost {LOST} so far (as of {ASOF}<!-- from data/russ-journey.csv -->). That's my own experience, and everyone's is different. Along the way I added other peptides, each on its own schedule. Keeping it all straight was the hard part: which shot today, how much, what time, where to inject next, and when a cycle starts and stops.</p>
 <p>I tried a bunch of peptide trackers and got frustrated (see below), so I built Nexdose for myself and for family and friends with the same frustrations in managing GLP-1 and other peptide shots. Which means I built it for you too.</p>
 {section()}
