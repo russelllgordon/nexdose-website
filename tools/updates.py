@@ -16,7 +16,7 @@ UPDATES = [
    ("See both on Today, your calendar, widgets and Apple Watch", F),
    ("Say \u201cLog a pill in Nexdose\u201d and Siri asks which one", F),
    ("Habit reminders now name just the habits you've turned on", F)],
-  ("today-pill", "Nexdose Today screen titled Shots and Pills, with a shot and a GLP-1 pill both due at 8:00 AM, and the Water, Protein and Move check-ins", 660, 690, ""),
+  ("today-pill", "Nexdose Today screen titled Shots and Pills, with a GLP-1 pill and a GLP-1 shot both due at 8:00 AM, and the Water, Protein and Move check-ins", 660, 690, ""),
   ("how-to/#pill", "How to add a pill")),
  (PLANS_ISO, PLANS_SHOWN, "New Plus plans and habit reminders",
   "Pick the Plus plan that suits you, and get a nudge for your daily habits if you want one.",
