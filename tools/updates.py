@@ -6,7 +6,7 @@ P, F = True, False
 # RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
 RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
 # PLANS_ISO / PLANS_SHOWN: set to the day the Plus plans + habit reminders update goes live on the App Store.
-PLANS_ISO, PLANS_SHOWN = "2027-01-05", "January 5, 2027"
+PLANS_ISO, PLANS_SHOWN = "2026-12-22", "December 22, 2026"
 UPDATES = [
  (PLANS_ISO, PLANS_SHOWN, "New Plus plans and habit reminders",
   "Pick the Plus plan that suits you, and get a nudge for your daily habits if you want one.",
