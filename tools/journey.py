@@ -11,7 +11,7 @@ CSV = os.path.join(HERE, "..", "data", "russ-journey.csv")
 
 SHOW_GRAPH = True      # False hides the graph section on the About page.
 SHOW_FAT_LEAN = False  # True adds fat lost and lean lost lines (needs those CSV columns).
-PLACEHOLDER = True     # True stamps "Sample data" on the chart. Set False once real weigh-ins are in.
+PLACEHOLDER = False    # True stamps "Sample data" on the chart (for layout tests).
 
 SERIES = [("lost", "Total lost", "c1"), ("fat_lost", "Fat lost", "c2"), ("lean_lost", "Lean lost", "c3")]
 
@@ -39,16 +39,18 @@ def headline(rows=None):
 
 def svg(rows):
     keys = [k for k, _, _ in SERIES if (k == "lost" or SHOW_FAT_LEAN) and any(k in v for _, v in rows)]
-    W, H, L, R, T, B = 720, 340, 56, (90 if len(keys) == 1 else 150), 52, 40
+    W, H, L, R, T, B = 720, 340, 56, (100 if len(keys) == 1 else 175), 52, 40
     d0, d1 = rows[0][0], rows[-1][0]
     span = max((d1 - d0).days, 1)
     top = max(v.get(k, 0) for _, v in rows for k in keys)
+    bot = min(v.get(k, 0) for _, v in rows for k in keys)
     ymax = max(10, math.ceil(top / 10) * 10)
+    ymin = min(0, math.floor(bot / 10) * 10)
     x = lambda d: L + (W - L - R) * (d - d0).days / span
-    y = lambda n: T + (H - T - B) * (1 - n / ymax)
+    y = lambda n: T + (H - T - B) * (ymax - n) / (ymax - ymin)
     g = []
-    step = 10 if ymax <= 80 else 20
-    for n in range(0, ymax + 1, step):
+    step = 10 if ymax - ymin <= 80 else 20
+    for n in range(ymin, ymax + 1, step):
         g.append(f'<line class="grid" x1="{L}" x2="{W-R}" y1="{y(n):.1f}" y2="{y(n):.1f}"/>'
                  f'<text class="ax" x="{L-8}" y="{y(n)+4:.1f}" text-anchor="end">{n}</text>')
     # month ticks: first and last, plus every 3rd month between
@@ -66,8 +68,9 @@ def svg(rows):
         pts = [(x(d), y(v[k]), d, v[k]) for d, v in rows if k in v]
         path = " ".join(f'{"M" if i == 0 else "L"}{px:.1f},{py:.1f}' for i, (px, py, _, _) in enumerate(pts))
         g.append(f'<path class="ln {cls}" d="{path}"/>')
-        for px, py, d, n in pts:
-            g.append(f'<circle class="dot {cls}" cx="{px:.1f}" cy="{py:.1f}" r="4"/>'
+        for i, (px, py, d, n) in enumerate(pts):
+            r = 4 if len(pts) <= 20 or i == len(pts) - 1 else 0  # many weigh-ins: line only, dot on the latest
+            g.append(f'<circle class="dot {cls}" cx="{px:.1f}" cy="{py:.1f}" r="{r}"/>'
                      f'<circle class="hit" cx="{px:.1f}" cy="{py:.1f}" r="12"><title>{d.strftime("%b %-d, %Y")}: {name.lower()} {n:g} lb</title></circle>')
         px, py, _, n = pts[-1]
         labels.append([py, f'<text class="lbl" x="{px+10:.1f}" y="{{y}}">{f'<tspan class="sw {cls}">&#9679;</tspan> {name.split()[0]} ' if len(keys) > 1 else ''}<tspan class="v">{n:g} lb</tspan></text>'])
