@@ -25,7 +25,7 @@ about = f'''
 
 <h2>I'd like to hear from you</h2>
 <p>I want Nexdose to be an app you keep using, so I take every bit of feedback seriously. Send it from inside the app, or email me at <a href="mailto:contact@nexdose.app">contact@nexdose.app</a>.</p>
-<p>&mdash; Russ, St. George, Utah</p>
+<p>&mdash; Russ</p>
 </div></section>
 '''
 write("about/", render("about/", "About Nexdose: Built by a Peptide User",

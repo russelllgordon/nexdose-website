@@ -145,7 +145,7 @@ def render(slug, title, desc, body, extra_head=""):
 </main>
 <footer class="site"><div class="wrap">
 <div class="foot-signup"><strong>Get Nexdose updates</strong> New Russipes, printables and app news, about twice a month.{signup_form("footer-" + (slug.rstrip("/").replace("/", "-") or "home"), r, "Sign up", compact=True)}</div>
-<div>&copy; 2026 Russell Gordon &middot; St. George, Utah<br>Nexdose is a tracking tool only. It does not provide medical advice. Always follow your healthcare provider's guidance.</div>
+<div>&copy; 2026 Russell Gordon<br>Nexdose is a tracking tool only. It does not provide medical advice. Always follow your healthcare provider's guidance.</div>
 <nav aria-label="Footer">{foot}<a href="mailto:contact@nexdose.app">contact@nexdose.app</a></nav>
 </div></footer>
 {SIGNUP_JS}
