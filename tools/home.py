@@ -136,6 +136,7 @@ body = f'''
 <p class="section-intro" style="margin-left:auto;margin-right:auto">Free on iPhone, with an Apple Watch app. Requires iOS 18 or later.</p>
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
 <p class="note">Questions? Visit <a href="support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
+<p class="note">Ozempic&reg; and Wegovy&reg; are registered trademarks of Novo Nordisk A/S. Mounjaro&reg; and Zepbound&reg; are registered trademarks of Eli Lilly and Company. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by either company. Brand names are used only to describe what you can track.</p>
 </div></section>
 ''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
 write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Dose Calendar",
