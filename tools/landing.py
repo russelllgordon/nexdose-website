@@ -283,6 +283,14 @@ SRC = [
      "https://pubmed.ncbi.nlm.nih.gov/38937282/"),
     ("Centers for Disease Control and Prevention. Adult activity: an overview (Physical Activity Guidelines for Americans).",
      "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"),
+    ("Merz KE, Thurmond DC. Role of skeletal muscle in insulin resistance and glucose uptake. Comprehensive Physiology. 2020.",
+     "https://pubmed.ncbi.nlm.nih.gov/32940941/"),
+    ("Office on Women's Health, U.S. Department of Health and Human Services. Sarcopenia.",
+     "https://womenshealth.gov/sarcopenia"),
+    ("Mitchell WK, et al. Sarcopenia, dynapenia, and the impact of advancing age on human skeletal muscle size and strength; a quantitative review. Frontiers in Physiology. 2012.",
+     "https://pubmed.ncbi.nlm.nih.gov/22934016/"),
+    ("Office on Women's Health, U.S. Department of Health and Human Services. Osteoporosis.",
+     "https://womenshealth.gov/a-z-topics/osteoporosis"),
 ]
 
 
@@ -305,6 +313,12 @@ IC = {
     "egg": '<path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z"/>',
     "bean": '<path d="M10.165 6.598C9.954 7.478 9.64 8.36 9 9c-.64.64-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402Z"/><path d="M5.341 10.62a4 4 0 1 0 5.279-5.28"/>',
     "seed": '<path d="M2 22 16 8M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94ZM11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/>',
+    "flame": '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    "activity": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    "bone": '<path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/>',
+    "person": '<circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6M6 8l6 2 6-2M12 10v4"/>',
+    "sprout": '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>',
+    "trend": '<path d="M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"/>',
     "swap": '<path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"/>',
     "shake": '<path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8M5 8h14M7 15a6.47 6.47 0 0 1 5 0 6.47 6.47 0 0 0 5 0M12 8l1-6h2"/>',
 }
@@ -346,6 +360,28 @@ FOODS = ('<h3 class="il-head">My go-to protein foods</h3><p>I try to get most of
 ]) + '<p class="note">Brands are just what I use. Nobody pays me to mention them.</p>')
 
 
+# Why muscle matters beyond the scale, and by age (added 2026-12-22 from Russ's notes; every figure checked against its source).
+MUSCLE_JOBS = '<h3 class="il-head">What muscle does for you</h3>' + icon_list([
+    ("flame", "#f08c1c", "It keeps your energy use up",
+     f"Muscle uses more energy at rest than fat does. Losing a lot of it can lower how much energy your body burns each day, which can make plateaus and regain harder to fight. That matters later too: the joint advisory notes that weight regain is common when GLP-1 medicines are stopped.{cite(1)}"),
+    ("activity", "#e0457b", "It helps handle blood sugar",
+     f"After a meal, skeletal muscle takes up about 80% of the sugar (glucose) that leaves your bloodstream, according to a 2020 review.{cite(4)} Healthy muscle is a big part of how your body keeps blood sugar in check."),
+    ("bone", "#6a3fd6", "It supports your bones and joints",
+     f"Muscles pull on your bones as you move, which helps keep them strong, and they help steady your knees, hips and back. The advisory notes that fast weight loss can also affect bone density, and it recommends resistance training to help preserve both muscle and bone.{cite(1)}"),
+    ("person", "#2fa45a", "It keeps everyday life easy",
+     f"Carrying groceries, climbing stairs and getting up from a chair all take muscle. When muscle and strength drop far enough to get in the way of daily tasks like these, that's called sarcopenia.{cite(5)}"),
+])
+
+AGES = ("<p>Protecting muscle helps at any age, but what's at stake shifts as you get older.</p>" + icon_list([
+    ("sprout", "#14a3a8", "In your 20s and 30s",
+     f"Muscle is near its peak. From around age 30, the body starts losing muscle slowly, about 3 to 5% per decade.{cite(5)} Holding on to what you've built now gives you a stronger base for the decades ahead."),
+    ("trend", "#5b5fd6", "In your 40s and 50s",
+     f"That slow loss keeps adding up. For women, bone loss also speeds up after menopause, when the body makes much less estrogen, and some women lose up to 25% of their bone mass in the first 10 years.{cite(7)} Strength training supports both muscle and bone.{cite(1)}"),
+    ("person", "#d14bc4", "60 and up",
+     f"Changes in muscle often become more noticeable around 60.{cite(5)} Strength tends to drop faster than muscle size: one review found that by age 75, people lose about 2.5 to 4% of their strength each year.{cite(6)} Keeping muscle helps protect balance, getting around, and doing things on your own. Ask your care team about strength and balance before and during treatment."),
+]))
+
+
 def rcard(color, img, alt, title, text, caption=""):
     cap = f'<span class="r-cap">{caption}</span>' if caption else ""
     return (f'<div class="r-card" style="--c:{color}"><div class="r-img"><picture><source srcset="../assets/shots/{img}.webp" type="image/webp">'
@@ -376,7 +412,9 @@ page("keep-muscle-on-glp-1/",
        if CHECKINS_LIVE else ("weight", "Nexdose weight log with goal progress and chart")),
      [("Why muscle matters when you're losing weight",
        f"<p>When you lose weight, some of what you lose is lean mass, and part of lean mass is muscle. In one large trial of weekly semaglutide, about 38% of the weight people lost was lean mass, according to a 2025 joint advisory from four obesity and nutrition societies.{cite(1)} Across studies, the share has ranged widely, from about 15% to as much as 60%, depending on who was studied and the medicine used.{cite(2)}</p>"
-       f"<p>Lean mass also includes water, organs and bone, so not all of it is muscle. Still, the same advisory lists preserving muscle and bone mass among its nutrition priorities for people on GLP-1 medicines.{cite(1)} That's why the conversation is shifting from &ldquo;how much did I lose&rdquo; to &ldquo;what did I lose&rdquo;.</p>"),
+       f"<p>Lean mass also includes water, organs and bone, so not all of it is muscle. Still, the same advisory lists preserving muscle and bone mass among its nutrition priorities for people on GLP-1 medicines.{cite(1)} That's why the conversation is shifting from &ldquo;how much did I lose&rdquo; to &ldquo;what did I lose&rdquo;.</p>"
+       + MUSCLE_JOBS),
+      ("Why it matters at every age", AGES),
       ("", habit(1, "protein", PROTEIN, "Protein first",
        f"<p>GLP-1 medicines can leave you full on much less food. The joint advisory notes that low protein intake from reduced appetite may contribute to muscle loss.{cite(1)} When every meal is smaller, eating the protein first means it doesn't get crowded out.</p>"
        f"<p><strong>How much?</strong> That depends on you. For context, the advisory notes that the general adult reference is 0.8 grams of protein per kilogram of body weight a day, and that higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss.{cite(1)} Your care team or a registered dietitian can help you work out the right amount for your body and your health.</p>")),
@@ -402,7 +440,8 @@ page("keep-muscle-on-glp-1/",
      top_cta=False,
      img_size=(660, 635) if CHECKINS_LIVE else (660, 1434),
      note="This page shares general information and one person's experience. It isn't medical advice. Talk with your care team before you change how you eat, drink or exercise.",
-     faq=[("Do GLP-1 medicines cause muscle loss?", "Losing weight usually includes losing some lean mass, and that's true on GLP-1 medicines too. How much varies between studies and between people. Your care team can talk with you about your own situation."),
+     faq=[("Why does keeping muscle matter on a GLP-1?", "Muscle uses more energy at rest than fat, takes up most of the sugar from your meals, supports your bones and joints, and makes everyday tasks easier. Because a GLP-1 can make weight come off quickly, protecting muscle helps make sure more of what you lose is fat."),
+          ("Do GLP-1 medicines cause muscle loss?", "Losing weight usually includes losing some lean mass, and that's true on GLP-1 medicines too. How much varies between studies and between people. Your care team can talk with you about your own situation."),
           ("How much protein do I need on a GLP-1?", "It depends on you. A 2025 joint advisory from four obesity and nutrition societies notes 0.8 g per kg of body weight a day as the general adult reference, and says higher targets, such as 1.2 to 1.6 g/kg a day, have been proposed during active weight loss. Your care team or a registered dietitian can help you set your own."),
           ("Do I have to do keto or count macros?", "No diet is required to put protein first. Some people, like the maker of Nexdose, simply make sure each meal starts with protein and don't track anything else. Ask your care team what fits you."),
           ("Does Nexdose count calories or macros?", "No. Nexdose tracks your shots, weigh-ins, body fat, lean mass, waist and progress photos." + (" Daily check-ins let you tap Water, Protein and Move once a day, without counting grams or calories." if CHECKINS_LIVE else "")),
