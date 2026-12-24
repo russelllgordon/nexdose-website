@@ -66,6 +66,17 @@ body = f'''
 <li><strong>Fruit smoothie?</strong> There I use a little honey instead of creamer.</li>
 </ul>
 <p class="note">The macros don't include add-ins.</p>
+<h3 id="what-i-use" style="margin-top:28px">What I use</h3>
+<p>People ask, so here&rsquo;s what&rsquo;s in my pantry. I buy all three at Costco, and they&rsquo;re on Amazon too. Any protein powder and collagen you like will work.</p>
+<div class="use-grid">
+<div class="use-item"><a href="https://www.amazon.com/dp/B000GIQT3I" rel="nofollow noopener"><picture><source srcset="../assets/what-i-use/whey-vanilla.webp" type="image/webp"><img src="../assets/what-i-use/whey-vanilla.jpg" alt="Russ&rsquo;s bag of Optimum Nutrition Gold Standard 100% Whey in Vanilla Ice Cream" width="480" height="600" loading="lazy"></picture></a>
+<p><strong><a href="https://www.amazon.com/dp/B000GIQT3I" rel="nofollow noopener">Optimum Nutrition Gold Standard 100% Whey, Vanilla Ice Cream</a></strong><br>My favorite. It mixes with almost everything.</p></div>
+<div class="use-item"><a href="https://www.amazon.com/dp/B000GIQT2O" rel="nofollow noopener"><picture><source srcset="../assets/what-i-use/whey-chocolate.webp" type="image/webp"><img src="../assets/what-i-use/whey-chocolate.jpg" alt="Russ&rsquo;s bag of Optimum Nutrition Gold Standard 100% Whey in Extreme Milk Chocolate" width="480" height="600" loading="lazy"></picture></a>
+<p><strong><a href="https://www.amazon.com/dp/B000GIQT2O" rel="nofollow noopener">Optimum Nutrition Gold Standard 100% Whey, Extreme Milk Chocolate</a></strong><br>What I use for the chocolate Russipes, though I&rsquo;m still looking for a better-tasting chocolate.</p></div>
+<div class="use-item"><a href="https://www.amazon.com/dp/B09QV3XG8B" rel="nofollow noopener"><picture><source srcset="../assets/what-i-use/collagen.webp" type="image/webp"><img src="../assets/what-i-use/collagen.jpg" alt="Russ&rsquo;s tub of Vital Proteins Collagen Peptides, unflavored" width="480" height="600" loading="lazy"></picture></a>
+<p><strong><a href="https://www.amazon.com/dp/B09QV3XG8B" rel="nofollow noopener">Vital Proteins Collagen Peptides, Unflavored</a></strong><br>The collagen in the recipes.</p></div>
+</div>
+<p class="note">These are plain Amazon links. I don&rsquo;t earn any commission from them. Photos are my own.</p>
 </div></section>
 
 <section><div class="wrap">
