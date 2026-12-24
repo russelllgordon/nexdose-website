@@ -13,7 +13,7 @@ UPDATES = [
  (PILLS_ISO, PILLS_SHOWN, "Now for pills, too",
   "Track shots, pills or both in the same place.",
   [("Choose \u201cShot\u201d or \u201cPill\u201d when you add a medication", F),
-   ("See both on Today, your calendar and the Home Screen widget", F),
+   ("See both on Today, your calendar, widgets and Apple Watch", F),
    ("Say \u201cLog a pill in Nexdose\u201d and Siri asks which one", F),
    ("Habit reminders now name just the habits you've turned on", F)],
   ("today-pill", "Nexdose Today screen titled Shots and Pills, with a GLP-1 pill and a GLP-1 shot both due at 8:00 AM, and the Water, Protein and Move check-ins", 660, 690, ""),
