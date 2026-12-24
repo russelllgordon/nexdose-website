@@ -80,18 +80,18 @@ checkins = '''
 ''' if CHECKINS_LIVE else ""
 body = f'''
 <section class="hero dark"><div class="wrap">
-<h1>Your GLP-1 shots,<br>scheduled for you.</h1>
-<p class="lead">Nexdose is a simple, private GLP-1 tracker. It puts your weekly shot, a daily pill, or both on one calendar. Schedule it once and Nexdose remembers: it reminds you, logs each shot in one tap, and shows where to inject next.</p>
+<h1>Your GLP-1 shots and pills,<br>scheduled for you.</h1>
+<p class="lead">Nexdose is a simple, private GLP-1 tracker. It puts your weekly shot, a daily pill, or both on one calendar. Schedule it once and Nexdose remembers: it reminds you, logs each dose in one tap, and shows where to inject next.</p>
 <ul class="badges"><li>No account</li><li>No ads</li><li>Free core app</li><li>Your data stays on your iPhone</li></ul>
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
-<p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic), tirzepatide (Mounjaro, Zepbound), other injections and pills.</p>
+<p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic and the Wegovy pill), tirzepatide (Mounjaro, Zepbound), and other injections and pills.</p>
 <picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Four Nexdose screens in Light mode: the shot calendar, Today with daily check-ins and your journey, the weight log with fat and lean mass, and the care-team report" width="1376" height="628"></picture>
 </div></section>
 {checkins}
 <section><div class="wrap checkin-split">
 <div>
 <h2>Shots and pills, together</h2>
-<p class="section-intro">Take a weekly shot, a daily pill, or both? Set each one up once. Nexdose puts them on the same calendar, reminds you when they're due, and logs them in one tap. Pills skip the injection questions, so setup is quick.</p>
+<p class="section-intro">Take a weekly shot, a daily pill like the Wegovy&reg; pill (oral semaglutide), or both? Set each one up once. Nexdose puts them on the same calendar, reminds you when they're due, and logs them in one tap. Pills skip the injection questions, so setup is quick.</p>
 <p class="section-intro">Prefer your voice? Say &ldquo;Log a pill in Nexdose&rdquo; and Siri asks which one. Pill tracking is free.</p>
 <a href="how-to/#pill">How to add a pill</a> &middot; <a href="whats-new/">What's new</a>
 </div>
@@ -153,4 +153,4 @@ body = f'''
 </div></section>
 ''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
 write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Pill Dose Calendar",
- "Nexdose: GLP-1 Tracker. Schedule your weekly shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))
+ "Nexdose: GLP-1 Tracker. Schedule your weekly shot or daily pill once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))

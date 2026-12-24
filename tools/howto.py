@@ -38,7 +38,7 @@ body = '''
 <p>On the calendar, the <strong>+</strong> button opens the same steps. On a past day, it also lets you log a shot you took earlier.</p>
 
 <h2 id="pill">Add a pill</h2>
-<p>Tap the <strong>+</strong> button. The first step asks <strong>Shot or pill?</strong> Choose <strong>Pill</strong>, name it, and set the dose. A pill starts as once a day in mg, and weekly, custom and as-needed schedules work too. Pills skip the injection-site and pen or vial steps, so setup is quick. Pill tracking is free.</p>
+<p>Tap the <strong>+</strong> button. The first step asks <strong>Shot or pill?</strong> Choose <strong>Pill</strong>, name it (for example, the Wegovy&reg; pill), and set the dose. A pill starts as once a day in mg, and weekly, custom and as-needed schedules work too. Pills skip the injection-site and pen or vial steps, so setup is quick. Pill tracking is free.</p>
 <p>Shots and pills share Today, the calendar and your history. If you only take pills, Today shows <strong>Today's Pills</strong>. To log one with your voice, say &ldquo;Log a pill in Nexdose&rdquo; and Siri asks which one.</p>
 <figure class="shot" style="max-width:260px"><picture><source srcset="../assets/shots/pill-setup.webp" type="image/webp"><img src="../assets/shots/pill-setup.jpg" alt="Add Pill screen: Shot or pill? with Pill selected, the name GLP-1 Pill, a 25 mg dose, and Log today's pill now" width="660" height="1380" loading="lazy"></picture><figcaption>Choose Pill when you add a medication</figcaption></figure>
 <p>The Nexdose widget lists pills alongside shots, so you can tap the check to log either one from your Home Screen. You can log a pill from your Apple Watch too.</p>
@@ -124,6 +124,7 @@ body = '''
 <h3>Cycles</h3>
 <p>Set on and off cycles, such as days on and days off or weeks on and weeks off, once, and Nexdose follows them.</p>
 
+<p class="note">Wegovy&reg; is a registered trademark of Novo Nordisk A/S. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Novo Nordisk.</p>
 <p class="note">Still stuck? Visit <a href="../support/">Support</a> or email <a href="mailto:support@nexdose.app">support@nexdose.app</a>.</p>
 </div></section>
 '''
