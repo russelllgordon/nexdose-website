@@ -217,3 +217,5 @@ a.tag{text-decoration:none}a.tag:hover{background:var(--accent);color:#fff}
 .founder{float:right;width:220px;margin:4px 0 16px 24px;text-align:center;font-size:14px;color:var(--muted)}
 .founder img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px rgba(40,20,90,.18);margin-bottom:8px}
 @media (max-width:640px){.founder{float:none;width:180px;margin:0 auto 18px}}
+.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:760px;margin-top:16px}.use-item img{width:100%;height:auto;border-radius:var(--radius);display:block}.use-item p{margin:10px 0 0;font-size:15px}
+@media (max-width:640px){.use-grid{grid-template-columns:1fr;max-width:320px}}
