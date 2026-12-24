@@ -27,7 +27,7 @@ shot_html = "".join(f'<div class="shot-row"><h3>{t}</h3><p class="row-intro">{d}
 features = [
  ("Start on Today","Nexdose opens on Today: your next shot and site, your daily check-ins, and your journey with fat and lean mass and your latest photo. Your calendar and Shot List are one tap away."),
  ("Log in one tap","Tap a due shot to log it. Or log from a Lock Screen widget, your Apple Watch, or Siri."),
- ("Shots or pills","Choose Shot or Pill when you add a medication. Pills skip injection sites and pen questions, and both share Today, your calendar, history, widgets and Apple Watch."),
+ ("Shots or pills","Choose Shot or Pill when you add a medication. Pills skip injection sites and pen questions, and both share Today, your calendar, history and widgets."),
  ("Flexible schedules","Weekly, daily, monthly, every weekday or custom. Several doses a day, on and off cycles, and mid-cycle starts."),
  ("Step-by-step setup","Adding a peptide walks you through it: goal, schedule, cycle, injection sites, then optional extras. Editing uses the same simple pages."),
  ("Badges and a Trophy case","Earn badges for streaks, doses logged, on-time shots, site rotation and more. Your Trophy case lives at the top of Today."),
@@ -152,5 +152,5 @@ body = f'''
 <p class="note">Ozempic&reg; and Wegovy&reg; are registered trademarks of Novo Nordisk A/S. Mounjaro&reg; and Zepbound&reg; are registered trademarks of Eli Lilly and Company. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by either company. Brand names are used only to describe what you can track.</p>
 </div></section>
 ''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
-write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Dose Calendar",
+write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Pill Dose Calendar",
  "Nexdose: GLP-1 Tracker. Schedule your weekly shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))

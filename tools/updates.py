@@ -6,14 +6,14 @@ P, F = True, False
 # RELEASE_DATE for the light mode + care-team report update: set to the day it goes live on the App Store.
 RELEASE_ISO, RELEASE_SHOWN = "2026-12-14", "December 14, 2026"
 # PILLS_ISO / PILLS_SHOWN: set to the day the pills update goes live on the App Store.
-PILLS_ISO, PILLS_SHOWN = "2027-01-12", "January 12, 2027"
+PILLS_ISO, PILLS_SHOWN = "2026-12-24", "December 24, 2026"
 # PLANS_ISO / PLANS_SHOWN: set to the day the Plus plans + habit reminders update goes live on the App Store.
 PLANS_ISO, PLANS_SHOWN = "2026-12-22", "December 22, 2026"
 UPDATES = [
  (PILLS_ISO, PILLS_SHOWN, "Now for pills, too",
   "Track shots, pills or both in the same place.",
   [("Choose \u201cShot\u201d or \u201cPill\u201d when you add a medication", F),
-   ("See both on Today, your calendar, widgets and Apple Watch", F),
+   ("See both on Today, your calendar and the Home Screen widget", F),
    ("Say \u201cLog a pill in Nexdose\u201d and Siri asks which one", F),
    ("Habit reminders now name just the habits you've turned on", F)],
   ("today-pill", "Nexdose Today screen titled Shots and Pills, with a GLP-1 pill and a GLP-1 shot both due at 8:00 AM, and the Water, Protein and Move check-ins", 660, 690, ""),
