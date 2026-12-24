@@ -5,7 +5,7 @@ HOME_SIGNUP = (("Join the New Year, New Routine challenge", "One small routine s
                ("Get Nexdose updates", "New Russipes, free printables and app news, about twice a month.", "Sign up"))
 from page import render, write, APPSTORE, store_link, CHECKINS_LIVE, signup_band
 ld = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose: GLP-1 Tracker","alternateName":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private GLP-1 tracker: a shot and dose calendar for your weekly GLP-1 shot and other injections. One-tap logging, site rotation, reminders, daily check-ins, weight with fat and lean mass, and a report for your care team. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
+{"@context":"https://schema.org","@type":"MobileApplication","name":"Nexdose: GLP-1 Tracker","alternateName":"Nexdose","operatingSystem":"iOS 18 or later","applicationCategory":"HealthApplication","description":"A simple, private GLP-1 tracker: a shot and pill dose calendar for your weekly GLP-1 shot, daily pills and other injections. One-tap logging, site rotation, reminders, daily check-ins, weight with fat and lean mass, and a report for your care team. No account, no ads.","offers":[{"@type":"Offer","price":"0","priceCurrency":"USD","name":"Nexdose"}],"author":{"@type":"Person","name":"Russell Gordon"},"url":"https://www.nexdose.app/","sameAs":["https://apps.apple.com/app/id6824021246","https://www.instagram.com/nexdoseapp/","https://www.facebook.com/profile.php?id=61596660748596","https://www.threads.com/@nexdoseapp"]}
 </script>
 '''
 # New screens for the Today + progress photos update use placeholders (file None) until final captures arrive.
@@ -21,12 +21,13 @@ rows = [
  ("Widgets","Log from your Home Screen or Lock Screen without opening the app.", fig("widget-home","Home Screen widget listing next shots with check buttons","Your next shots on the Home Screen",w=660,ht=1435)+fig("widget-logged","Home Screen widget showing a shot marked Logged","Tap the check to log",w=660,ht=1435)+fig("widget-lock","Lock Screen widget showing the next shot and injection site","Your next shot on the Lock Screen")),
  ("Apple Watch","See today's shots and log from your wrist.", fig("watch-today","Apple Watch showing today's shots with check buttons","Today's shots on your wrist","watch",396,484)+fig("watch-logged","Apple Watch confirming a shot was logged, with the next shot below","Tap to log","watch",396,484)+fig("watch-complication","Watch face with the Nexdose complication showing the next shot day","Your next shot on your watch face","watch",396,484)),
  ("iPhone Duo","Made for the big screen: your calendar and today's shots side by side.", fig("duo-open","iPhone Duo unfolded with the calendar and Today's Shots side by side","Calendar and today, side by side","wide",1100,774)+fig("duo-body-map","iPhone Duo unfolded showing the full-size body map","A bigger body map","wide",1100,774)+fig("duo-cover","iPhone Duo cover screen with the calendar and today's shots","Works folded too","",660,960)),
- ("Siri","Log a shot with your voice, hands-free.", '<div class="siri"><p class="bubble">&ldquo;Hey Siri, log <em>[peptide name]</em> in Nexdose.&rdquo;</p><p class="bubble-note">Use the name you gave the peptide in Nexdose, for example &ldquo;Hey Siri, log Peptide 1 in Nexdose.&rdquo;</p></div>'),
+ ("Siri","Log a shot with your voice, hands-free.", '<div class="siri"><p class="bubble">&ldquo;Hey Siri, log <em>[peptide name]</em> in Nexdose.&rdquo;</p><p class="bubble-note">Use the name you gave the peptide in Nexdose, for example &ldquo;Hey Siri, log Peptide 1 in Nexdose.&rdquo;</p><p class="bubble">&ldquo;Hey Siri, log a pill in Nexdose.&rdquo;</p><p class="bubble-note">Siri asks which pill, then logs it.</p></div>'),
 ]
 shot_html = "".join(f'<div class="shot-row"><h3>{t}</h3><p class="row-intro">{d}</p><div class="shots">{s}</div></div>' for t,d,s in rows)
 features = [
  ("Start on Today","Nexdose opens on Today: your next shot and site, your daily check-ins, and your journey with fat and lean mass and your latest photo. Your calendar and Shot List are one tap away."),
  ("Log in one tap","Tap a due shot to log it. Or log from a Lock Screen widget, your Apple Watch, or Siri."),
+ ("Shots or pills","Choose Shot or Pill when you add a medication. Pills skip injection sites and pen questions, and both share Today, your calendar, history and widgets."),
  ("Flexible schedules","Weekly, daily, monthly, every weekday or custom. Several doses a day, on and off cycles, and mid-cycle starts."),
  ("Step-by-step setup","Adding a peptide walks you through it: goal, schedule, cycle, injection sites, then optional extras. Editing uses the same simple pages."),
  ("Badges and a Trophy case","Earn badges for streaks, doses logged, on-time shots, site rotation and more. Your Trophy case lives at the top of Today."),
@@ -43,6 +44,7 @@ features = [
 # Line icons (Lucide-style, drawn at 24x24) and a color for each feature card, keyed by card title.
 ICON = {
  "Start on Today":('#f08c1c','<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'),
+  "Shots or pills":('#e07a1c','<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>'),
  "Log in one tap":('#2fa45a','<circle cx="12" cy="12" r="10"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'),
  "Flexible schedules":('#6a3fd6','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>'),
  "Step-by-step setup":('#2f7fe0','<path d="m3 17 2 2 4-4M3 7l2 2 4-4M13 6h8M13 12h8M13 18h8"/>'),
@@ -79,13 +81,22 @@ checkins = '''
 body = f'''
 <section class="hero dark"><div class="wrap">
 <h1>Your GLP-1 shots,<br>scheduled for you.</h1>
-<p class="lead">Nexdose is a simple, private GLP-1 tracker. It puts your weekly shot, and any other injections, on a calendar. Schedule it once and Nexdose remembers: it reminds you, logs each shot in one tap, and shows where to inject next.</p>
+<p class="lead">Nexdose is a simple, private GLP-1 tracker. It puts your weekly shot, a daily pill, or both on one calendar. Schedule it once and Nexdose remembers: it reminds you, logs each shot in one tap, and shows where to inject next.</p>
 <ul class="badges"><li>No account</li><li>No ads</li><li>Free core app</li><li>Your data stays on your iPhone</li></ul>
 <a class="btn" href="{store_link('website')}">Download on the App Store</a>
-<p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic), tirzepatide (Mounjaro, Zepbound) and other injections.</p>
+<p class="note">Free for iPhone. Works with semaglutide (Wegovy, Ozempic), tirzepatide (Mounjaro, Zepbound), other injections and pills.</p>
 <picture class="hero-img"><source srcset="assets/shots/hero.webp" type="image/webp"><img src="assets/shots/hero.jpg" alt="Four Nexdose screens in Light mode: the shot calendar, Today with daily check-ins and your journey, the weight log with fat and lean mass, and the care-team report" width="1376" height="628"></picture>
 </div></section>
 {checkins}
+<section><div class="wrap checkin-split">
+<div>
+<h2>Shots and pills, together</h2>
+<p class="section-intro">Take a weekly shot, a daily pill, or both? Set each one up once. Nexdose puts them on the same calendar, reminds you when they're due, and logs them in one tap. Pills skip the injection questions, so setup is quick.</p>
+<p class="section-intro">Prefer your voice? Say &ldquo;Log a pill in Nexdose&rdquo; and Siri asks which one. Pill tracking is free.</p>
+<a href="how-to/#pill">How to add a pill</a> &middot; <a href="whats-new/">What's new</a>
+</div>
+<figure class="shot checkin-shot"><picture><source srcset="assets/shots/today-pill.webp" type="image/webp"><img src="assets/shots/today-pill.jpg" alt="Nexdose Today screen titled Shots and Pills, with a GLP-1 pill and a GLP-1 shot both due at 8:00 AM, and the Water, Protein and Move check-ins" width="660" height="690" loading="lazy"></picture></figure>
+</div></section>
 <section><div class="wrap checkin-split photos-split">
 <div>
 <h2>New: a fresh look and a better report for your care team</h2>
@@ -141,5 +152,5 @@ body = f'''
 <p class="note">Ozempic&reg; and Wegovy&reg; are registered trademarks of Novo Nordisk A/S. Mounjaro&reg; and Zepbound&reg; are registered trademarks of Eli Lilly and Company. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by either company. Brand names are used only to describe what you can track.</p>
 </div></section>
 ''' + signup_band("home", HOME_SIGNUP[0], HOME_SIGNUP[1], r="", button=HOME_SIGNUP[2])
-write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Dose Calendar",
+write("", render("", "Nexdose: GLP-1 Tracker for iPhone | Shot and Pill Dose Calendar",
  "Nexdose: GLP-1 Tracker. Schedule your weekly shot once and Nexdose remembers: a calendar, reminders, one-tap logging, site rotation, fat and lean mass, and a report for your care team. No account, no ads.", body, ld))
