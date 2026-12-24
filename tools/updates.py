@@ -11,7 +11,7 @@ PILLS_ISO, PILLS_SHOWN = "2026-12-24", "December 24, 2026"
 PLANS_ISO, PLANS_SHOWN = "2026-12-22", "December 22, 2026"
 UPDATES = [
  (PILLS_ISO, PILLS_SHOWN, "Now for pills, too",
-  "Track shots, pills or both in the same place.",
+  "Track shots, pills or both in the same place, including a daily GLP-1 pill like the Wegovy\u00ae pill (oral semaglutide).",
   [("Choose \u201cShot\u201d or \u201cPill\u201d when you add a medication", F),
    ("See both on Today, your calendar, widgets and Apple Watch", F),
    ("Say \u201cLog a pill in Nexdose\u201d and Siri asks which one", F),
@@ -111,6 +111,7 @@ body = f'''
 <p class="lead">Nexdose keeps getting better, and every update is free to download. Here's what's changed, newest first. Features marked <span class="tag" style="margin-left:0">Plus</span> come with <a href="../plus/">Nexdose Plus</a>. Everything else is free.</p>
 <a class="btn" href="{store_link('web-updates')}">Download on the App Store</a>
 <div class="updates">{"".join(entry(u) for u in UPDATES)}</div>
+<p class="note">Wegovy&reg; is a registered trademark of Novo Nordisk A/S. Nexdose is an independent app and is not affiliated with, sponsored by or endorsed by Novo Nordisk.</p>
 <p class="note">Have an idea for the next update? Send it from inside the app, or email <a href="mailto:contact@nexdose.app">contact@nexdose.app</a>.</p>
 </div></section>
 '''
